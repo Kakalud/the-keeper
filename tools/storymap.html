@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Keeper · Story map (dev only)</title>
+<!-- DEV TOOL. Never publish. Reads index.html, draws the story as a tree, lets you edit any line in place and
+     writes it back. Keeps the plan for nights not written yet in story-plan.json next to index.html.
+     Needs Chrome or Edge for saving straight to disk (File System Access); other browsers download the file. -->
+<script src="https://cdn.jsdelivr.net/npm/acorn@8.12.1/dist/acorn.min.js"></script>
+<style>
+:root{--paper:#e8e0cc;--ink:#161413;--mute:#6d655a;--line:#c9bfa8;--key:#8f6a2a;--red:#a3352a;--say:#3d4a5c;--keeper:#7b2f5b;--chain:#2f5d4a;--fx:#5a5248}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 ui-monospace,Consolas,Menlo,monospace}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--paper);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+header h1{font-size:16px;margin:0 12px 0 0;letter-spacing:.04em}
+header button,header label.btn{font:inherit;background:var(--paper);color:var(--ink);border:0;padding:6px 12px;cursor:pointer}
+header button:disabled{opacity:.4;cursor:default}
+header button.primary{background:#e0a33a}
+header input[type=search]{font:inherit;padding:6px 10px;border:0;min-width:220px}
+header .st{opacity:.75;font-size:12px}
+.filters{display:flex;gap:10px;font-size:12px}.filters label{display:flex;gap:4px;align-items:center;cursor:pointer}
+main{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0}
+nav{position:sticky;top:52px;align-self:start;max-height:calc(100vh - 52px);overflow:auto;padding:14px 10px 40px 16px;border-right:1px solid var(--line);font-size:13px}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:2px 4px}nav a:hover{background:var(--line)}nav b{display:block;margin:12px 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+nav a.dirty::after{content:' ●';color:var(--red)}
+#content{padding:16px 22px 80px;min-width:0}
+h2{font-size:18px;margin:28px 0 10px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+h2 small{font-weight:400;color:var(--mute);font-size:12px;margin-left:8px}
+.empty{color:var(--mute);font-style:italic;padding:40px 0}
+/* overview */
+.ov{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.ovc{flex:0 0 auto;width:170px;border:1.5px solid var(--ink);background:#f3eddd;padding:6px 8px;cursor:pointer;font-size:12px}
+.ovc:hover{background:#fff}
+.ovc .h{font-weight:700}.ovc .k{color:var(--mute)}
+.ovc .o{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}
+.ovc .o div{border-top:1px solid var(--line);padding-top:2px}
+.ovc .o div:last-child{text-align:right}
+/* tree */
+.beat{border:1.5px solid var(--ink);background:#f3eddd;margin:12px 0;box-shadow:4px 4px 0 var(--ink)}
+.beat>summary{cursor:pointer;padding:8px 12px;font-weight:700;display:flex;gap:10px;align-items:baseline;list-style:none}
+.beat>summary::before{content:'▸';width:1em}.beat[open]>summary::before{content:'▾'}
+.beat>summary .k{font-weight:400;color:var(--mute)}
+.beat>summary .stats{margin-left:auto;font-weight:400;font-size:12px;color:var(--mute)}
+.body{padding:2px 12px 12px 26px}
+.br{border-left:2px solid var(--line);margin:4px 0 4px 2px;padding-left:10px}
+.br>.cond{font-size:12px;color:var(--mute);margin:6px 0 2px}
+.br>.cond b{color:var(--ink);font-weight:600}
+.br.else{border-left-style:dashed}
+.case>.cond{font-size:12px;color:var(--mute);margin:6px 0 2px}
+.choice{border:1.5px dashed var(--ink);background:#fff8e6;padding:6px 10px;margin:8px 0}
+.choice>.cap{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.t{display:grid;grid-template-columns:78px minmax(0,1fr) 54px;gap:8px;align-items:start;padding:2px 0}
+.t .b{font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:2px 4px;text-align:center;color:#fff;background:var(--fx);margin-top:2px;white-space:nowrap;overflow:hidden}
+.t .ed{white-space:pre-wrap;outline:none;padding:1px 4px;border:1px solid transparent;min-height:1.4em}
+.t .ed:hover{border-color:var(--line)}.t .ed:focus{border-color:var(--ink);background:#fff}
+.t .ln{font-size:11px;color:var(--mute);text-align:right;cursor:pointer}
+.t.dirty .ed{background:#ffe9b8}
+.t.hit .ed{outline:2px solid #e0a33a}
+.r-say .b{background:var(--say)}.r-keeper .b{background:var(--keeper)}.r-intro .b{background:var(--say)}
+.r-prompt .b,.r-label .b,.r-sub .b,.r-hint .b{background:var(--ink)}
+.r-chain .b{background:var(--chain)}.r-mark .b{background:var(--red)}.r-whisper .b{background:#888}
+.r-item .b{background:var(--key)}
+.r-label .ed{font-weight:700}
+.ed .kw{color:var(--key);text-decoration:underline dotted}
+.fx{display:inline-block;font-size:11px;border:1px solid var(--fx);color:var(--fx);padding:0 5px;margin:2px 4px 2px 0;border-radius:2px}
+.fx.oilp{border-color:var(--chain);color:var(--chain)}.fx.oilm{border-color:var(--red);color:var(--red)}
+.hour{display:inline-block;background:var(--ink);color:var(--paper);font-size:11px;padding:0 6px;margin:6px 0 2px}
+body.hide-say .r-say,body.hide-say .r-intro,body.hide-keeper .r-keeper,body.hide-chain .r-chain,body.hide-mark .r-mark,body.hide-fx .fx,body.hide-cond .br>.cond{display:none}
+/* lint + plan */
+.lint li{margin:3px 0}.lint .ok{color:var(--chain)}.lint .bad{color:var(--red)}
+.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.pc{border:1.5px solid var(--ink);background:#f3eddd;padding:10px;display:flex;flex-direction:column;gap:6px}
+.pc header{position:static;background:none;color:var(--ink);padding:0;display:flex;gap:8px}
+.pc input,.pc textarea,.pc select{font:inherit;border:1px solid var(--line);background:#fff;padding:4px 6px;width:100%}
+.pc textarea{min-height:110px;resize:vertical}
+.pc .n{font-weight:700;white-space:nowrap}
+.pc.written{border-style:solid}.pc.draft{border-style:dashed}.pc.idea{border-style:dotted;opacity:.9}
+.notes textarea{width:100%;min-height:120px;font:inherit;padding:8px}
+.help{font-size:12px;color:var(--mute);max-width:900px}
+kbd{border:1px solid var(--mute);padding:0 4px;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <h1>THE KEEPER · STORY MAP</h1>
+  <button id="openDir" class="primary" title="Pick the-keeper folder. Saves straight back into index.html and story-plan.json.">Open project folder</button>
+  <label class="btn" title="Read-only fallback: saving downloads a new index.html">Open index.html<input type="file" id="openFile" accept=".html" hidden></label>
+  <button id="save" disabled>Save changes</button>
+  <button id="revert" disabled>Undo all</button>
+  <input type="search" id="q" placeholder="Search lines…  (/)">
+  <span class="filters">
+    <label><input type="checkbox" data-hide="say" checked>narration</label>
+    <label><input type="checkbox" data-hide="keeper" checked>keeper</label>
+    <label><input type="checkbox" data-hide="chain" checked>dawn page</label>
+    <label><input type="checkbox" data-hide="mark" checked>marks</label>
+    <label><input type="checkbox" data-hide="fx" checked>effects</label>
+    <label><input type="checkbox" data-hide="cond" checked>conditions</label>
+  </span>
+  <button id="expand">Expand all</button><button id="collapse">Collapse all</button>
+  <span class="st" id="st">No file open.</span>
+</header>
+<main>
+  <nav id="toc"><b>Open the project folder to start</b></nav>
+  <div id="content">
+    <p class="empty">Click <b>Open project folder</b> and pick the <code>the-keeper</code> folder (Chrome or Edge). The map reads <code>index.html</code>, shows every night as a tree of beats, choices and lines, and lets you edit any line in place. <b>Save changes</b> writes them back into <code>index.html</code> after checking the script still parses.</p>
+    <p class="help">What it shows: each <b>beat</b> is a block guarded by <code>if(S.c.key===undefined)</code> in <code>play()</code> / <code>play2()</code>. Inside: grey condition headers (<i>if …</i> / <i>else</i>), choice boxes (prompt, ← left, right →), the lines players read (narration, the keeper's close-up lines, marks), the dawn-page consequence (<code>chain</code>) and effects (oil, trust, flags). Changing structure (new choices, new conditions) still happens in code; this tool edits words.</p>
+  </div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let FILE=null; // {text, name, handle, dir, scriptStart, src, lineOff, ast}
+const EDITS=new Map(); // node.start -> {node, kind:'lit'|'tpl', value}
+const NODES=new Map(); // node.start -> node
+/* ---------- the plan for nights that are not written yet (story-plan.json) ---------- */
+const PLAN0={nights:[/* seed only: story-plan.json in the project wins */
+  {n:1,title:'The rope',status:'written',summary:'Pick 3 of 6 items. Save the boy (Ellis) or the old man (Crane). Stove, clue, 3:12, the live Claude scene, the MARGARET at dawn, the logbook, the keeper\'s accusation.',beats:'1:00 rope · 1:15 fight (gaff) · 1:30 stove · 2:30 clue · 3:12 gutter · 4:30 payoff + live scene · 6:00 the ship · dawn logbook · "Why?"'},
+  {n:2,title:'What the sea returns',status:'draft',summary:'The drowned one most players let die washes up. Sleep or stay awake. Another player\'s real logbook at 3:12. The relief boat at 6:30. "What are you?" Carry the answer into Night 3.',beats:'1:00 the body · 2:00 sleep · 3:12 another logbook · 6:30 relief boat · "What are you?"'},
+  {n:3,title:'The relief keeper',status:'idea',summary:'Centred on the relief keeper. OPEN QUESTION: helper, a rival who wants the post, or someone the keeper starts to suspect?',beats:''},
+  {n:4,title:'',status:'idea',summary:'',beats:''},
+  {n:5,title:'',status:'idea',summary:'',beats:''},
+  {n:6,title:'',status:'idea',summary:'',beats:''},
+  {n:7,title:'The one who decides',status:'idea',summary:'The reveal: the player is literally the monster, the one choosing at a screen. The only way out is refusing to choose (letting timers run out).',beats:''}],
+  notes:'Threads to carry: shared world (the sea returns other players\' losses, their logbooks become yours, majority choices shape the world). The keeper speaks to the player only at the end of each night.'};
+let PLAN=null,planDirty=false;
+/* ---------- parsing ---------- */
+const SECTIONS=[
+  ['Opening',[['fn','intro'],['var','ITEMS']]],
+  ['Night 1',[['fn','play'],['fn','sailor'],['fn','compose']]],
+
+  ['Random events',[['var','EVENTS']]],
+  ['Night 2',[['fn','play2']]],
+  ['Night 3',[['fn','play3']]],
+  ['Night 4',[['fn','play4']]],
+  ['Night 5 and the endings',[['fn','play5'],['fn','goFree'],['var','ENDINGS']]],
+  ['Shared night helpers',[['fn','dawnOil'],['fn','talkOpen'],['fn','talk'],['fn','pour'],['fn','lampIntro'],['fn','burnHour'],['fn','climbSteps'],['fn','epiFor'],['fn','acts']]],
+  ['Whispers',[['fn','maybeWhisper']]],
+  ['Shared-stat phrases',[['var','PHR']]]];
+const ROLE={say:'say',sayBig:'keeper',intro:'intro',chain:'chain',later:'mark',mark:'mark',whisper:'whisper',maybeWhisper:'whisper'};
+const SKIP=new Set(['cut','showStat','tween','wait','setP','$','saveState','console.log','console.error','hasI','NM','itemList','pick','clamp','lerp','JSON.parse','JSON.stringify','document.getElementById']);
+const STRUCT=new Set(['left','right','prompt','label','sub','hint','out','in','pre','wait','after','setup','result','mark','line','name','the','v','b','body','back','dark','timer','auto']);
+function code(n){return FILE.src.slice(n.start,n.end);}
+function calleeName(c){if(c.type==='Identifier')return c.name;if(c.type==='MemberExpression')return code(c);return '';}
+function propName(k){return k.type==='Identifier'?k.name:k.type==='Literal'?String(k.value):'';}
+function isText(v,role){if(typeof v!=='string'||v.length<2)return false;if(/\s/.test(v)||/[.!?]$/.test(v))return true;return ['label','prompt','sub','hint','mark','keeper','say','chain','item'].includes(role)&&/^[A-Z"']/.test(v);}
+function hasContent(a){return a.some(x=>x.kind!=='fx'||true);}
+function walk(n,ctx,out){
+  if(!n||typeof n.type!=='string')return;
+  switch(n.type){
+    case 'IfStatement':{const t=code(n.test),m=t.match(/(?:^|&&)\s*S\.c\.(\w+)===undefined\s*(?:&&|$)/);
+      if(m){const extra=t.replace(m[0],'&&').replace(/^&&|&&$/g,'');const beat={kind:'beat',key:m[1],node:n,children:[],extra};walk(n.consequent,ctx,beat.children);out.push(beat);if(n.alternate)walk(n.alternate,ctx,out);return;}
+      const br={kind:'if',test:t,then:[],els:[]};walk(n.consequent,ctx,br.then);if(n.alternate)walk(n.alternate,ctx,br.els);if(br.then.length||br.els.length)out.push(br);return;}
+    case 'ConditionalExpression':{const br={kind:'if',tern:1,test:code(n.test),then:[],els:[]};walk(n.consequent,ctx,br.then);walk(n.alternate,ctx,br.els);if(br.then.length||br.els.length)out.push(br);return;}
+    case 'LogicalExpression':{if(n.operator==='&&'){const br={kind:'if',test:code(n.left),then:[],els:[]};walk(n.right,ctx,br.then);if(br.then.length)out.push(br);return;}walk(n.left,ctx,out);walk(n.right,ctx,out);return;}
+    case 'CallExpression':{const name=calleeName(n.callee);
+      if(name==='hourChip'){out.push({kind:'hour',text:n.arguments[0]&&n.arguments[0].type==='Literal'?n.arguments[0].value:code(n.arguments[0])});return;}
+      if(SKIP.has(name)||name.startsWith('snd.')||name.startsWith('ctx.'))return;
+      if(name==='gain'||name==='spend'){out.push({kind:'fx',cls:name==='gain'?'oilp':'oilm',text:(name==='gain'?'+':'−')+code(n.arguments[0])+' oil'});return;}
+      if(name==='addStain'){out.push({kind:'fx',cls:'oilm',text:'blood'});return;}
+      if(name==='choose'){const ch={kind:'choice',children:[]};for(const a of n.arguments)walk(a,{...ctx,role:'prompt'},ch.children);out.push(ch);return;}
+      const c2=ROLE[name]?{...ctx,role:ROLE[name]}:ctx;
+      if(n.callee.type!=='Identifier'&&n.callee.type!=='MemberExpression')walk(n.callee,ctx,out);
+      else if(n.callee.type==='MemberExpression'&&n.callee.object.type!=='Identifier')walk(n.callee.object,ctx,out);
+      for(const a of n.arguments)walk(a,c2,out);return;}
+    case 'AssignmentExpression':{const L=code(n.left);let m;
+      if((m=L.match(/^S\.f\.(\w+)$/))){if(!(n.right.type==='Literal'&&n.right.value===false))out.push({kind:'fx',text:'flag '+m[1]});}
+      else if((m=L.match(/^S\.trust(?:\.(\w+)|\[(.+)\])$/)))out.push({kind:'fx',text:'trust '+(m[1]||m[2])+' '+n.operator.replace('=','')+code(n.right)});
+      else if(L==='S.survivor')out.push({kind:'fx',text:'survivor = '+code(n.right)});
+      else if(L==='S.ship')out.push({kind:'fx',text:'ship closer '+n.operator.replace('=','')+code(n.right)});
+      else if(L==='S.unease')out.push({kind:'fx',text:'unease '+n.operator.replace('=','')+code(n.right)});
+      else if(L==='S.burned')out.push({kind:'fx',text:'burned '+code(n.right)});
+      else if((m=L.match(/^S\.c\.(\w+)$/))&&m[1]!=='payoff'){out.push({kind:'fx',cls:'oilp',text:'S.c.'+m[1]+' = '+code(n.right).slice(0,60)});}
+      const role=L==='mk'?'mark':L==='lines'?'say':ctx.role;walk(n.right,{...ctx,role},out);return;}
+    case 'VariableDeclarator':{walk(n.init,ctx,out);return;}
+    case 'Property':{const k=propName(n.key);let c2=ctx;
+      if(k==='left'||k==='right')c2={...ctx,side:k};
+      if(['prompt','label','sub','hint'].includes(k))c2={...ctx,role:k};
+      if(['out','in','pre','wait','after','setup','result'].includes(k))c2={...ctx,role:k==='result'?'say':'say'};
+      if(k==='mark')c2={...ctx,role:'mark'};if(k==='line'||k==='name'||k==='the')c2={...ctx,role:'item'};
+      if(k==='v'&&n.value.type==='ArrayExpression'){out.push({kind:'fx',text:'values ← '+n.value.elements.map(e=>e&&e.type==='Literal'?e.value:'?').join(' · ')+' →'});return;}
+      const sub=[];walk(n.value,c2,sub);if(!sub.length)return;
+      if(!STRUCT.has(k)&&n.key.type!=='Computed')out.push({kind:'case',key:k,children:sub});else out.push(...sub);return;}
+    case 'Literal':if(isText(n.value,ctx.role)){NODES.set(n.start,n);out.push({kind:'text',role:ctx.role||'say',side:ctx.side,node:n,lit:'lit'});}return;
+    case 'TemplateLiteral':{const raw=code(n).slice(1,-1);if(/\s/.test(raw)){NODES.set(n.start,n);out.push({kind:'text',role:ctx.role||'say',side:ctx.side,node:n,lit:'tpl'});}return;}
+    case 'BinaryExpression':if(n.operator==='+'){walk(n.left,ctx,out);walk(n.right,ctx,out);}return;
+    case 'MemberExpression':walk(n.object,ctx,out);return;
+    case 'FunctionDeclaration':case 'FunctionExpression':case 'ArrowFunctionExpression':walk(n.body,ctx,out);for(const p of n.params||[])walk(p,ctx,out);return;
+    case 'AssignmentPattern':walk(n.right,ctx,out);return;
+    default:for(const key in n){if(key==='type'||key==='start'||key==='end'||key==='loc')continue;const v=n[key];if(Array.isArray(v))for(const x of v)walk(x,ctx,out);else if(v&&typeof v.type==='string')walk(v,ctx,out);}}}
+function findDecls(ast){const fn={},vr={};const scan=b=>{for(const s of b.body){if(s.type==='FunctionDeclaration')fn[s.id.name]=s;else if(s.type==='VariableDeclaration')for(const d of s.declarations){if(d.id.type==='Identifier')vr[d.id.name]=d;}else if(s.type==='BlockStatement')scan(s);}};scan(ast);return {fn,vr};}
+/* ---------- lint: conventions from CLAUDE.md ---------- */
+function lint(ast,decls){const out=[],keys=new Set(),fset=new Set(),fread=new Set();
+  const visit=(n,parent)=>{if(!n||typeof n.type!=='string')return;
+    if(n.type==='AssignmentExpression'){const L=code(n.left);let m;if((m=L.match(/^S\.c\.(\w+)$/)))keys.add(m[1]);if((m=L.match(/^S\.f\.(\w+)$/)))fset.add(m[1]);}
+    if(n.type==='MemberExpression'&&!(parent&&parent.type==='AssignmentExpression'&&parent.left===n)){const m=code(n).match(/^S\.f\.(\w+)$/);if(m)fread.add(m[1]);}
+    for(const k in n){if(k==='type'||k==='start'||k==='end'||k==='loc')continue;const v=n[k];if(Array.isArray(v))v.forEach(x=>visit(x,n));else if(v&&typeof v.type==='string')visit(v,n);}};
+  visit(ast,null);
+  const objKeys=name=>{const d=decls.vr[name];if(!d||!d.init)return new Set();if(d.init.type==='ObjectExpression')return new Set(d.init.properties.map(p=>propName(p.key)));if(d.init.type==='ArrayExpression')return new Set(d.init.elements.map(e=>e&&e.value));return new Set();};
+  const PHR=objKeys('PHR'),LBL=objKeys('LBL'),TK=objKeys('TEL_KEYS'),IGN=new Set(['payoff','items','n4m','n3dawn','n4dawn','n2start','n3start','n4start','n5start','n5s1','n5s2','n5s3','n5s4']);
+  for(const k of [...keys].sort()){if(IGN.has(k))continue;const miss=[!PHR.has(k)&&'PHR',!LBL.has(k)&&'LBL',!TK.has(k)&&'TEL_KEYS'].filter(Boolean);if(miss.length)out.push(['bad',`choice <b>${k}</b> is missing from ${miss.join(', ')}`]);}
+  for(const f of [...fset].sort())if(!fread.has(f))out.push(['bad',`flag <b>S.f.${f}</b> is set but never read`]);
+  for(const f of [...fread].sort())if(!fset.has(f))out.push(['bad',`flag <b>S.f.${f}</b> is read but never set`]);
+  if(!out.length)out.push(['ok','All choice keys have PHR, LBL and TEL_KEYS entries; every flag is both set and read.']);
+  return {out,keys:[...keys]};}
+/* ---------- rendering ---------- */
+const KEYW=['the old man','the boy','lamp oil','third stair','relief boat','Ellis','Crane','MARGARET','Margaret','oil','tins','tin','box','key','ring','fingers','finger','gaff','knife','pistol','bullet','laudanum','fat','rope','coat','stove','logbook','photograph','cove','barrels','bell'];
+const prettyCond=t=>t.replace(/hasI\('(\w+)'\)/g,'has $1').replace(/S\.f\.(\w+)/g,'flag $1').replace(/S\.c\.(\w+)/g,'choice $1').replace(/S\.trust\.(\w+)>0/g,'$1 trusts you').replace(/S\.trust\.(\w+)<0/g,'$1 distrusts you').replace(/who\(\)|\bw\b/g,'survivor').replace(/===/g,' is ').replace(/!==/g,' is not ').replace(/&&/g,' and ').replace(/\|\|/g,' or ');
+function valueOf(it){const e=EDITS.get(it.node.start);if(e)return e.value;return it.lit==='lit'?it.node.value:code(it.node).slice(1,-1);}
+function lineOf(n){return n.loc.start.line+FILE.lineOff;}
+function textRow(it){const ln=lineOf(it.node),side=it.side==='left'?'← ':it.side==='right'?'→ ':'';const lab=(side+(it.role==='label'?'option':it.role)).toUpperCase();
+  return `<div class="t r-${it.role}${EDITS.has(it.node.start)?' dirty':''}" data-s="${it.node.start}"><span class="b" title="${esc(it.role)}">${esc(lab)}</span><span class="ed" contenteditable="plaintext-only" spellcheck="true">${esc(valueOf(it))}</span><span class="ln" title="line in index.html">L${ln}</span></div>`;}
+function renderList(items){let h='';let fx=[];const flush=()=>{if(fx.length){h+='<div>'+fx.map(f=>`<span class="fx ${f.cls||''}">${esc(f.text)}</span>`).join('')+'</div>';fx=[];}};
+  for(const it of items){if(it.kind==='fx'){fx.push(it);continue;}flush();
+    if(it.kind==='text')h+=textRow(it);
+    else if(it.kind==='hour')h+=`<span class="hour">${esc(it.text)}</span>`;
+    else if(it.kind==='choice')h+=`<div class="choice"><div class="cap">choice</div>${renderList(it.children)}</div>`;
+    else if(it.kind==='case')h+=`<div class="br case"><div class="cond">when <b>${esc(it.key)}</b></div>${renderList(it.children)}</div>`;
+    else if(it.kind==='if'){h+=`<div class="br"><div class="cond">${it.tern?'when':'if'} <b>${esc(prettyCond(it.test))}</b></div>${renderList(it.then)}</div>`;if(it.els.length)h+=`<div class="br else"><div class="cond">otherwise</div>${renderList(it.els)}</div>`;}
+    else if(it.kind==='beat')h+=renderBeat(it);}
+  flush();return h;}
+function count(items,f){let n=0;const go=a=>{for(const it of a){if(f(it))n++;for(const k of ['children','then','els'])if(it[k])go(it[k]);}};go(items);return n;}
+function firstHour(items){let h='';const go=a=>{for(const it of a){if(h)return;if(it.kind==='hour'){h=it.text;return;}for(const k of ['children','then','els'])if(it[k])go(it[k]);}};go(items);return h;}
+function optLabels(items){const L=[],R=[];const go=(a,inChoice)=>{for(const it of a){if(it.kind==='text'&&it.role==='label'){(it.side==='right'?R:L).push(valueOf(it));}for(const k of ['children','then','els'])if(it[k])go(it[k]);}};go(items);return {L:[...new Set(L)],R:[...new Set(R)]};}
+let BEATS=[];
+function renderBeat(b){const id='b-'+b.night+'-'+b.key;const n=count(b.children,x=>x.kind==='text'),c=count(b.children,x=>x.kind==='choice');
+  return `<details class="beat" id="${id}" open><summary>${esc(b.hour||'')} <span>${esc(b.title)}</span> <span class="k">S.c.${esc(b.key)}${b.extra?' · only if '+esc(prettyCond(b.extra)):''}</span><span class="stats">${c} choice${c===1?'':'s'} · ${n} lines · L${lineOf(b.node)}</span></summary><div class="body">${renderList(b.children)}</div></details>`;}
+const TITLES={items:'What he keeps close',hands:'The rope',gaff:'The gaff',fight:'The knife in the dark',warm:'The stove',clue:'The clue',gutter:'The oil hunt',payoff:'What it cost',live:'The strange hour (live)',end:'The ship',log:'The logbook (BIG)',why:'"Why?"',n2sea:'What the sea returns',n2sleep:'Sleep',n2log:'Another keeper\'s logbook',n2end:'The relief boat',n2why:'"What are you?"',n3door:'Knocks from the sea side',n3satchel:'Moss\'s satchel',n3hatch:'The thing on the gallery',n3report:'Moss\'s report (BIG)',n3talk:'"What do you want?"',n4chair:'The drowned man / the wet chair',n4window:'The woman on the rocks',n4gutter:'3:12: the lamp goes out',n4m:'Moss at five',n4talk:'"Show yourself."',n5cup:'The extra cup',n5end:'The gallery: the ending',n2oil:'You wake: who spilled the oil? (BIG)',n3ask:'Ask Moss why he came',n4h1:'The first hour: chair or coat',n4wife:'The woman on the rocks (BIG)',n4h2:'The second hour: logbook or photograph',n4h3:'The third hour: the report, or someone'};
+function build(){NODES.clear();const ast=FILE.ast,decls=findDecls(ast);let h='',toc='';BEATS=[];const ovs=[];
+  for(const [title,parts] of SECTIONS){const items=[];for(const [kind,name] of parts){const d=kind==='fn'?decls.fn[name]:decls.vr[name];if(!d)continue;walk(d,{role:kind==='var'&&name==='PHR'?'chain':'say'},items);}
+    if(!items.length)continue;const sid='s-'+title.replace(/\W+/g,'-');toc+=`<b><a href="#${sid}">${esc(title)}</a></b>`;
+    const night=title.startsWith('Night')?title:'';const ov=[];
+    const mark=a=>{for(const it of a){if(it.kind==='beat'){it.night=title.replace(/\W+/g,'');it.hour=firstHour(it.children);it.title=TITLES[it.key]||it.key;BEATS.push(it);toc+=`<a href="#b-${it.night}-${it.key}" data-beat="${it.night}-${it.key}">${esc(it.hour||'·')} ${esc(it.title)}</a>`;ov.push(it);}for(const k of ['children','then','els'])if(it[k])mark(it[k]);}};mark(items);
+    let ovh='';if(ov.length){ovh='<div class="ov">'+ov.map(b=>{const o=optLabels(b.children);return `<div class="ovc" data-go="b-${b.night}-${b.key}"><div class="h">${esc(b.hour||'')} ${esc(b.title)}</div><div class="k">S.c.${esc(b.key)}</div><div class="o"><div>${o.L.slice(0,3).map(esc).join('<br>')||'—'}</div><div>${o.R.slice(0,3).map(esc).join('<br>')||'—'}</div></div></div>`;}).join('')+'</div>';}
+    h+=`<h2 id="${sid}">${esc(title)}<small>${parts.map(p=>p[1]).join(', ')}</small></h2>${ovh}${renderList(items)}`;}
+  const L=lint(ast,decls);toc+=`<b><a href="#s-lint">Checks</a></b><b><a href="#s-plan">Plan: nights 1–7</a></b>`;
+  h+=`<h2 id="s-lint">Checks<small>conventions from CLAUDE.md</small></h2><ul class="lint">${L.out.map(([c,t])=>`<li class="${c}">${t}</li>`).join('')}</ul>`;
+  h+=`<h2 id="s-plan">Plan: nights 1–7<small>${FILE.dir?'saved to story-plan.json':'saved in this browser (open the folder to save to story-plan.json)'}</small></h2><div class="plan" id="planGrid"></div><div class="notes"><h3>Threads and notes</h3><textarea id="planNotes"></textarea></div>`;
+  $('content').innerHTML=h;$('toc').innerHTML=toc;renderPlan();applySearch();}
+/* ---------- the plan ---------- */
+function renderPlan(){const g=$('planGrid');if(!g)return;g.innerHTML=PLAN.nights.map((p,i)=>`<div class="pc ${esc(p.status)}" data-i="${i}"><header><span class="n">Night ${p.n}</span><input data-f="title" value="${esc(p.title)}" placeholder="Title"><select data-f="status">${['written','draft','idea'].map(s=>`<option${s===p.status?' selected':''}>${s}</option>`).join('')}</select></header><textarea data-f="summary" placeholder="What happens, what it asks of the player">${esc(p.summary)}</textarea><input data-f="beats" value="${esc(p.beats)}" placeholder="Beats: 1:00 … · 3:12 … · dawn …"></div>`).join('');
+  $('planNotes').value=PLAN.notes||'';
+  g.oninput=e=>{const c=e.target.closest('.pc');if(!c)return;PLAN.nights[+c.dataset.i][e.target.dataset.f]=e.target.value;if(e.target.dataset.f==='status')c.className='pc '+e.target.value;planChanged();};
+  $('planNotes').oninput=e=>{PLAN.notes=e.target.value;planChanged();};}
+function planChanged(){planDirty=true;localStorage.setItem('keeper-storyplan',JSON.stringify(PLAN));updState();}
+/* ---------- editing + saving ---------- */
+$('content').addEventListener('input',e=>{const ed=e.target.closest('.ed');if(!ed)return;const row=ed.closest('.t'),s=+row.dataset.s,node=NODES.get(s);if(!node)return;
+  const orig=node.type==='Literal'?node.value:code(node).slice(1,-1),v=ed.innerText.replace(/\n$/,'');
+  if(v===orig)EDITS.delete(s);else EDITS.set(s,{node,kind:node.type==='Literal'?'lit':'tpl',value:v});row.classList.toggle('dirty',EDITS.has(s));updState();});
+$('content').addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(go){const el=$(go.dataset.go);if(el){el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});}}
+  const ln=e.target.closest('.ln');if(ln){navigator.clipboard&&navigator.clipboard.writeText('index.html:'+ln.textContent.slice(1));setSt('Copied index.html:'+ln.textContent.slice(1));}});
+function updState(){const n=EDITS.size;$('save').disabled=!(n||planDirty)||!FILE;$('revert').disabled=!n;setSt(FILE?`${FILE.name}: ${n} unsaved line${n===1?'':'s'}${planDirty?' · plan changed':''}`:'No file open.');}
+function setSt(t){$('st').textContent=t;}
+function quote(v,q){return q+v.replace(/\\/g,'\\\\').split(q).join('\\'+q).replace(/\n/g,'\\n').replace(/\r/g,'')+q;}
+function patched(){const list=[...EDITS.values()].sort((a,b)=>b.node.start-a.node.start);let src=FILE.src;
+  for(const e of list){const n=e.node,raw=src.slice(n.start,n.end);const rep=e.kind==='lit'?quote(e.value,raw[0]):'`'+e.value.replace(/`/g,'\\`')+'`';src=src.slice(0,n.start)+rep+src.slice(n.end);}
+  acorn.parse(src,{ecmaVersion:'latest'});return FILE.text.slice(0,FILE.scriptStart)+src+FILE.text.slice(FILE.scriptStart+FILE.src.length);}
+$('save').onclick=async()=>{try{
+    if(EDITS.size){const out=patched();
+      if(FILE.handle){const w=await FILE.handle.createWritable();await w.write(out);await w.close();setSt('Saved index.html.');}
+      else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));a.download='index.html';a.click();setSt('Downloaded index.html. Replace the one in the project with it.');}
+      EDITS.clear();load(out,FILE.name,FILE.handle,FILE.dir);}
+    if(planDirty){if(FILE.dir){const fh=await FILE.dir.getFileHandle('story-plan.json',{create:true});const w=await fh.createWritable();await w.write(JSON.stringify(PLAN,null,2)+'\n');await w.close();}planDirty=false;}
+    updState();}catch(e){alert('Not saved: '+(e&&e.message||e)+'\n\nIf this is a syntax error, one of your edits broke the script (for example a stray ${ in a template line). Nothing was written.');}};
+$('revert').onclick=()=>{if(!confirm('Throw away all unsaved line edits?'))return;EDITS.clear();build();updState();};
+function load(text,name,handle,dir){const m=text.match(/<script>([\s\S]*)<\/script>/);if(!m){alert('No inline <script> in this file.');return;}
+  const scriptStart=m.index+'<script>'.length,src=m[1];let ast;try{ast=acorn.parse(src,{ecmaVersion:'latest',locations:true});}catch(e){alert('index.html does not parse: '+e.message);return;}
+  FILE={text,name,handle,dir,scriptStart,src,ast,lineOff:text.slice(0,scriptStart).split('\n').length-1};build();updState();}
+async function loadPlan(dir){PLAN=null;if(dir){try{const fh=await dir.getFileHandle('story-plan.json');PLAN=JSON.parse(await (await fh.getFile()).text());}catch(e){}}
+  if(!PLAN){try{PLAN=JSON.parse(localStorage.getItem('keeper-storyplan')||'null');}catch(e){}}if(!PLAN)PLAN=JSON.parse(JSON.stringify(PLAN0));planDirty=false;}
+$('openDir').onclick=async()=>{if(!window.showDirectoryPicker){alert('This browser cannot open folders. Use Chrome or Edge, or "Open index.html" (saving then downloads a file).');return;}
+  try{const dir=await window.showDirectoryPicker({mode:'readwrite'});const fh=await dir.getFileHandle('index.html');const text=await (await fh.getFile()).text();await loadPlan(dir);EDITS.clear();load(text,dir.name+'/index.html',fh,dir);}
+  catch(e){if(e&&e.name!=='AbortError')alert('Could not open: '+e.message+'\nPick the folder that holds index.html.');}};
+$('openFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;await loadPlan(null);EDITS.clear();load(await f.text(),f.name,null,null);e.target.value='';};
+/* ---------- search, filters, keys ---------- */
+function applySearch(){const q=$('q').value.trim().toLowerCase();document.querySelectorAll('.t').forEach(r=>{const hit=q&&r.querySelector('.ed').innerText.toLowerCase().includes(q);r.classList.toggle('hit',!!hit);r.style.display=q&&!hit?'none':'';});
+  document.querySelectorAll('.br').forEach(b=>{b.style.display=q&&!b.querySelector('.t.hit')?'none':'';});
+  if(q){const first=document.querySelector('.t.hit');document.querySelectorAll('details.beat').forEach(d=>{if(d.querySelector('.t.hit'))d.open=true;});if(first)first.scrollIntoView({block:'center'});}}
+$('q').oninput=()=>{clearTimeout(window._qt);window._qt=setTimeout(applySearch,150);};
+document.querySelectorAll('[data-hide]').forEach(c=>c.onchange=()=>document.body.classList.toggle('hide-'+c.dataset.hide,!c.checked));
+$('expand').onclick=()=>document.querySelectorAll('details.beat').forEach(d=>d.open=true);$('collapse').onclick=()=>document.querySelectorAll('details.beat').forEach(d=>d.open=false);
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&!document.activeElement.isContentEditable){e.preventDefault();$('q').focus();}
+  if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();if(!$('save').disabled)$('save').click();}});
+addEventListener('beforeunload',e=>{if(EDITS.size||planDirty){e.preventDefault();e.returnValue='';}});
+if(!window.acorn)setSt('Could not load the parser (acorn) from jsdelivr. This tool needs a network connection once.');
+</script>
+</body>
+</html>

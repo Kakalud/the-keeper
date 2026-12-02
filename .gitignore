@@ -1,0 +1,7 @@
+dbg.html
+tests/out/
+tools/faces/assets/
+tools/faces/out/
+__pycache__/
+*.pyc
+.DS_Store
