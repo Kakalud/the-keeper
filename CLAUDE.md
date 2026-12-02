@@ -4,6 +4,8 @@ A moral-choice horror game about a lighthouse keeper, played with left/right dra
 
 **Dev tools (never ship):** `tools/storymap.html` is the story map: open it in Chrome/Edge, click *Open project folder*, pick this folder. It shows every night as a tree of beats → conditions → choices → lines, lets you edit any line in place and saves back into `index.html` (it re-parses before writing). It also runs convention checks (choice keys missing from `PHR`/`LBL`/`TEL_KEYS`, flags set but never read) and holds the plan for nights 1–7 in `story-plan.json`. It loads the acorn parser from jsdelivr, so it needs a network connection.
 
+**Story spine (dev only):** `tools/spine.html` is the high-level map of the plot: five nights × five threads (Ellis & Crane, Moss, the lamp & oil, the wife, real-or-in-his-head), every major decision with what it causes, dashed links for what comes back later, the endings map, and a "Loose ends" list. Data lives in `NIGHTS`/`LANES`/`SPINE`/`ENDINGS`/`LOOSE` at the top of its script: **update it whenever the story spine changes.** The user marks cards keep / change / cut / unclear and writes notes there; "My notes" gives a markdown list to paste into the chat. Treat those notes as design input.
+
 ## Where it runs
 
 - **Live:** a claude.ai artifact. Title "The Keeper", slug `556b2456-0170-485e-b4f6-e28e8d869a78`, https://claude.ai/artifact/BYmwpg4zQxVnZP2iNcjdDH (private to the owner until shared).

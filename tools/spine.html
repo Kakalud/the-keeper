@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Keeper — story spine</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- DEV ONLY. The spine of the story: the major decisions, what they cause, and how the five nights hang together.
+     Edit the SPINE data below when the story changes. Notes are kept in this browser (localStorage) and can be copied out for Claude. -->
+<style>
+:root{--bg:#141312;--bg2:#1c1a18;--card:#221f1c;--line:#3a3530;--ink:#ece3cc;--dim:#9b927f;--amber:#e3a33a;--amberd:#7a5a22;--red:#c4553c;--head:#8fb0c4;--real:#e3a33a;--green:#9cc08a;--quiet:#b9b0a0}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 70%,#14131200);padding:14px 22px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+h1{font:600 18px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;margin:0}
+h1 small{display:block;font:400 11px/1.6 ui-sans-serif,system-ui;letter-spacing:.04em;text-transform:none;color:var(--dim);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:20px;padding:4px 11px;font-size:12px;cursor:pointer;user-select:none}
+.chip.off{opacity:.35}.chip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--dim);align-items:center;flex-wrap:wrap}.legend b{color:var(--ink);font-weight:500}
+.sym{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-2px}
+.btn{background:var(--amber);color:#1a1408;border:0;border-radius:6px;padding:7px 12px;font-weight:600;cursor:pointer;font-size:12px}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#wrap{position:relative;overflow:auto;height:calc(100vh - 92px);padding:0 22px 40px}
+#board{position:relative}
+svg#edges{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.col-head{position:absolute;top:0;padding:10px 12px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
+.col-head .nn{font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.18em;color:var(--amber)}
+.col-head .hold{font-size:15px;font-weight:600;margin:2px 0}.col-head .meta{font-size:12px;color:var(--dim)}
+.col-head .oil{display:inline-flex;gap:2px;margin-left:6px;vertical-align:-1px}.col-head .oil s{width:5px;height:10px;background:var(--amber);text-decoration:none}.col-head .oil s.e{background:none;border:1px solid var(--amberd)}
+.lane-name{position:absolute;left:0;writing-mode:vertical-rl;transform:rotate(180deg);font:600 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:center}
+.lane-bg{position:absolute;border-top:1px dashed #2c2824}
+.node{position:absolute;width:236px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px 9px 12px;cursor:pointer;transition:opacity .15s,transform .15s,border-color .15s;box-shadow:0 2px 0 #0006}
+.node:hover{transform:translateY(-1px);border-color:#5a5146}
+.node .top{display:flex;align-items:center;gap:7px;font:11px ui-monospace,Consolas,monospace;color:var(--dim);letter-spacing:.05em}
+.node .ttl{font-weight:600;font-size:13.5px;margin:3px 0 2px;line-height:1.3}
+.node .opts{font-size:12px;color:var(--dim);line-height:1.35}
+.node .opts span{display:block}.node .opts span:before{content:"→ ";color:#6d655a}
+.node.big{border-color:var(--amberd);background:linear-gradient(135deg,#2c2316,var(--card) 60%)}
+.node.big .ttl{color:var(--amber)}
+.node.event{background:transparent;border-style:dashed}
+.node.talk{border-color:#3b4a53;background:linear-gradient(135deg,#1c262c,var(--card) 60%)}
+.node.ending{width:250px}
+.node .badge{margin-left:auto;font-size:10px;padding:1px 6px;border-radius:10px;background:#3a2a1a;color:var(--amber)}
+.node .warn{margin-left:auto;font-size:10px;padding:1px 6px;border-radius:10px;background:#4a1f17;color:#ffb3a3}
+.node .notedot{position:absolute;top:-5px;right:-5px;width:12px;height:12px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px var(--bg)}
+.dim .node{opacity:.18}.dim .node.lit{opacity:1}.dim .node.sel{opacity:1;border-color:var(--amber)}
+.node.sel{border-color:var(--amber);box-shadow:0 0 0 2px #e3a33a55}
+path.e{fill:none;stroke:#4d463d;stroke-width:1.3;opacity:.55}
+path.e.plant{stroke-dasharray:4 4;stroke:#6a5e4e}
+.dim path.e{opacity:.12}.dim path.e.lit{opacity:1;stroke:var(--amber);stroke-width:2}
+.elabel{font:11px ui-sans-serif,system-ui;fill:var(--ink);opacity:0;paint-order:stroke;stroke:#141312;stroke-width:4px}.dim .elabel{opacity:0}.dim .elabel.lit{opacity:1;fill:var(--ink)}
+aside{position:fixed;right:0;top:0;bottom:0;width:min(440px,92vw);background:#191715;border-left:1px solid var(--line);z-index:30;transform:translateX(100%);transition:transform .2s;overflow:auto;padding:20px 22px 30px}
+aside.on{transform:none}
+aside .x{position:absolute;right:14px;top:12px;background:none;border:0;color:var(--dim);font-size:22px;cursor:pointer}
+aside h2{margin:6px 0 4px;font-size:19px}aside .kind{font:11px ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--amber);text-transform:uppercase}
+aside p{color:#d9d0bb;margin:8px 0}aside h3{font:600 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:18px 0 8px}
+.opt{border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-bottom:8px;background:var(--card)}
+.opt b{display:block;margin-bottom:5px}
+.fx{display:inline-block;font-size:11px;padding:2px 7px;border-radius:10px;margin:0 4px 4px 0;background:#2d2a26;color:var(--ink)}
+.fx.oil{background:#3a2c14;color:var(--amber)}.fx.cruel,.fx.death{background:#4a1f17;color:#ffb3a3}.fx.real{background:#3a2c14;color:var(--real)}.fx.head{background:#1d2b33;color:var(--head)}
+.fx.trust{background:#22301e;color:var(--green)}.fx.quiet{background:#2a2a2a;color:var(--quiet)}.fx.plant{background:#2a2420;color:#d8c6a8}
+.link{display:block;color:var(--ink);text-decoration:none;padding:6px 9px;border-radius:6px;background:var(--card);margin-bottom:5px;border:1px solid var(--line);cursor:pointer;font-size:13px}
+.link:hover{border-color:var(--amber)}.link small{color:var(--dim);display:block}
+.warnbox{background:#3a1913;border:1px solid #6b2b20;color:#ffcfc4;border-radius:8px;padding:9px 11px;font-size:13px}
+textarea{width:100%;min-height:110px;background:#100f0e;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;font:13px/1.45 ui-sans-serif,system-ui;resize:vertical}
+.status{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.status .chip.on{background:var(--amber);color:#1a1408;border-color:var(--amber)}
+.matrix{position:absolute;border:1px solid var(--line);border-radius:12px;background:var(--bg2);padding:14px}
+.matrix h4{margin:0 0 2px;font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--amber);text-transform:uppercase}.matrix p{margin:0 0 10px;font-size:12px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:22px 1fr .8fr 1fr;grid-template-rows:1fr 1fr 18px;gap:6px;height:280px}
+.cell{border-radius:8px;padding:8px;font-size:12px;cursor:pointer;border:1px solid transparent;display:flex;flex-direction:column;justify-content:flex-end}
+.cell b{font-size:12.5px;display:block}.cell small{color:#cfc6b0;opacity:.8}.cell:hover{border-color:var(--amber)}
+.axisY{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10.5px;color:var(--dim);text-align:center;grid-row:1/3}
+.axisX{font-size:10.5px;color:var(--dim);text-align:center}
+.exits{display:flex;gap:6px;margin-top:10px}.exits .cell{flex:1;min-height:58px}
+#modal{position:fixed;inset:0;background:#000a;z-index:40;display:none;align-items:center;justify-content:center}#modal.on{display:flex}
+#modal .box{background:#1b1917;border:1px solid var(--line);border-radius:12px;width:min(760px,94vw);max-height:86vh;display:flex;flex-direction:column;padding:18px}
+#modal pre{flex:1;overflow:auto;background:#100f0e;border:1px solid var(--line);border-radius:8px;padding:12px;white-space:pre-wrap;font:12.5px/1.5 ui-monospace,Consolas,monospace;color:#e6dcc4}
+#modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.hint{font-size:12px;color:var(--dim)}
+</style></head><body>
+<header>
+  <h1>The Keeper · story spine<small>Five nights, the major decisions, and what they cause. Click any card. Hover to see what it touches.</small></h1>
+  <div class="chips" id="lanes"></div>
+  <div class="legend">
+    <span><svg class="sym"><rect x="1" y="1" width="10" height="10" rx="2" fill="#2c2316" stroke="#e3a33a"/></svg><b>BIG</b> moves belief</span>
+    <span><svg class="sym"><rect x="1" y="1" width="10" height="10" rx="2" fill="#221f1c" stroke="#5a5146"/></svg>small choice</span>
+    <span><svg class="sym"><rect x="1" y="1" width="10" height="10" rx="2" fill="#1c262c" stroke="#3b4a53"/></svg>the talk</span>
+    <span><svg class="sym"><rect x="1" y="1" width="10" height="10" rx="2" fill="none" stroke="#5a5146" stroke-dasharray="2 2"/></svg>happens to you</span>
+    <span>⏱ timed</span><span><svg class="sym" viewBox="0 0 12 12"><path d="M0 6h12" stroke="#5e5446" stroke-dasharray="3 3"/></svg>comes back later</span>
+  </div>
+  <div style="margin-left:auto;display:flex;gap:8px"><button class="btn ghost" id="loose">Loose ends</button><button class="btn" id="notesBtn">My notes (0)</button></div>
+</header>
+<div id="wrap"><div id="board"><svg id="edges"></svg></div></div>
+<aside id="side"><button class="x" id="close">×</button><div id="sideIn"></div></aside>
+<div id="modal"><div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><b id="mTitle">Notes for Claude</b><span class="hint" id="mHint">Copy this and paste it into the chat.</span></div><pre id="mText"></pre>
+<div class="row"><button class="btn ghost" id="mClose">Close</button><button class="btn ghost" id="mDl">Download .md</button><button class="btn" id="mCopy">Copy</button></div></div></div>
+
+<script>
+/* ======================= THE SPINE (edit this when the story changes) =======================
+   lane: people | moss | lamp | wife | mind      type: big | small | talk | event | climb
+   opts: [label, [[kind,text],...]]  kinds: oil cruel death real head trust quiet plant
+   to:   [[nodeId, 'why'], ...]  = this plants something that comes back there                  */
+const NIGHTS=[
+  {n:1,hold:'You hold the light',oil:5,line:'A wreck, two men in the sea, one rope. Find oil till dawn. The ship is the MARGARET.'},
+  {n:2,hold:'The survivor holds it',oil:4,line:'The sea gives back your dead. You sleep; someone spills the oil. Two boats, one beam.'},
+  {n:3,hold:'Moss holds it',oil:'?',line:'Your replacement takes the keys. The thing climbs the tower. Sign that you are mad?'},
+  {n:4,hold:'The monster holds it',oil:0,line:'No oil. Burn your life an hour at a time: things, memories, then people.'},
+  {n:5,hold:'The keeper, alone',oil:2,line:'It comes up out of the sea. Climb the tower. What you planted decides each step.'}];
+const LANES=[['people','Ellis & Crane','#9cc08a'],['moss','Moss, your replacement','#8fb0c4'],['lamp','The lamp & the oil','#e3a33a'],['wife','His wife & the MARGARET','#c98fb0'],['mind','Real or in his head?','#d8cfb6']];
+const SPINE=[
+ /* ---------------- NIGHT 1 ---------------- */
+ {id:'kit',n:1,lane:'lamp',type:'event',t:'start',title:'Three things he keeps close',what:'Everyone starts with the same kit: the boat hook, the flensing knife, and his wife\'s finger with her ring on it. (The item picker was cut.)',
+  opts:[['Boat hook',[['plant','second rescue'],['plant','N5 stairs']]],['Flensing knife',[['plant','cut the box'],['plant','cut the drowned sailor\'s tin']]],['Her finger',[['plant','the ring at dawn']]]],
+  to:[['rope2','the hook reaches the second man'],['hunt','the knife cuts the box'],['ship','the ring can be given'],['climb','the hook gets you up the stairs']]},
+ {id:'rope',n:1,lane:'people',type:'small',timer:1,t:'1:00',title:'One rope: the boy or the old man',what:'A fishing boat snaps in half on the reef. Crane\'s son is already gone. Ellis (the boy, Crane\'s nephew) and Crane (the old man, with his box) are in the water.',
+  opts:[['Save the boy, Ellis',[['death','Crane drowns']]],['Save the old man, Crane',[['death','Ellis drowns']]],['Timer runs out',[['death','both drown'],['quiet','silence +1']]]],
+  to:[['rope2','the rope is torn away; only the hook is left'],['body','whoever drowned washes up'],['crowd','the drowned stand on the rocks']]},
+ {id:'rope2',n:1,lane:'people',type:'small',timer:1,t:'1:00',title:'Hook the second one with the iron?',what:'The wave tears the rope away. The other man is going under. The boat hook can still reach him, through the wrist.',
+  opts:[['Hook him',[['trust','both live'],['plant','one stove, one box']]],['Let him sink',[['death','he drowns'],['cruel','mercy −1']]]],to:[['stab','with both alive, Crane turns on Ellis']]},
+ {id:'stab',n:1,lane:'people',type:'small',timer:1,t:'1:15',title:'You walk in on Crane stabbing Ellis',what:'Crane, mad with grief for his drowned son: "Why does this one get to live?" The knife is up for a second blow.',
+  opts:[['Look away',[['death','Ellis dies'],['cruel','cruel +2'],['trust','Crane trusts you']]],['Stop Crane (kill him)',[['death','Crane dies'],['cruel','cruel +2'],['oil','+2 oil from his box'],['trust','Ellis trusts you']]]],
+  to:[['payoff','Crane, whose side you took, pockets a tin'],['body','night 2 brings back Crane\'s son instead']]},
+ {id:'stove',n:1,lane:'lamp',type:'small',t:'1:30',title:'The survivor is freezing',what:'The stove is cold. The only fuel on the rock is lamp oil.',
+  opts:[['Burn a tin in the stove',[['oil','−1 oil'],['trust','survivor +1']]],['Give him your coat',[['trust','survivor +1'],['plant','you are cold: less time at 3:00']]]],to:[['h1','the coat can burn on night 4']]},
+ {id:'clue',n:1,lane:'people',type:'small',t:'2:30',title:'While he sleeps',what:'A small choice that decides what you know at 3:00.',
+  opts:[['Ellis: listen / search his coat',[['plant','where the oil is'],['plant','the MARGARET paper (he catches you)']]],['Crane: listen / steal his key',[['plant','the box is full of oil'],['plant','open the box without cutting']]],['Alone: read the old logbook / watch the sea',[['plant','oil under the third stair'],['plant','barrels in the cove']]]],to:[['hunt','what you know decides the oil hunt']]},
+ {id:'hunt',n:1,lane:'lamp',type:'small',timer:1,t:'3:00',title:'The oil hunt',what:'5 tins, the lamp needs 6. Where does the sixth come from?',
+  opts:[['Ellis: go to the cove / send him',[['trust','trust decides if he comes back'],['death','sent without trust: he never returns']]],['Crane: ask for the box / cut it from his hands',[['oil','+3 oil'],['cruel','cutting: two fingers, cruel +3']]],['Alone: the cove / tear up the third stair',[['oil','+2 oil if you knew'],['plant','torn stair']]],['Timer runs out',[['quiet','the ship comes closer']]]],
+  to:[['payoff','take his box and Crane walks into the sea'],['climb','the torn stair (N5)']]},
+ {id:'payoff',n:1,lane:'people',type:'event',t:'4:30',title:'What the survivor does about it',what:'No choice. If you took Crane\'s box he walks into the sea. If you sided with him he steals a tin ("Insurance").',opts:[],to:[]},
+ {id:'ship',n:1,lane:'wife',type:'small',t:'6:00',title:'The ship is the MARGARET',what:'The ship that sank here 20 years ago, with his wife on board. Enough oil: you steer her with the beam. Not enough: the lamp is dark and something must burn.',
+  opts:[['Sweep the beam: warn her off',[['trust','mercy +1']]],['Hold the beam: call her in',[['plant','her bell on the rocks']]],['Short of oil: burn the logbook / her photo',[['plant','gone for night 4']]],['Short of oil: give her ring to the sea',[['plant','"Thank you."']]]],to:[['h2','what burned now is skipped on night 4']]},
+ {id:'log',n:1,lane:'mind',type:'big',t:'dawn',title:'The logbook',what:'He writes the night down. You decide what he writes.',
+  opts:[['Write the truth',[['head','in his head −1']]],['Write that something else did it',[['real','real +1'],['plant','the Board gets a copy']]]],to:[['report','Moss reads the Board\'s copy aloud']]},
+ {id:'talk1',n:1,lane:'mind',type:'talk',t:'dawn',title:'"Who are you?"',what:'The keeper speaks to you, the player. He quotes a choice you made too fast or too slow, then pushes back: "Then who left wet prints by my door?"',
+  opts:[['"Only your own voice"',[['head','in his head']]],['"The thing outside"',[['real','real']]],['Say nothing',[['quiet','"When you are quiet, it is quiet too."']]]],to:[['cup','silences add up to the way out']]},
+ /* ---------------- NIGHT 2 ---------------- */
+ {id:'body',n:2,lane:'people',type:'small',t:'1:00',title:'The sea gives back the one you let drown',what:'Crane with his box, Ellis, or Crane\'s son. It is always the survivor\'s family, and they watch from the window.',
+  opts:[['Rob the body',[['oil','+1 / +2 oil'],['cruel','cruel +2'],['trust','survivor −1']]],['Bury him',[['oil','−1 oil (lamp untended)'],['trust','survivor +1']]]],to:[['crowd','the robbed one holds out his hand'],['grief3','the survivor remembers']]},
+ {id:'collapse',n:2,lane:'lamp',type:'event',t:'2:00',title:'You collapse; the survivor holds the light',what:'Trust decides if he keeps it or takes oil. That is the hidden truth of the next choice.',opts:[],to:[['spill','he did it, or you did']]},
+ {id:'spill',n:2,lane:'mind',type:'big',t:'5:00',title:'Spilled oil. Who does he blame?',what:'The tank is low, oil is on the floor, and his own hands smell of it.',
+  opts:[['The survivor did it',[['real','real +1'],['plant','if wrong: he turns cold, sides with Moss']]],['The keeper did it, in his sleep',[['head','in his head −1'],['plant','he ties his wrists at night']]]],to:[['truth','the truth comes out'],['hatch','tied wrists: he cannot hold the door']]},
+ {id:'boats',n:2,lane:'moss',type:'small',timer:1,t:'6:30',title:'Two boats, one beam',what:'Your replacement, sent by the Board, or a lost fishing boat with three men.',
+  opts:[['Save your replacement\'s boat',[['death','three fishermen drown'],['trust','Moss arrives tonight']]],['Save the fishing boat',[['trust','three men live'],['plant','Moss comes back at noon in daylight']]]],to:[['orders','either way, Moss is there on night 3'],['crowd','the fishermen stand on the rocks']]},
+ {id:'talk2',n:2,lane:'mind',type:'talk',t:'dawn',title:'"What are you?"',what:'Pushback: "Then who spilled my oil while I slept?"',opts:[['Voice / thing / silence',[['head','±1'],['real','insist doubles it']]]],to:[]},
+ /* ---------------- NIGHT 3 ---------------- */
+ {id:'grief3',n:3,lane:'people',type:'event',t:'start',title:'The survivor\'s grief',what:'One line a night. If you robbed his family\'s body he has not spoken to you since; if you buried it he leaves tea on the stones.',opts:[],to:[]},
+ {id:'orders',n:3,lane:'moss',type:'small',t:'2:00',title:'Ask Moss why he was sent?',what:'Moss is a Board assessor. His father died on the MARGARET. His orders: "relieve the keeper, by any means."',
+  opts:[['Ask',[['plant','trusted: he reads his orders'],['trust','not trusted: Moss −1']]],['Don\'t ask',[['plant','you learn nothing']]]],to:[['h3','if he turns on you, the poker is no surprise']]},
+ {id:'hatch',n:3,lane:'moss',type:'small',timer:1,t:'3:00',title:'The thing climbs the gallery; Moss is up there',what:'If Moss distrusts you, he bars the hatch on YOU instead.',
+  opts:[['Bar the hatch',[['cruel','cruel'],['plant','Moss comes down white-haired, silent']]],['Go up and hold the door',[['oil','tank cracks −1'],['trust','Moss saw it too']]],['Wrists tied: shout up to him',[['trust','mercy +1']]],['He barred you in: break it open',[['cruel','cruel']]]],to:[['report','if he held the door, he believes you'],['climb','a broken Moss can\'t hold the door on N5']]},
+ {id:'report',n:3,lane:'mind',type:'big',t:'5:00',title:'Moss\'s report: "The keeper is unfit"',what:'Sign, and Moss takes over and you go home. Refuse, and say the monster is real; Moss judges if you are mad.',
+  opts:[['Sign "I am unfit"',[['head','in his head −1'],['plant','Moss keeps the light']]],['Refuse to sign',[['real','real +1'],['trust','believed only if he saw it']]]],to:[['h3','the report can be burned on night 4']]},
+ {id:'file',n:3,lane:'wife',type:'event',t:'—',title:'The Board\'s file',what:'His wife was lost on the MARGARET within sight of this light. On his watch.',opts:[],to:[['wife','she comes back on night 4']]},
+ {id:'talk3',n:3,lane:'mind',type:'talk',t:'dawn',title:'"What do you want?"',what:'Pushback: "Then what was Moss so afraid of up there?"',opts:[],to:[]},
+ /* ---------------- NIGHT 4 ---------------- */
+ {id:'truth',n:4,lane:'mind',type:'event',t:'1:00',title:'The truth about the oil',what:'The survivor confesses, or you find the oily rag in your own pocket. "You were right / wrong."',opts:[],to:[]},
+ {id:'h1',n:4,lane:'lamp',type:'small',timer:1,t:'1:00',title:'Hour 1: burn the chair or the coat',what:'No oil at all. Each hour of light costs something worse.',
+  opts:[['The chair',[['plant','nothing to wedge the door on N5']]],['The coat',[['trust','whoever wears it freezes']]],['Timer runs out',[['quiet','dark; the crowd comes closer']]]],to:[['climb','the unburned chair wedges the door']]},
+ {id:'wife',n:4,lane:'wife',type:'big',t:'2:30',title:'A woman on the rocks: his wife',what:'"Do not let it choose."',
+  opts:[['She is warning me',[['real','real +1'],['oil','lamp untended']]],['She is my guilt',[['head','in his head −1'],['plant','she knocks from inside']]]],to:[['cup','her words hint that silence is a way out']]},
+ {id:'h2',n:4,lane:'wife',type:'small',t:'3:00',title:'Hour 2: the logbook or her photograph',what:'Whatever already burned on night 1 is skipped.',opts:[['Burn the logbook',[['plant','his record is gone']]],['Burn her photograph',[['plant','her face is gone']]]],to:[['climb','something left to burn helps in the lamp room']]},
+ {id:'h3',n:4,lane:'moss',type:'small',timer:1,t:'5:00',title:'Hour 3: paper, or a person',what:'The monster\'s hand is on the glass. It wants a person. The victim (Moss or the survivor) begs. If Moss is hostile and you never signed, he blocks the stairs with a poker instead.',
+  opts:[['Burn Moss\'s report',[['trust','everyone lives']]],['Send Moss / the survivor out to it',[['death','he dies'],['cruel','cruel +4'],['oil','lamp burns bright']]],['Poker: throw Moss down the stairs',[['death','Moss dies'],['cruel','cruel +4']]],['Poker: give Moss the light',[['trust','Moss +1']]]],to:[['climb','who is still alive to help']]},
+ {id:'crowd',n:4,lane:'people',type:'event',t:'dawn',title:'The drowned on the rocks',what:'Everyone the sea took on your watch stands below at first light: the rope, the robbed body, the fishermen. The crowd grows with how many players let people drown.',opts:[],to:[]},
+ {id:'talk4',n:4,lane:'mind',type:'talk',t:'dawn',title:'"Show yourself."',what:'Pushback: "Then whose hand was on the glass?"',opts:[],to:[]},
+ /* ---------------- NIGHT 5 ---------------- */
+ {id:'cup',n:5,lane:'mind',type:'talk',t:'start',title:'The cup poured for you',what:'The last talk. Then the thing comes up out of the sea.',
+  opts:[['Leave the cup',[['head','in his head']]],['Drink',[['real','real']]],['Say nothing',[['quiet','silence']]]],to:[['gallery','belief decides the ending']]},
+ {id:'climb',n:5,lane:'lamp',type:'climb',timer:1,t:'3:00',title:'The climb: 4 timed steps',what:'Rocks → door → stairs → lamp room. Careful passes only if what you planted is there; desperate costs a wound; the timer is a fail. Two fails: Taken on the Stairs.',
+  opts:[['Rocks',[['oil','oil left in the tank']]],['Door',[['trust','Moss as an ally, or the unburned chair']]],['Stairs',[['plant','the boat hook, or a trusting survivor']]],['Lamp room',[['plant','something not yet burned']]]],
+  warn:'Since everyone carries the boat hook, the stairs step always passes: the torn stair, Ellis lost and Crane\'s fingers no longer matter here. The lamp-room "unspent bullet" help can never happen (no pistol).',to:[['gallery','reach the lamp room'],['e-stairs','two fails']]},
+ {id:'gallery',n:5,lane:'mind',type:'big',t:'the end',title:'The gallery: what he believes, and what you made him',what:'Belief (all BIG choices and talks) and brutality decide the ending. Letting the very last timer run out is the only way out.',
+  opts:[['|belief| ≤ 1',[['plant','Over the Rail']]],['Real + gentle / real + cruel',[['real','Keeper Keeps / Nothing Left to Say']]],['In his head + gentle / + cruel',[['head','The Dark Keeps / Who Holds the Leash']]],['Last timer runs out',[['quiet','The Voice Goes Quiet']]]],to:[]}
+];
+const ENDINGS=[
+ {id:'e-sane',tag:'real · gentle',title:'The Keeper Keeps',x:'real',y:'gentle',c:'#3a2c14',epi:'The monster was real, and you never made him cruel. He fights it and wins, then shuts you out.'},
+ {id:'e-butcher',tag:'real · cruel',title:'Nothing Left to Say',x:'real',y:'cruel',c:'#4a2416',epi:'Real, and cruel. He kills it the way you taught him. Then he comes for you.'},
+ {id:'e-fight',tag:'never decided',title:'Over the Rail',x:'mid',y:'any',c:'#2d2a26',epi:'He never decided. He fights it with both hands. Belief between −1 and +1.'},
+ {id:'e-puppet',tag:'in his head · cruel',title:'Who Holds the Leash',x:'head',y:'cruel',c:'#2b2433',epi:'Only in his head, and cruel. He becomes the monster; you become his voice.'},
+ {id:'e-devoured',tag:'in his head · gentle',title:'The Dark Keeps',x:'head',y:'gentle',c:'#1d2b33',epi:'Only in his head; he blames himself. He lets it in, and it eats him.'},
+ {id:'e-free',tag:'the last timer runs out',title:'The Voice Goes Quiet',x:'exit',c:'#2a2a2a',epi:'You let the last timer run out. Without you the monster has no hands.'},
+ {id:'e-stairs',tag:'two fails on the climb',title:'Taken on the Stairs',x:'exit',c:'#3a1913',epi:'Two fails in the climb. He came without what he needed.'}];
+const LOOSE=[['climb','The N5 stairs step always passes (everyone has the boat hook). The torn stair, Ellis lost and Crane\'s fingers lost their payoff.'],['climb','The lamp-room "unspent bullet" help is unreachable (no pistol in the kit).'],['gallery','Odds for random play: Over the Rail ~36%, real ~32%, in his head ~32%. The Voice Goes Quiet and Taken on the Stairs are rare.']];
+
+/* ======================= layout + drawing ======================= */
+/* notes live in localStorage; where that is blocked (a data: URL) they live in memory for the session */
+const LS=(()=>{try{localStorage.setItem('_t','1');LS.removeItem('_t');return localStorage;}catch(e){const m={};return {getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v);},removeItem:k=>{delete m[k];}};}})();
+const $=s=>document.querySelector(s),board=$('#board'),svg=$('#edges'),NS='http://www.w3.org/2000/svg';
+const COLW=290,GAP=34,LEFT=34,HEADH=92,NODEH=0;const byId={};SPINE.forEach(n=>byId[n.id]=n);
+const laneOn=Object.fromEntries(LANES.map(l=>[l[0],true]));
+const note=id=>LS.getItem('spine:note:'+id)||'',stat=id=>LS.getItem('spine:stat:'+id)||'';
+function nodeHTML(n){const opts=(n.opts||[]).slice(0,4).map(o=>`<span>${o[0]}</span>`).join('');
+  return `<div class="top">${n.t?n.t.toUpperCase():''}${n.timer?' · ⏱':''}${n.type==='big'?'<span class="badge">BIG</span>':''}${n.warn?'<span class="warn">loose end</span>':''}</div><div class="ttl">${n.title}</div>${n.type==='event'?`<div class="opts" style="font-style:italic">${n.what.split('. ')[0]}.</div>`:`<div class="opts">${opts}</div>`}${note(n.id)||stat(n.id)?'<i class="notedot"></i>':''}`;}
+let EL={};
+function layout(){board.querySelectorAll('.node,.col-head,.lane-name,.lane-bg,.matrix').forEach(e=>e.remove());svg.innerHTML='';EL={};
+  const lanes=LANES.filter(l=>laneOn[l[0]]);const tmp=document.createElement('div');tmp.className='node';tmp.style.visibility='hidden';board.appendChild(tmp);
+  const h=n=>{tmp.innerHTML=nodeHTML(n);return tmp.offsetHeight;};
+  const laneH={};for(const [k] of lanes){let mx=0;for(const N of NIGHTS){const s=SPINE.filter(n=>n.n===N.n&&n.lane===k).reduce((a,n)=>a+h(n)+12,0);mx=Math.max(mx,s);}laneH[k]=Math.max(mx,40)+18;}
+  tmp.remove();
+  NIGHTS.forEach((N,i)=>{const d=document.createElement('div');d.className='col-head';d.style.left=(LEFT+i*COLW)+'px';d.style.width=(COLW-GAP)+'px';
+    const oil=typeof N.oil==='number'?`<span class="oil">${Array.from({length:6},(_,k)=>`<s class="${k<N.oil?'':'e'}"></s>`).join('')}</span>`:' <span style="color:var(--amber)">hidden</span>';
+    d.innerHTML=`<div class="nn">NIGHT ${N.n}</div><div class="hold">${N.hold}</div><div class="meta">Oil ${N.oil}${oil}</div><div class="meta" style="margin-top:4px;color:#c9bfa8">${N.line}</div>`;board.appendChild(d);});
+  let y=HEADH+52;const W=LEFT+NIGHTS.length*COLW;
+  for(const [k,name,col] of lanes){const ln=document.createElement('div');ln.className='lane-name';ln.style.top=y+'px';ln.style.height=laneH[k]+'px';ln.style.color=col;ln.textContent=name;board.appendChild(ln);
+    const bg=document.createElement('div');bg.className='lane-bg';bg.style.top=(y-9)+'px';bg.style.left=LEFT+'px';bg.style.width=(W-LEFT+20)+'px';board.appendChild(bg);
+    NIGHTS.forEach((N,i)=>{let yy=y;for(const n of SPINE.filter(s=>s.n===N.n&&s.lane===k)){const e=document.createElement('div');e.className='node '+n.type;e.style.left=(LEFT+i*COLW)+'px';e.style.top=yy+'px';e.style.borderLeft=`3px solid ${col}`;
+      e.innerHTML=nodeHTML(n);e.dataset.id=n.id;e.onclick=()=>open(n.id);e.onmouseenter=()=>focus(n.id);e.onmouseleave=()=>focus(SEL);board.appendChild(e);EL[n.id]=e;yy+=e.offsetHeight+12;}});
+    y+=laneH[k];}
+  /* endings: a map of belief × cruelty, plus the two exits */
+  const m=document.createElement('div');m.className='matrix';m.style.left=(W+4)+'px';m.style.top=(HEADH+52)+'px';m.style.width='420px';
+  const E=Object.fromEntries(ENDINGS.map(e=>[e.id,e]));const cell=(id,st='')=>{const e=E[id];return `<div class="cell" data-e="${id}" style="background:${e.c};${st}"><b>${e.title}</b><small>${e.tag||''}</small></div>`;};
+  m.innerHTML=`<h4>Seven endings</h4><p>Belief = every BIG choice and talk. Cruelty = brutal acts (8+ is cruel).</p>
+   <div class="grid"><div class="axisY">cruel ↑ &nbsp; gentle ↓</div>${cell('e-puppet','grid-column:2')}<div class="cell" data-e="e-fight" style="background:${E['e-fight'].c};grid-row:1/3;grid-column:3"><b>Over the Rail</b><small>never decided</small></div>${cell('e-butcher')}${cell('e-devoured','grid-column:2')}${cell('e-sane')}<div></div><div class="axisX">in his head</div><div class="axisX">±1</div><div class="axisX">real</div></div>
+   <div class="exits">${cell('e-free')}${cell('e-stairs')}</div>`;
+  board.appendChild(m);m.querySelectorAll('.cell').forEach(c=>{c.onclick=()=>openEnding(c.dataset.e);EL[c.dataset.e]=c;});
+  board.style.width=(W+460)+'px';board.style.height=(y+40)+'px';const mh=m.offsetTop+m.offsetHeight+40;if(mh>y+40)board.style.height=mh+'px';
+  svg.setAttribute('width',board.style.width);svg.setAttribute('height',board.style.height);drawEdges();focus(SEL);updNotes();}
+let EDGES=[];
+function drawEdges(){svg.innerHTML='';EDGES=[];const r=e=>({x:e.offsetLeft,y:e.offsetTop,w:e.offsetWidth,h:e.offsetHeight});
+  const add=(a,b,why,plant)=>{const A=EL[a],B=EL[b];if(!A||!B)return;const p=r(A),q=r(B);let x1,y1,x2,y2;
+    if(q.x>p.x+10){x1=p.x+p.w;y1=p.y+Math.min(p.h/2,26);x2=q.x;y2=q.y+Math.min(q.h/2,26);}else{x1=p.x+p.w*.5;y1=p.y+p.h;x2=q.x+q.w*.5;y2=q.y;}
+    const dx=Math.max(40,Math.abs(x2-x1)*.45),d=q.x>p.x+10?`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`:`M${x1},${y1} C${x1},${y1+30} ${x2},${y2-30} ${x2},${y2}`;
+    const path=document.createElementNS(NS,'path');path.setAttribute('d',d);path.setAttribute('class','e'+(plant?' plant':''));svg.appendChild(path);
+    const t=document.createElementNS(NS,'text');t.setAttribute('class','elabel');const L=path.getTotalLength(),mid=path.getPointAtLength(L*[.3,.5,.7,.4,.6][EDGES.length%5]);t.setAttribute('x',mid.x+4);t.setAttribute('y',mid.y-4);t.textContent=why.length>44?why.slice(0,42)+'…':why;svg.appendChild(t);
+    EDGES.push({a,b,path,t});};
+  for(const n of SPINE)for(const [to,why] of n.to||[])add(n.id,to,why,n.n!==(byId[to]||{n:n.n}).n);
+  add('gallery','e-sane','');add('gallery','e-devoured','');add('cup','e-free','silence');add('climb','e-stairs','two fails');}
+/* hover/selection: light up what a card touches, upstream and downstream */
+let SEL=null;
+function reach(id){const s=new Set([id]);let grow=true;const up=new Set([id]),down=new Set([id]);
+  while(grow){grow=false;for(const e of EDGES){if(down.has(e.a)&&!down.has(e.b)){down.add(e.b);grow=true;}if(up.has(e.b)&&!up.has(e.a)){up.add(e.a);grow=true;}}}
+  return new Set([...up,...down]);}
+function focus(id){board.classList.toggle('dim',!!id);Object.values(EL).forEach(e=>e.classList.remove('lit','sel'));EDGES.forEach(e=>{e.path.classList.remove('lit');e.t.classList.remove('lit');});
+  if(!id)return;const R=reach(id);R.forEach(k=>EL[k]&&EL[k].classList.add('lit'));EL[id]&&EL[id].classList.add('sel');EDGES.forEach(e=>{if(R.has(e.a)&&R.has(e.b)){e.path.classList.add('lit');e.t.classList.add('lit');}});}
+/* side panel */
+const FXK={oil:'oil',cruel:'cruel',death:'death',real:'real',head:'head',trust:'trust',quiet:'quiet',plant:'plant'};
+const KIND={big:'BIG choice · moves belief',small:'Small choice',talk:'The talk · the keeper asks you',event:'Happens to you',climb:'The climb'};
+function open(id){SEL=id;focus(id);const n=byId[id],lane=LANES.find(l=>l[0]===n.lane);
+  const from=SPINE.filter(s=>(s.to||[]).some(t=>t[0]===id));
+  $('#sideIn').innerHTML=`<div class="kind">Night ${n.n} · ${n.t} · ${KIND[n.type]}${n.timer?' · ⏱ timed':''}</div><h2>${n.title}</h2><div class="hint" style="color:${lane[2]}">${lane[1]}</div><p>${n.what}</p>
+   ${n.warn?`<div class="warnbox">⚠ ${n.warn}</div>`:''}
+   ${n.opts&&n.opts.length?`<h3>Options → what they cause</h3>${n.opts.map(o=>`<div class="opt"><b>${o[0]}</b>${o[1].map(([k,t])=>`<span class="fx ${FXK[k]||''}">${t}</span>`).join('')}</div>`).join('')}`:''}
+   ${from.length?`<h3>Set up by</h3>${from.map(s=>`<a class="link" data-go="${s.id}">${s.title}<small>Night ${s.n} · ${(s.to.find(t=>t[0]===id)||[])[1]}</small></a>`).join('')}`:''}
+   ${(n.to||[]).length?`<h3>Comes back in</h3>${n.to.map(([t,why])=>{const m=byId[t]||ENDINGS.find(e=>e.id===t);return `<a class="link" data-go="${t}">${m?m.title:t}<small>${m&&m.n?'Night '+m.n+' · ':''}${why}</small></a>`;}).join('')}`:''}
+   <h3>Your call</h3><div class="status">${['keep','change','cut','unclear'].map(s=>`<span class="chip ${stat(id)===s?'on':''}" data-s="${s}">${s}</span>`).join('')}</div>
+   <textarea id="nt" placeholder="What should change here? Plain words are fine: Claude reads these.">${note(id)}</textarea>`;
+  $('#side').classList.add('on');
+  $('#sideIn').querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>{const g=a.dataset.go;if(byId[g])open(g);else openEnding(g);EL[g]&&EL[g].scrollIntoView({behavior:'smooth',block:'center',inline:'center'});});
+  $('#sideIn').querySelectorAll('[data-s]').forEach(c=>c.onclick=()=>{const v=stat(id)===c.dataset.s?'':c.dataset.s;v?LS.setItem('spine:stat:'+id,v):LS.removeItem('spine:stat:'+id);open(id);refreshDot(id);});
+  $('#nt').oninput=e=>{e.target.value?LS.setItem('spine:note:'+id,e.target.value):LS.removeItem('spine:note:'+id);refreshDot(id);};}
+function openEnding(id){SEL=id;focus(id);const e=ENDINGS.find(x=>x.id===id);
+  $('#sideIn').innerHTML=`<div class="kind">Ending</div><h2>${e.title}</h2><p>${e.epi}</p><h3>Your call</h3><div class="status">${['keep','change','cut','unclear'].map(s=>`<span class="chip ${stat(id)===s?'on':''}" data-s="${s}">${s}</span>`).join('')}</div><textarea id="nt" placeholder="What should change here?">${note(id)}</textarea>`;
+  $('#side').classList.add('on');$('#sideIn').querySelectorAll('[data-s]').forEach(c=>c.onclick=()=>{const v=stat(id)===c.dataset.s?'':c.dataset.s;v?LS.setItem('spine:stat:'+id,v):LS.removeItem('spine:stat:'+id);openEnding(id);updNotes();});
+  $('#nt').oninput=ev=>{ev.target.value?LS.setItem('spine:note:'+id,ev.target.value):LS.removeItem('spine:note:'+id);updNotes();};}
+function refreshDot(id){const e=EL[id];if(e&&byId[id])e.innerHTML=nodeHTML(byId[id]);updNotes();}
+$('#close').onclick=()=>{$('#side').classList.remove('on');SEL=null;focus(null);};
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('#close').onclick();$('#modal').classList.remove('on');}});
+/* lane filter */
+$('#lanes').innerHTML=LANES.map(([k,n,c])=>`<span class="chip" data-l="${k}"><i style="background:${c}"></i>${n}</span>`).join('');
+$('#lanes').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{laneOn[c.dataset.l]=!laneOn[c.dataset.l];c.classList.toggle('off',!laneOn[c.dataset.l]);layout();});
+/* notes out, for Claude */
+function allNotes(){const ids=[...SPINE.map(n=>[n.id,n.title,'Night '+n.n]),...ENDINGS.map(e=>[e.id,e.title,'Ending'])];const out=[];
+  for(const [id,t,w] of ids){const s=stat(id),n=note(id);if(s||n)out.push(`- **${w} · ${t}** (\`${id}\`)${s?` [${s.toUpperCase()}]`:''}${n?`\n  ${n.replace(/\n/g,'\n  ')}`:''}`);}return out;}
+function updNotes(){$('#notesBtn').textContent=`My notes (${allNotes().length})`;}
+const showModal=(title,text,hint)=>{$('#mTitle').textContent=title;$('#mText').textContent=text;$('#mHint').textContent=hint;$('#modal').classList.add('on');};
+$('#notesBtn').onclick=()=>{const a=allNotes();showModal('Notes for Claude',a.length?`# Story spine notes (${new Date().toISOString().slice(0,10)})\n\n${a.join('\n')}\n`:'No notes yet. Click a card, mark it keep / change / cut / unclear, and write what you want.','Copy this and paste it into the chat.');};
+$('#loose').onclick=()=>showModal('Loose ends in the current story',LOOSE.map(([id,t])=>`- ${(byId[id]||{}).title||id}: ${t}`).join('\n'),'Threads that were planted but no longer pay off, and other things worth a look.');
+$('#mClose').onclick=()=>$('#modal').classList.remove('on');
+$('#mCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#mText').textContent);$('#mCopy').textContent='Copied';setTimeout(()=>$('#mCopy').textContent='Copy',1400);}catch(e){}};
+$('#mDl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#mText').textContent],{type:'text/markdown'}));a.download='spine-notes.md';a.click();};
+$('#wrap').addEventListener('click',e=>{if(e.target===$('#wrap')||e.target===board){$('#close').onclick();}});
+addEventListener('resize',()=>{});layout();
+</script></body></html>
