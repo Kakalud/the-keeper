@@ -5,3 +5,4 @@ tools/faces/out/
 __pycache__/
 *.pyc
 .DS_Store
+.claude/settings.local.json
