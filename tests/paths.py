@@ -16,11 +16,6 @@ async def play_night(pg, night, plan, errs, shots=True):
         if await pg.locator('#end.on').count(): break
         if await pg.locator('#who.on').count():
             await pg.wait_for_timeout(400); await pg.click('#whoGrid .wc:not([disabled])'); await pg.wait_for_timeout(800); continue
-        if await pg.locator('#pick:not([hidden])').count():
-            await pg.wait_for_timeout(700)
-            for idx, k in enumerate(items):
-                for _ in range(1 if idx < 3 else 3): await pg.click(f'#pick .it[data-k="{k}"]'); await pg.wait_for_timeout(120)
-            await pg.click('#pickGo'); await pg.wait_for_timeout(2000); continue
         if await pg.locator('.opt.on').count():
             await pg.wait_for_timeout(300)
             prompts.append(await pg.locator('#text').inner_text())

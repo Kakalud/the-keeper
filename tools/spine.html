@@ -163,7 +163,7 @@ const SPINE=[
   opts:[['Leave the cup',[['head','in his head']]],['Drink',[['real','real']]],['Say nothing',[['quiet','silence']]]],to:[['gallery','belief decides the ending']]},
  {id:'climb',n:5,lane:'lamp',type:'climb',timer:1,t:'3:00',title:'The climb: 4 timed steps',what:'Rocks → door → stairs → lamp room. Careful passes only if what you planted is there; desperate costs a wound; the timer is a fail. Two fails: Taken on the Stairs.',
   opts:[['Rocks',[['oil','oil left in the tank']]],['Door',[['trust','Moss as an ally, or the unburned chair']]],['Stairs',[['plant','the boat hook, or a trusting survivor']]],['Lamp room',[['plant','something not yet burned']]]],
-  warn:'Since everyone carries the boat hook, the stairs step always passes: the torn stair, Ellis lost and Crane\'s fingers no longer matter here. The lamp-room "unspent bullet" help can never happen (no pistol).',to:[['gallery','reach the lamp room'],['e-stairs','two fails']]},
+  warn:'Since everyone carries the boat hook, the stairs step always passes: the torn stair, Ellis lost and Crane\'s fingers no longer matter here.',to:[['gallery','reach the lamp room'],['e-stairs','two fails']]},
  {id:'gallery',n:5,lane:'mind',type:'big',timer:1,t:'the end',title:'"Are you still with me?" Let him go, or stay',what:'At the rail he asks if you are still with him. Let him go works only if he faced the truth 3 of 4 times (the logbook truth, guessing the oil right, asking Moss, going down to his wife); otherwise the card is locked and shows his count. Stay with him: belief and brutality pick the ending. The butcher never asks.',
   opts:[['Let him go (ready)',[['plant','The Voice Goes Quiet']]],['Let him go (not ready)',[['plant','he holds on; the ending by belief']]],['Stay with him',[['real','real: Keeper Keeps / Nothing Left to Say'],['head','in his head: The Dark Keeps / Who Holds the Leash'],['plant','|belief| ≤ 1: Over the Rail']]],['Timer runs out',[['death','It Takes Him']]]],to:[['e-free','let go, when ready'],['e-taken','freeze']]}
 ];
@@ -176,7 +176,7 @@ const ENDINGS=[
  {id:'e-free',tag:'faced the truth, then let go',title:'The Voice Goes Quiet',x:'exit',c:'#2f3a2a',epi:'You made him face the truth, and at the end you let him go on purpose. Without you the monster has no hands.'},
  {id:'e-taken',tag:'froze at the very end',title:'It Takes Him',x:'exit',c:'#3a1913',epi:'He asked if you were still with him, and you froze. The monster takes him off the gallery.'},
  {id:'e-stairs',tag:'two fails on the climb',title:'Taken on the Stairs',x:'exit',c:'#3a1913',epi:'Two fails in the climb. He came without what he needed.'}];
-const LOOSE=[['climb','The N5 stairs step always passes (everyone has the boat hook). The torn stair, Ellis lost and Crane\'s fingers lost their payoff.'],['climb','The lamp-room "unspent bullet" help is unreachable (no pistol in the kit).'],['gallery','Odds for random play: Over the Rail ~36%, real ~32%, in his head ~32%. The Voice Goes Quiet and Taken on the Stairs are rare.']];
+const LOOSE=[['climb','The N5 stairs step always passes (everyone has the boat hook). The torn stair, Ellis lost and Crane\'s fingers lost their payoff.'],['gallery','Odds for random play: Over the Rail ~36%, real ~32%, in his head ~32%. The Voice Goes Quiet and Taken on the Stairs are rare.']];
 
 /* ======================= layout + drawing ======================= */
 /* notes live in localStorage; where that is blocked (a data: URL) they live in memory for the session */

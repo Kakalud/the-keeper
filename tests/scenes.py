@@ -1,6 +1,6 @@
 """Renders the story's tableaux: each scene drawn from a run state, so you can check that what happened is visible.
 Usage: HIDE_TITLE=1 python tests/make_dbg.py && python tests/scenes.py [name,name,...]
-Screenshots: tests/out/sc_<name>.png. Replaces the old faces_ig.py (photo portraits are gone)."""
+Screenshots: tests/out/sc_<name>.png."""
 import os, sys, asyncio
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'tests', 'out'); os.makedirs(OUT, exist_ok=True); os.chdir(OUT)

@@ -1,5 +1,5 @@
 """Writes dbg.html: index.html plus test hooks (window.__d for poking state, window.__fake() for fake friends on the board).
-Run before looks.py, faces_ig.py and board.py. dbg.html is git-ignored; never publish it."""
+Run before looks.py, scenes.py and board.py. dbg.html is git-ignored; never publish it."""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
