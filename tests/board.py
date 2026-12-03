@@ -1,4 +1,4 @@
-"""Renders the board with fake friends (tests/make_dbg.py hooks), one screenshot per tab: board_<d|m>_<tab>.png."""
+"""Renders the board with fake friends (tests/make_dbg.py hooks), screenshots: board_<d|m>_<top|keepers|choices>.png."""
 import os, asyncio
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'tests', 'out'); os.makedirs(OUT, exist_ok=True); os.chdir(OUT)
@@ -12,10 +12,9 @@ async def main():
             await pg.goto('file:///' + ROOT.replace('\\', '/') + '/dbg.html'); await pg.wait_for_timeout(2000)
             await pg.evaluate("window.__fake()"); await pg.click('#boardBtn'); await pg.wait_for_timeout(1200)
             await pg.screenshot(path=f'board_{tag}_top.png')
-            for t in ['styles', 'choices', 'scales', 'keepers', 'numbers']:
-                await pg.click(f'.btabs button[data-t="{t}"]'); await pg.wait_for_timeout(300)
-                await pg.evaluate("()=>{const el=document.querySelector('.btabs');document.getElementById('board').scrollTop=el.offsetTop-20}")
-                await pg.wait_for_timeout(200); await pg.screenshot(path=f'board_{tag}_{t}.png')
+            for i, part in enumerate(['keepers', 'choices']):
+                await pg.evaluate("i=>{const hs=document.querySelectorAll('#boardPage h3');const el=hs[hs.length-2+i];if(el)document.getElementById('board').scrollTop=el.offsetTop-20}", i)
+                await pg.wait_for_timeout(200); await pg.screenshot(path=f'board_{tag}_{part}.png')
             print(tag, 'errors', errs[:3]); await pg.close()
         await b.close()
 asyncio.run(main())

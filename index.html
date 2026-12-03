@@ -61,12 +61,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sxl i.me img{border-color:var(--key);box-shadow:0 0 0 2px var(--key)}.sxl i.me em{color:var(--key);font-weight:700}
 .chain.nights li{margin:10px 0;line-height:1.35}
 .ends{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.ends span{border:1.5px solid var(--ink);padding:5px 10px;font-size:15px}.ends span b{font-family:Silkscreen,monospace;font-weight:400;margin-right:4px}.ends span.top{background:var(--ink);color:var(--paper)}
-.bsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}.bsum div{background:var(--ink);color:var(--paper);padding:10px 12px;display:flex;flex-direction:column;gap:3px}.bsum small{font-family:Silkscreen,monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}.bsum b{font-weight:400;font-size:19px;line-height:1.15}.bsum span{font-size:14px;opacity:.8;font-style:italic}
-.btabs{display:flex;flex-wrap:wrap;gap:4px;margin:18px 0 12px;border-bottom:2px solid var(--ink)}.btabs button{box-shadow:none;border:2px solid var(--ink);border-bottom:0;background:transparent;color:var(--ink);font-family:Silkscreen,monospace;font-size:12px;padding:8px 14px;min-height:40px;margin-bottom:-2px}.btabs button.on{background:var(--ink);color:var(--paper)}.btabs button:hover{transform:none;box-shadow:none}
-.sgrid{position:relative;aspect-ratio:1/1;max-width:560px;margin:10px auto 26px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:2px solid var(--ink)}.sgrid .q{padding:10px 12px;display:flex;flex-direction:column;gap:3px}.sgrid .q b{font-family:Silkscreen,monospace;font-weight:400;font-size:13px}.sgrid .q span{font-size:13px;font-style:italic;opacity:.7;max-width:16em}
-.sgrid .tl{border-right:1px dashed var(--ink);border-bottom:1px dashed var(--ink)}.sgrid .tr{border-bottom:1px dashed var(--ink);background:rgba(20,18,16,.07);text-align:right;align-items:flex-end}.sgrid .bl{border-right:1px dashed var(--ink);justify-content:flex-end}.sgrid .br{background:rgba(20,18,16,.12);justify-content:flex-end;text-align:right;align-items:flex-end}
-.sgrid .ax{position:absolute;font-size:12px;font-style:italic;opacity:.65;white-space:nowrap}.ax-t{top:-20px;left:50%;transform:translateX(-50%)}.ax-b{bottom:-20px;left:50%;transform:translateX(-50%)}.ax-l{left:-8px;top:50%;transform:translate(-100%,-50%) rotate(-90deg);transform-origin:right center}.ax-r{right:-8px;top:50%;transform:translate(100%,-50%) rotate(90deg);transform-origin:left center}
-.sgrid i{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;font-style:normal;z-index:1}.sgrid i img{width:34px;height:34px;border:2px solid var(--ink);image-rendering:pixelated;background:var(--ink);object-fit:cover}.sgrid i em{font-style:normal;font-family:Silkscreen,monospace;font-size:9px;background:var(--paper);padding:0 2px}.sgrid i.me img{border-color:var(--key);box-shadow:0 0 0 2px var(--key)}
+.kl{display:flex;gap:10px;margin:4px 0}.kl span{font-family:Silkscreen,monospace;font-size:11px;letter-spacing:.04em}.kl .ok{color:#4f7a44}.kl .no{opacity:.55}
 .split{margin:14px 0}.split>b{font-weight:400;font-size:18px}.split .cbar{display:flex;gap:3px;margin-top:5px}.split .cbar div{background:var(--ink);color:var(--paper);padding:6px 8px;min-width:0}.split .cbar div:nth-child(2){background:#5d5448}.split .cbar div:nth-child(3){background:#8a7f6e}.split .cbar span{display:block;font-size:13px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.split .cbar p{margin:5px 0 0;display:flex;flex-wrap:wrap;gap:3px}.split .cbar img{width:22px;height:22px;image-rendering:pixelated;border:1px solid var(--paper);object-fit:cover}
 :root{--blood:#9e2a1f}
 .could{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:8px 0}.could div{border:1.5px solid rgba(20,18,16,.3);padding:8px 10px;display:flex;flex-direction:column;gap:4px;opacity:.8}.could b{font-weight:400;font-size:18px;line-height:1.1}.could span{font-size:14px;font-style:italic}.could small{font-family:Silkscreen,monospace;font-size:10px;letter-spacing:.04em;opacity:.7;margin-top:auto}.could div.me{opacity:1;background:var(--ink);color:var(--paper);border-color:var(--ink)}.could div.me b{color:var(--keyl)}
@@ -76,10 +71,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .rung.ok i{color:#4f7a44}.rung.no i{color:var(--blood,#9e2a1f)}.rung.no b,.rung.no span{opacity:.75}.ladder .lbelief{margin:8px 0 0;font-size:15px;opacity:.75;font-style:italic}
 .enights{list-style:none;padding:0;margin:6px 0;display:flex;flex-direction:column;gap:8px}.enights li{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start;border-left:4px solid var(--ink);padding:6px 0 6px 10px}.enights .nb{font-family:Silkscreen,monospace;font-size:22px;background:var(--ink);color:var(--paper);text-align:center;padding:4px 0}.enights b{font-weight:400;font-size:19px}.enights p{margin:3px 0 0;font-size:16px;line-height:1.35}
 .enights .n2{border-color:#6d7f8c}.enights .n3{border-color:#8a7f6e}.enights .n4{border-color:var(--blood)}.enights .n5{border-color:var(--keyl)}.enights .n4 .nb{background:var(--blood)}.enights .n5 .nb{background:var(--keyl);color:var(--ink)}
-.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.cm{border:1.5px solid var(--ink);padding:10px 12px}.cm>b{font-family:Silkscreen,monospace;font-weight:400;font-size:13px;letter-spacing:.04em}.cm>small{display:block;font-size:13px;font-style:italic;opacity:.7;margin-bottom:6px}
-.cr{display:grid;grid-template-columns:92px 1fr 46px 80px;gap:6px;align-items:center;font-size:13px;margin:3px 0}.cr .nm{display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden}.cr img{width:18px;height:18px;image-rendering:pixelated;object-fit:cover}.cr .cb{height:9px;background:rgba(20,18,16,.1)}.cr .cb i{display:block;height:100%;background:var(--ink)}.cr .cv{text-align:right;font-variant-numeric:tabular-nums}.cr .ct{font-family:Silkscreen,monospace;font-size:9px;opacity:.75;text-transform:uppercase}.cr.me{font-weight:700}.cr.me .cb i{background:var(--keyl)}.cr:first-of-type .ct{opacity:1;color:var(--blood)}
 #cq{position:absolute;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 104px);transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:min(680px,92vw);opacity:0;transition:opacity .4s;pointer-events:none}#cq.on{opacity:1}
-#cq span{font-family:Silkscreen,monospace;font-size:11px;letter-spacing:.04em;padding:5px 8px 4px;background:var(--ink);color:var(--paper);box-shadow:0 0 0 2px var(--paper)}#cq .good{color:#a9c49a}#cq .bad{color:var(--keyl)}#cq .blood{background:var(--blood,#9e2a1f);color:#fff}#cq .real{color:var(--keyl)}#cq .head{color:#9fb3c2}#cq .quiet{opacity:.85}
+#cq span{font-family:Silkscreen,monospace;font-size:11px;letter-spacing:.04em;padding:5px 8px 4px;background:var(--ink);color:var(--paper);box-shadow:0 0 0 2px var(--paper)}#cq .good{color:#a9c49a}#cq .bad{color:var(--keyl)}#cq .blood{background:var(--blood,#9e2a1f);color:#fff}#cq .real{color:var(--keyl)}#cq .head{color:#9fb3c2}#cq .quiet{opacity:.85}#cq .note{background:var(--paper);color:var(--ink);font-family:VT323,monospace;font-size:19px;letter-spacing:0;padding:3px 10px 1px;box-shadow:0 0 0 2px var(--ink)}#cq .note.red{color:var(--blood,#9e2a1f)}
 #spk{font-family:Silkscreen,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin:-4px 0 4px;min-height:0}#spk:empty{display:none}
 #tbar{position:fixed;left:0;top:0;height:8px;background:var(--paper);width:0}
 #band.urgent{animation:shake .11s infinite;border-color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
@@ -172,9 +165,6 @@ button:disabled{opacity:.5;cursor:wait}
 .wc b{font-family:Silkscreen,monospace;font-weight:400;font-size:15px}.wc small{font-size:13px;font-style:italic;opacity:.7;margin-top:-4px}
 .wc:hover{background:var(--ink);color:var(--paper)}.wc.taken{opacity:.45;box-shadow:none;cursor:default}.wc.taken:hover{background:transparent;color:var(--ink)}
 .bh{display:flex;justify-content:space-between;align-items:center;gap:12px}.bh h2{margin:0}
-.sup{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:8px 0}
-.sup div{border:1.5px solid var(--ink);padding:8px 10px 9px;display:flex;flex-direction:column;gap:1px}
-.sup small{font-family:Silkscreen,monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;opacity:.7}.sup b{font-family:VT323,monospace;font-size:26px;font-weight:400;line-height:1}.sup span{font-size:14px;font-style:italic;opacity:.8}
 .kcards{display:flex;flex-direction:column;gap:12px;margin:8px 0}
 .kc{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start;border-top:1.5px solid var(--ink);padding-top:12px}
 .kc img{width:72px;aspect-ratio:5/6;object-fit:cover;image-rendering:pixelated;background:var(--ink);border:1.5px solid var(--ink)}
@@ -362,8 +352,6 @@ const snd={
   splash(){burst('w','lowpass',1300,.55,.01,1.3);burst('b','lowpass',320,.9,.02,1.8);},
   rope(){tone(110,'sawtooth',.06,.02,.35,0,160);tone(140,'sawtooth',.05,.02,.3,.25,95);burst('w','bandpass',900,.15,.01,.25,3);},
   bell(){for(const [f,g] of [[196,.22],[541,.08],[1058,.04]])tone(f,'sine',g,.02,4.5,0,f*.985);},
-  knock(){for(let i=0;i<3;i++)burst('b','lowpass',220,1.1,.002,.18,1,i*.38);},
-  radio(){for(let i=0;i<14;i++)burst('w','bandpass',1700+Math.random()*900,.16,.01,.12,3,i*.16);for(let i=0;i<5;i++)tone(880,'sine',.05,.005,.08,.4+i*.22);},
   thud(){burst('b','lowpass',140,1.2,.003,.4);},
   commit(){burst('b','lowpass',120,.9,.004,.5);tone(48,'sine',.5,.01,.6,0,30);},
   sting(){tone(41,'sawtooth',.18,.6,2.5,0,39);burst('w','lowpass',400,.3,1.2,.8);},
@@ -656,7 +644,7 @@ function inside(){const fy=H*.8,u=M/100,dt=V.dt||.016,R=roomState();
   if(R.keyOnTable){const k=()=>{ctx.fillStyle=gy(220);ctx.fillRect(at(.83),ty-u*.7,u*2.6,u*.6);ctx.fillRect(at(.83),ty-u*1.3,u*.8,u*1.3);};k();hotDraw('key',k);}
   tableItems(tx0,tx1,ty,lx,u,R,at);
   if(R.box){const bw=s*1.7,bh=s*1.05,bx=R.box==='his'?at(.37):at(.62),b=()=>box(bx,ty-bh/2,bw,bh,{open:R.boxOpen,fingers:R.fingers});b();hotDraw('box',b);}
-  if(R.cups){for(let i=0;i<R.cups;i++)cup(at(.3+i*.09),ty,u,S.c.n5cup==='beast'&&i===R.cups-1?0:1,1);}
+  if(R.cups){for(let i=0;i<R.cups;i++)cup(at(.3+i*.09),ty,u,S.c.n5cup==='truth'&&i===R.cups-1?0:1,1);}
   else if(!R.sit&&!(S.f.both&&S.c.fight===undefined)){cup(at(.4),ty,u,0,1);cup(at(.48),ty,u,0,1);}
   for(const b of R.floor)figure(b.who,'lie',W*b.x,fy+u*3.5,u*(b.who==='crane'?3.2:2.9),{...PALE,hot:b.tag?'moss':b.who,tag:b.tag||NAME(b.who),tagH:2.4});
   if(R.kneel)figure('crane','kneel',W*.5+u*7,fy+u*3.5,u*2.6,{rim:1,hot:'crane',tag:'CRANE',tagH:11});
@@ -803,13 +791,14 @@ function leanUI(){const l=V.lean;const a=Math.max(0,-l),b=Math.max(0,l);
 function springBack(){const s=V.lean;if(!s)return;tween(p=>{V.lean=s*(1-p);leanUI();},220);}
 /* after every choice: a short strip of what it changed (oil, trust, cruelty, belief, silence). Diffed from a snapshot */
 function cqSnap(){try{return {oil:S.oil,trust:Object.assign({},S.trust),brut:typeof brut==='function'?brut():0,ship:S.ship||0,belief:typeof belief==='function'?belief():0,refuse:S.refuse||0,sv:S.survivor,moss:typeof mossHere==='function'?mossHere():false,mb:!!(S.f&&S.f.mossBroken)};}catch(e){return null;}}
-let cqT=null;function cqShow(a){const b=cqSnap();if(!a||!b)return;const c=[];
+let cqT=null,cqLast={c:[],t:0},CQN=null,cqP=null;
+function cqShow(a){const b=cqSnap();if(!b)return;let c=[];if(!a){if(performance.now()-cqLast.t<2500)c=cqLast.c.slice();}else{
   if(b.oil>a.oil)c.push(['good',`+${b.oil-a.oil} oil`]);else if(b.oil<a.oil)c.push(['bad',`−${a.oil-b.oil} oil`]);
   for(const k of Object.keys(b.trust)){const d=(b.trust[k]||0)-(a.trust[k]||0);if(d)c.push([d>0?'good':'bad',`${NM(k)} trusts you ${d>0?'more':'less'}`]);}
   if(b.brut>a.brut)c.push(['blood','Cruel']);if(b.ship>a.ship)c.push(['bad','The ship came closer']);
   if(b.belief>a.belief)c.push(['real','Monster: real']);else if(b.belief<a.belief)c.push(['head','Monster: in his head']);
-  if(b.refuse>a.refuse)c.push(['quiet','You said nothing']);if(a.sv&&!b.sv)c.push(['blood',`${NM(a.sv)} is gone`]);if(!a.mb&&b.mb)c.push(['blood','Moss is broken']);
-  if(!c.length)return;const el=$('cq');el.innerHTML=c.map(([k,t])=>`<span class="${k}">${esc(t)}</span>`).join('');el.classList.add('on');clearTimeout(cqT);cqT=setTimeout(()=>el.classList.remove('on'),4200);}
+  if(b.refuse>a.refuse)c.push(['quiet','You said nothing']);if(a.sv&&!b.sv)c.push(['blood',`${NM(a.sv)} is gone`]);if(!a.mb&&b.mb)c.push(['blood','Moss is broken']);cqLast={c:c.slice(),t:performance.now()};}
+  const note=CQN;CQN=null;if(!c.length&&!note)return;const el=$('cq');el.innerHTML=(note?`<span class="note${note.red?' red':''}">${keyHTML(note.t)}</span>`:'')+c.map(([k,t])=>`<span class="${k}">${esc(t)}</span>`).join('');el.classList.add('on');clearTimeout(cqT);cqT=setTimeout(()=>el.classList.remove('on'),5200);}
 function choose({prompt,left,right,timer=0,onLean,hint:hintText,ask}){
   return new Promise(async res=>{
     band.classList.remove('hide');$('spk').textContent=ask||'You decide for the keeper';await typeOut(textEl,prompt);setHot(prompt,left.label,right.label);
@@ -986,19 +975,19 @@ const PHR={hands:{boy:'saved the boy',old:'saved the old man',none:'froze and le
   clue:{listen:'listened in the dark',search:'searched Ellis\'s coat',key:'stole Crane\'s key',read:'read the old keeper\'s page',watch:'watched the sea'},
   gutter:{shield:'cupped the flame in bare hands',let:'let the flame gutter',cut:'cut the box from Crane\'s hands',cove:'went down to the cove',send:'sent Ellis to the cove',ask:'asked Crane for the box',take:'took Crane\'s box',stair:'tore up the stair',freeze:'froze when the flame died'},
   end:{warn:'warned the ship away',call:'called the ship in',burnlog:'burned the logbook',burnphoto:'burned her photograph',ring:'gave her ring to the sea',dark:'let the light die'},
-  log:{truth:'wrote the truth',lie:'wrote the lie'},why:{silent:'said nothing when the keeper asked who they were',voice:'told the keeper the monster was only in his head',beast:'told the keeper the monster was real'},
+  log:{truth:'wrote the truth',lie:'wrote the lie'},why:{truth:'told him the truth when he asked who chose',comfort:'comforted him when he asked who chose',silent:'said nothing when he asked who chose'},
   n2sea:{take:'robbed the drowned man the sea returned',bury:'buried the drowned man the sea returned'},n2oil:{him:'blamed the survivor for the spilled oil',me:'blamed the keeper himself for the spilled oil',thing:'said something came in and spilled the oil'},
   n2end:{relief:'saved the replacement\'s boat and let the fishing boat hit the reef',fishing:'saved the fishing boat and sent the replacement back',both:'held the beam on neither boat',dark:'let the light die before the boats came'},
-  n2why:{silent:'said nothing when the keeper asked what they were',voice:'told the keeper, again, the monster was in his head',beast:'told the keeper, again, the monster was real'},
+  n2why:{truth:'told him the truth about the spilled oil',comfort:'comforted him about the spilled oil',silent:'said nothing about the spilled oil'},
   n3ask:{ask:'asked Moss what he was sent to do',dont:'never asked Moss why he came'},
   n3hatch:{bar:'barred the hatch with Moss up there',hold:'held the gallery door against it',break:'broke open the hatch Moss barred on them',shout:'shouted up to Moss with the keeper\'s wrists tied',wait:'waited below while Moss faced it',freeze:'did nothing when it climbed the gallery'},
   n3report:{sign:'signed that the keeper was unfit',refuse:'refused to sign Moss\'s report'},
-  n3talk:{silent:'said nothing when the keeper asked what they wanted',voice:'told the keeper there was nothing on the gallery but him',beast:'told the keeper the monster wanted the light'},
+  n3talk:{truth:'told him the truth when he asked if he was mad',comfort:'comforted him when he asked if he was mad',silent:'said nothing when he asked if he was mad'},
   n4h1:{chair:'burned the chair for light',coat:'burned the coat for light',dark:'burned nothing in the first dark hour'},n4wife:{warn:'believed the drowned wife was warning him',guilt:'called the drowned wife his guilt'},
   n4h2:{log:'burned the logbook for light',photo:'burned her photograph for light',dark:'kept the logbook and the photograph, and the dark',none:'had nothing of hers left to burn'},
   n4h3:{report:'burned the Board\'s verdict for light',someone:'sent someone out to the monster for light',throw:'threw Moss down the stairs',give:'gave Moss the light',dark:'gave the monster nothing'},
-  n4talk:{silent:'said nothing when the keeper asked them to show themselves',voice:'told the keeper the monster was his own reflection',beast:'promised the keeper the monster was coming'},
-  n5cup:{silent:'left the cup neither full nor empty',beast:'drank the keeper\'s cup: the monster was real',voice:'left the keeper\'s cup: the monster was in his head'},
+  n4talk:{truth:'told him the truth about what he burned',comfort:'comforted him about what he burned',silent:'said nothing about what he burned'},
+  n5cup:{truth:'told him the truth at the last cup',comfort:'comforted him at the last cup',silent:'said nothing at the last cup'},
   n5s1:{pass:'ran up the rocks in the light',cost:'turned and faced it on the rocks',fail:'fell on the rocks'},n5s2:{pass:'held the door',cost:'left the door open behind them',fail:'lost the door'},n5s3:{pass:'made it up the stairs',cost:'climbed the wall',fail:'fell on the stairs'},n5s4:{pass:'lit the lamp in time',cost:'fled onto the gallery',fail:'found nothing left to burn'},
   n5end:{stairs:'were taken on the stairs',sane:'were burned off the rock by a sane man',butcher:'were butchered without a word',puppet:'ended on the keeper\'s leash',devoured:'ate the rock, the light and the keeper',fight:'went over the rail with him',free:'let him go, and the light kept itself',taken:'froze, and the monster took him'}};
 const LBL={hands:{boy:'Saved the boy',old:'Saved the old man',none:'Froze at the rope'},gaff:{hook:'Used the boat hook',let:'Held the boat hook back'},fight:{side:'Looked away',kill:'Stopped Crane'},
@@ -1006,14 +995,14 @@ const LBL={hands:{boy:'Saved the boy',old:'Saved the old man',none:'Froze at the
   clue:{listen:'Listened',search:'Searched his coat',key:'Stole the key',read:'Read the last page',watch:'Watched the sea'},
   gutter:{shield:'Cupped the flame',let:'Let it gutter',cut:'Cut the box free',cove:'Went to the cove',send:'Sent Ellis',ask:'Asked for the box',take:'Took the box',stair:'Tore up the stair',freeze:'Froze'},
   end:{warn:'Warned the ship away',call:'Called the ship in',burnlog:'Burned the logbook',burnphoto:'Burned her photograph',ring:'Gave her ring to the sea',dark:'Let the light die'},
-  log:{truth:'Wrote the truth',lie:'Wrote the lie'},why:{silent:'Said nothing',voice:'"Only your voice"',beast:'"The thing outside"'},
+  log:{truth:'Wrote the truth',lie:'Wrote the lie'},why:{truth:'The truth',comfort:'Comfort',silent:'Said nothing'},
   n2sea:{take:'Robbed the drowned',bury:'Buried the drowned'},n2oil:{him:'Blamed the survivor',me:'Blamed himself',thing:'Something came in'},n2end:{relief:'Saved Moss\'s boat',fishing:'Saved the fishermen',both:'Held neither',dark:'Light died'},
-  n2why:{silent:'Said nothing',voice:'"Only your voice"',beast:'"The thing outside"'},
+  n2why:{truth:'The truth',comfort:'Comfort',silent:'Said nothing'},
   n3ask:{ask:'Asked Moss',dont:'Did not ask'},n3hatch:{bar:'Barred the hatch',hold:'Held the door',break:'Broke the hatch',shout:'Shouted up',wait:'Waited below',freeze:'Did nothing'},n3report:{sign:'Signed "unfit"',refuse:'Refused to sign'},
-  n3talk:{silent:'Said nothing',voice:'"Only your voice"',beast:'"The thing outside"'},
+  n3talk:{truth:'The truth',comfort:'Comfort',silent:'Said nothing'},
   n4h1:{chair:'Burned the chair',coat:'Burned the coat',dark:'Stayed dark'},n4wife:{warn:'"She is warning me"',guilt:'"She is my guilt"'},n4h2:{log:'Burned the logbook',photo:'Burned her photograph',dark:'Stayed dark',none:'Nothing left'},
-  n4h3:{report:'Burned the report',someone:'Sent someone out',throw:'Threw Moss down',give:'Gave Moss the light',dark:'Stayed dark'},n4talk:{silent:'Said nothing',voice:'"Only your voice"',beast:'"The thing outside"'},
-  n5cup:{silent:'Said nothing',beast:'Drank',voice:'Left the cup'},
+  n4h3:{report:'Burned the report',someone:'Sent someone out',throw:'Threw Moss down',give:'Gave Moss the light',dark:'Stayed dark'},n4talk:{truth:'The truth',comfort:'Comfort',silent:'Said nothing'},
+  n5cup:{truth:'The truth',comfort:'Comfort',silent:'Said nothing'},
   n5s1:{pass:'Ran',cost:'Faced it',fail:'Fell'},n5s2:{pass:'Held the door',cost:'Left it open',fail:'Lost the door'},n5s3:{pass:'Up the stairs',cost:'Climbed the wall',fail:'Fell'},n5s4:{pass:'Lit the lamp',cost:'Fled outside',fail:'Nothing to burn'},
   n5end:{stairs:'Taken on the stairs',sane:'The keeper keeps',butcher:'Nothing left to say',puppet:'Who holds the leash',devoured:'The dark keeps',fight:'Over the rail',free:'The voice goes quiet',taken:'It takes him'}};
 function count(key){const out={},mine=S.c[key];let n=0;const list=KEEPERS.filter(k=>k.id!==UID);for(const k of list){const v=k.c&&k.c[key];if(v===undefined)continue;out[v]=(out[v]||0)+1;n++;}
@@ -1021,20 +1010,8 @@ function count(key){const out={},mine=S.c[key];let n=0;const list=KEEPERS.filter
 function statLine(key){const v=S.c[key],{out,n}=count(key);if(!DB||v===undefined)return '';const same=out[v]||0,ph=PHR[key][v];
   if(n<=1)return `You are the first keeper to face this. You ${ph}.`;if(same===1)return `No other keeper ${ph}. Only you.`;
   return n<5?`${same} of ${n} keepers ${ph}.`:`${Math.round(same/n*100)}% of keepers ${ph}.`;}
-function showStat(key){const t=statLine(key);if(!t)return;const el=$('stat');el.textContent=t;el.style.opacity=1;setTimeout(()=>el.style.opacity=0,5500);}
+function showStat(key){if(!(key in BELIEF)&&key!=='n5end')return;const t=statLine(key);if(!t)return;const el=$('stat');el.textContent=t;el.style.opacity=1;setTimeout(()=>el.style.opacity=0,5500);}
 
-/* ---------- random events ---------- */
-const EVENTS={
-  rainstop:async()=>{V.freeze=1;snd.silence(true,.15);await say(['The rain stops. Every drop hangs in the air, waiting.'],{auto:3800});V.freeze=0;snd.silence(false,.05);snd.thunder();V.lightning=1;},
-  redlamp:async()=>{V.flashRed=1;snd.drone(.3);await say(['For one breath, the lamp burns red.'],{auto:3200});V.flashRed=0;snd.drone(0);},
-  radio:async()=>{snd.radio();await say(['The radio crackles on by itself. A voice is reading a list of names.','Yours is the last one.']);},
-  knock:async()=>{snd.knock();await wait(1400);await say(['Three knocks at the door. No one is there.','Wet footprints lead inside. None lead out.']);},
-  flip:async()=>{snd.sting();await tween(p=>V.flip=p,900);await say(['The room tilts. For a moment the sea is above you, and it is looking down.']);await tween(p=>V.flip=1-p,700);},
-  invert:async()=>{V.invert=1;snd.silence(true,.02);await wait(1100);V.invert=0;snd.silence(false,.05);await say(['Everything was wrong for a moment. Then it was not.']);},
-  gull:async()=>{snd.thud();V.shake=1;await say(['Something strikes the window. A gull, you think.','It leaves a print on the glass. A hand. From outside.']);},
-};
-const fired=new Set();
-async function slot(chance){if(Math.random()>chance)return;const keys=Object.keys(EVENTS).filter(k=>!fired.has(k));if(!keys.length)return;const k=pick(keys);fired.add(k);await EVENTS[k]();}
 
 const cap=(s,n)=>String(s||'').replace(/\s+/g,' ').trim().slice(0,n);
 
@@ -1045,7 +1022,7 @@ const ITEMS={
   finger:{name:'Her finger',the:'her finger',line:'The sea gave back only this. The ring is still on it.'}};
 /* every keeper carries the same three things */
 const KIT=['gaff','knife','finger'];
-const hasI=k=>!!(S.items&&S.items.includes(k));
+const hasI=k=>!!(S.items&&S.items.includes(k))&&!(k==='gaff'&&S.f&&S.f.hookLost);/* the boat hook is lost to the sea if it drags the second man out */
 const itemList=a=>{const n=a.map(k=>ITEMS[k].the);return n.length<2?n.join(''):n.slice(0,-1).join(', ')+' and '+n[n.length-1];};
 
 function drawItem(k,x,y,s,o={}){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';if(o.rot){ctx.translate(x,y);ctx.rotate(o.rot);ctx.translate(-x,-y);}const L=Math.max(1,s*.12);
@@ -1150,21 +1127,6 @@ function keeperRows(names){const rows=[];const seen=new Set();
 function deeds(r){const out=[];const c=r.c;if(r.run&&r.run.items&&r.run.items.length>3)out.push({t:`took ${r.run.items.length} things when he had hands for three`,p:0,n:0});
   for(const key of Object.values(NIGHT_KEYS).flat()){const v=c[key];if(!v||!PHR[key]||!PHR[key][v])continue;let n=0,same=0;for(const k of KEEPERS){if(k.id===r.id)continue;const w=k.c&&k.c[key];if(w===undefined)continue;n++;if(w===v)same++;}if(!n)continue;out.push({t:PHR[key][v],p:same/n,same,n});}
   return out.sort((a,b)=>a.p-b.p||b.n-a.n).slice(0,2).map(d=>d.n?`${d.t} (${d.same?`${d.same} of ${d.n} other keepers did too`:`none of the ${d.n} other keepers did`})`:d.t);}
-function superlatives(rows){const R=rows.filter(r=>!r.none&&r.t&&r.t.start),fin=R.filter(r=>r.finished),out=[];if(R.length<2)return out;
-  const best=(arr,f,dir=1)=>arr.filter(r=>Number.isFinite(f(r))).sort((a,b)=>(f(a)-f(b))*dir)[0];
-  const gr=best(R.filter(r=>r.run&&r.run.items&&r.run.items.length>3),r=>r.run.items.length,-1);if(gr)out.push(['Greediest',gr.name,`made him carry ${gr.run.items.length} things`]);
-  const fh=best(R.filter(r=>r.fastest),r=>r.fastest);if(fh)out.push(['Fastest hand',fh.name,`decided in ${(fh.fastest/1000).toFixed(1)}s once`]);
-  const torn=best(R.filter(r=>r.rope),r=>(r.rope.flips||0)*10000+r.rope.ms,-1);if(torn)out.push(['Most torn at the rope',torn.name,`${(torn.rope.ms/1000).toFixed(1)}s, changed sides ${torn.rope.flips||0}×`]);
-  const sure=best(R.filter(r=>r.rope&&!r.rope.timeout),r=>(r.rope.flips||0)*10000+r.rope.ms);if(sure&&sure!==torn)out.push(['Never doubted',sure.name,`threw the rope in ${(sure.rope.ms/1000).toFixed(1)}s`]);
-  const rd=best(R.filter(r=>r.readPct!==null),r=>r.readPct,-1);if(rd)out.push(['Read every word',rd.name,`${rd.readPct}% of lines read`]);
-  const sk=best(R.filter(r=>r.t.lines),r=>r.t.skipped/r.t.lines,-1);if(sk&&sk!==rd&&sk.t.skipped)out.push(['The skimmer',sk.name,`skipped ${sk.t.skipped} lines`]);
-  const aw=best(R,r=>r.t.away||0,-1);if(aw&&aw.t.away)out.push(['Kept looking away',aw.name,`left the game ${aw.t.away}× for ${fmtDur(aw.t.awayMs)}`]);
-  const cl=best(R,r=>r.t.clicks||0,-1);if(cl&&cl.t.clicks)out.push(['Restless hands',cl.name,`${cl.t.clicks} clicks`]);
-  const ff=best(fin,r=>r.t.end||Infinity);if(ff)out.push(['First to dawn',ff.name,fmtWhen(ff.t.end)]);
-  const br=best(R.filter(r=>r.run),r=>brut(r.run),-1);if(br&&brut(br.run)>0)out.push(['Most brutal',br.name,`${brut(br.run)} cruel acts`]);const qu=best(R.filter(r=>r.run),r=>(r.run.refuse||0)+stance(r.run).s,-1);if(qu&&((qu.run.refuse||0)+stance(qu.run).s)>0)out.push(['Most silent',qu.name,'let the clock decide']);
-  const sl=best(fin,r=>r.dur,-1);if(sl&&fin.length>1)out.push(['Longest night',sl.name,fmtDur(sl.dur)]);
-  const ow=best(R,r=>{const h=new Date(r.t.start).getHours();return h<6?h+24:h;},-1);if(ow)out.push(['Night owl',ow.name,`started ${fmtWhen(ow.t.start)}`]);
-  return out;}
 /* what each choice means, on four scales:
    m mercy (+) / cruelty (−) · d duty: the light (+) / people (−) · h honesty (+) / deceit (−) · c control (+) / letting things happen (−) */
 const MEAN={hands:{boy:{m:1},old:{m:1},none:{c:-1,m:-1}},gaff:{hook:{m:1,d:-1},let:{m:-1,d:1}},fight:{side:{m:-2,d:1},kill:{m:-1,c:1,d:-1}},warm:{oil:{m:1,d:-1},coat:{m:1},endure:{m:-1,d:1}},
@@ -1175,13 +1137,7 @@ const MEAN={hands:{boy:{m:1},old:{m:1},none:{c:-1,m:-1}},gaff:{hook:{m:1,d:-1},l
   n3ask:{ask:{h:1},dont:{c:1}},n3hatch:{bar:{m:-2,d:1},hold:{m:1,c:1},break:{c:1,m:-1,d:-1},shout:{m:1},wait:{c:-1},freeze:{c:-1}},n3report:{sign:{h:1,c:-1,d:-1},refuse:{c:1,d:1}},
   n4h1:{chair:{d:1},coat:{d:1},dark:{d:-1,c:-1}},n4h2:{log:{d:1},photo:{d:1},dark:{d:-1}},n4h3:{report:{d:1,m:1},someone:{m:-3,d:1},throw:{m:-3,c:1},give:{m:1,c:-1},dark:{d:-1,c:-1}}};
 function meaning(run){const c=run.c||{},f=run.f||{},o={m:0,d:0,h:0,c:0};for(const k in MEAN){const e=MEAN[k][c[k]];if(e)for(const a in e)o[a]+=e[a];}
-  if(c.n2oil==='him')o.h+=f.oilTruth==='me'?-1:1;for(const k of TALK_KEYS)if(c[k]==='silent')o.c--;return o;}
-const STYLES={saint:{t:'The Saint',d:'Spared people, even when it cost the light.'},dutiful:{t:'The Dutiful',d:'Kept the light first, and kept his hands clean.'},tyrant:{t:'The Tyrant',d:'Kept the light at any cost. The cost was people.'},wolf:{t:'The Wolf',d:'Fought for the people around him, and hurt others to do it.'}};
-/* the cut between kind and cruel, light and people. Calibrated so random play spreads over all four; with 10+ finished keepers it is the median of everyone */
-let STYLE_CUT=null;function styleCut(){if(STYLE_CUT&&STYLE_CUT.n===KEEPERS.length)return STYLE_CUT;const runs=KEEPERS.filter(k=>k.c&&k.c.hands!==undefined),med=a=>{a.sort((x,y)=>x-y);return a[Math.floor(a.length/2)];};
-  STYLE_CUT=runs.length>=10?{m:med(runs.map(k=>meaning(k).m)),d:med(runs.map(k=>meaning(k).d)),rel:true,n:KEEPERS.length}:{m:-1.5,d:1,rel:false,n:KEEPERS.length};return STYLE_CUT;}
-function styleOf(run){const o=meaning(run),k=styleCut(),cruel=k.rel?o.m<k.m:o.m<k.m,light=k.rel?o.d>k.d:o.d>k.d;return cruel?(light?'tyrant':'wolf'):(light?'dutiful':'saint');}
-function character(r){const o=meaning(r.run),t=[];t.push(o.h>=1?'honest':o.h<=-1?'a liar':'guarded');t.push(o.c>=2?'takes control':o.c<=-2?'lets things happen':'steady');if(r.avg)t.push(r.avg<2500?'quick to choose':r.avg>6000?'slow to choose':'measured');return t.join(' · ');}
+  if(c.n2oil==='him')o.h+=f.oilTruth==='me'?-1:1;for(const k of TALK_KEYS){if(c[k]==='silent')o.c--;else if(c[k]==='truth')o.h++;else if(c[k]==='comfort'){o.h--;o.m++;}}return o;}
 /* four scales, every keeper as a dot on each: mercy-cruelty, quick-slow, monster real-in his head, spoke-silent */
 function spectra(rows){const R=rows.filter(r=>!r.none&&r.run);if(!R.length)return [];
   const sec=r=>r.avg?r.avg/1000:null;
@@ -1196,57 +1152,28 @@ async function spectraHTML(mine){let names={};const rows=keeperRows(names);const
   const me=r=>r.id===UID||r.id==='local';
   return `<h3>${mine?'You among the keepers':'How each keeper played'}</h3><div class="spectra">`+sp.map(a=>`<div class="sx"><div class="sxh"><span>${esc(a.l)}</span><b>${esc(a.k)}</b><span>${esc(a.r)}</span></div><div class="sxl">`+
     (()=>{const pts=[...a.pts].sort((p,q)=>p.x-q.x);pts.forEach((p,i)=>{let j=0;while(pts.slice(0,i).some(q=>q.j===j&&Math.abs(q.x-p.x)<.07))j++;p.j=j;});return pts.sort((p,q)=>me(p.r)-me(q.r));})().map(p=>`<i class="${me(p.r)?'me':''}" style="left:${(p.x*100).toFixed(1)}%;--j:${p.j}" title="${esc(p.r.name)}: ${esc(a.fmt(p.v))}"><img alt="" src="${p.r.pic}"><em>${esc(me(p.r)&&mine?'You':p.r.name)}</em></i>`).join('')+`</div></div>`).join('')+`</div>`;}
-const BIG_CHOICES=[['hands','The rope'],['n2end','Two boats, one beam'],['n3hatch','The monster on the gallery'],['n3report','Moss\'s report'],['n4h3','The third hour of light'],['why','The first talk'],['n5end','How it ended']];
-function boardSummary(rows){const R=rows.filter(r=>!r.none&&r.run);if(!R.length)return '';const avg=a=>a.reduce((x,y)=>x+y,0)/a.length,M=R.map(r=>meaning(r.run)),am=avg(M.map(o=>o.m))-avg(R.map(r=>brut(r.run)))/6,ad=avg(M.map(o=>o.d));
-  let div=null;for(const [k,t] of BIG_CHOICES){const cnt={};for(const r of R){const v=r.c[k];if(v!==undefined)cnt[v]=(cnt[v]||0)+1;}const e=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);if(e.length<2)continue;const tot=e.reduce((x,y)=>x+y[1],0),gap=(e[0][1]-e[1][1])/tot;if(!div||gap<div.gap)div={k,t,e,gap};}
-  const lab=(k,v)=>k==='n5end'?(ENDINGS[v]?ENDINGS[v].title:v):(LBL[k]&&LBL[k][v]?LBL[k][v].replace(/"/g,''):v);
-  const sp=R.filter(r=>r.avg).sort((a,b)=>a.avg-b.avg);
-  return `<div class="bsum"><div><small>Together you were</small><b>${am>=0?'merciful':'cruel'}, and ${ad>0?'put the light before people':ad<0?'put people before the light':'torn between people and the light'}</b></div>`+
-    (div?`<div><small>Most divided over</small><b>${esc(div.t)}</b><span>${div.e.slice(0,3).map(([v,n])=>`${n} ${esc(lab(div.k,v).toLowerCase())}`).join(' · ')}</span></div>`:'')+
-    (sp.length>1?`<div><small>Quickest · slowest</small><b>${esc(sp[0].name)} · ${esc(sp[sp.length-1].name)}</b><span>${(sp[0].avg/1000).toFixed(1)}s vs ${(sp[sp.length-1].avg/1000).toFixed(1)}s a choice</span></div>`:'')+`</div>`;}
-function styleGrid(rows){const R=rows.filter(r=>!r.none&&r.run);if(!R.length)return '<p class="muted">Nobody has finished a watch yet.</p>';
-  const me=r=>r.id===UID||r.id==='local',pts=R.map(r=>{const o=meaning(r.run),cr=clamp((brut(r.run)/BRUTAL*.6)-o.m/8,-1,1),du=clamp(o.d/6,-1,1);return {r,x:.5+cr*.45,y:.5-du*.45,st:styleOf(r.run)};});
-  pts.forEach((p,i)=>{for(const q of pts.slice(0,i))if(Math.abs(q.x-p.x)<.08&&Math.abs(q.y-p.y)<.12)p.x+=.09;});
-  const q=(k,cls)=>`<div class="q ${cls}"><b>${esc(STYLES[k].t)}</b><span>${esc(STYLES[k].d)}</span></div>`;
-  return `<p class="sub">Every choice was scored by what it meant: mercy or cruelty, people or the light. This is where each keeper landed.</p><div class="sgrid"><span class="ax ax-t">The light first</span><span class="ax ax-b">People first</span><span class="ax ax-l">Merciful</span><span class="ax ax-r">Cruel</span>
-    ${q('dutiful','tl')}${q('tyrant','tr')}${q('saint','bl')}${q('wolf','br')}${pts.map(p=>`<i class="${me(p.r)?'me':''}" style="left:${(p.x*100).toFixed(1)}%;top:${(p.y*100).toFixed(1)}%" title="${esc(p.r.name)}: ${esc(STYLES[p.st].t)}"><img alt="" src="${p.r.pic}"><em>${esc(p.r.name)}</em></i>`).join('')}</div>`;}
+const BIG_CHOICES=[['hands','The rope'],['n2end','Two boats, one beam'],['n3hatch','The monster on the gallery'],['n3report','Moss\'s report'],['log','The logbook'],['n2oil','Who spilled the oil'],['n4wife','His wife on the rocks'],['n4h3','The third hour of light'],['n5end','How it ended']];
 function choiceSplits(rows){const R=rows.filter(r=>!r.none&&r.run);if(!R.length)return '';let h='<p class="sub">The biggest choices, and who stood on which side.</p>';
   for(const [k,t] of BIG_CHOICES){const g={};for(const r of R){const v=r.c[k];if(v!==undefined)(g[v]=g[v]||[]).push(r);}const e=Object.entries(g).sort((a,b)=>b[1].length-a[1].length);if(!e.length)continue;const tot=e.reduce((x,y)=>x+y[1].length,0);
     h+=`<div class="split"><b>${esc(t)}</b><div class="cbar">${e.map(([v,rs])=>`<div style="flex:${rs.length}"><span>${esc(k==='n5end'?(ENDINGS[v]?ENDINGS[v].title:v):(LBL[k]&&LBL[k][v]?LBL[k][v].replace(/"/g,''):v))}</span><p>${rs.map(r=>`<img alt="${esc(r.name)}" title="${esc(r.name)}" src="${r.pic}">`).join('')}</p></div>`).join('')}</div></div>`;}
   return h;}
-/* every number ranked against the other keepers: who was fastest, cruelest, most torn... */
-function compareHTML(R){const me=r=>r.id===UID||r.id==='local';
-  const M=[['Speed','Average time per choice',r=>r.avg?r.avg/1000:null,1,v=>v.toFixed(1)+'s','quickest','slowest'],['Nerve','Fastest single choice',r=>r.fastest?r.fastest/1000:null,1,v=>v.toFixed(1)+'s','fastest hand',''],
-    ['Cruelty','Cruel acts',r=>r.run?brut(r.run):null,-1,v=>String(v),'cruelest','gentlest'],['Doubt','Times they changed their mind mid-drag',r=>r.flips,-1,v=>v+'×','most torn','surest'],
-    ['Silence','Times they let the clock decide',r=>r.run?(r.run.refuse||0):null,-1,v=>v+'×','most silent','always answered'],['Reading','Lines they actually read',r=>r.readPct,-1,v=>v+'%','reads every word','skimmer'],
-    ['Time','Whole watch, start to dawn',r=>r.finished&&r.dur?r.dur/60000:null,1,v=>Math.round(v)+' min','quickest watch','longest watch']];
-  return `<p class="sub">Every number, ranked against the other keepers.</p><div class="cmp">`+M.map(([k,d,f,dir,fmt,best,worst])=>{const pts=R.map(r=>({r,v:f(r)})).filter(p=>p.v!==null&&p.v!==undefined&&Number.isFinite(p.v)).sort((a,b)=>(a.v-b.v)*dir);if(!pts.length)return '';
-    const mx=Math.max(...pts.map(p=>p.v))||1;return `<div class="cm"><b>${esc(k)}</b><small>${esc(d)}</small>${pts.map((p,i)=>`<div class="cr${me(p.r)?' me':''}"><span class="nm"><img alt="" src="${p.r.pic}">${esc(p.r.name)}</span><span class="cb"><i style="width:${Math.max(4,p.v/mx*100)}%"></i></span><span class="cv">${esc(fmt(p.v))}</span><span class="ct">${i===0&&best?esc(best):i===pts.length-1&&pts.length>1&&worst?esc(worst):'#'+(i+1)}</span></div>`).join('')}</div>`;}).join('')+`</div>`;}
-function traits(run){const st=stance(run),b=brut(run),t=[];t.push(b>=BRUTAL?'brutal':b<=3?'clean hands':'hard');t.push(st.lean>1?'told him the monster was real':st.lean<-1?'told him the monster was in his head':'never let him decide');if(st.s+(run.refuse||0)>=3)t.push('often silent');return t.join(' · ');}
 async function showBoard(back){await loadKeepers();let names={};if(USER){const ids=KEEPERS.filter(k=>k.who&&!RNAME[k.who]).map(k=>k.id);if(ids.length){try{names=await USER.profiles(ids)||{};}catch(e){}}}
-  const rows=keeperRows(names),sup=superlatives(rows),p=$('boardPage');
-  let h=`<div class="bh"><h2>The watch</h2><button id="boardBack" class="ghost">Back</button></div><p class="sub">Who kept the light, what they did, and how they decided.</p>`;
+  const rows=keeperRows(names),p=$('boardPage'),mine=r=>r.id===UID||r.id==='local';
+  let h=`<div class="bh"><h2>The watch</h2><button id="boardBack" class="ghost">Back</button></div><p class="sub">Who kept the light, how it ended, and what they kept him.</p>`;
   if(!DB)h+=`<p class="muted">The board can only be read inside Claude. Open the shared game there.</p>`;
   {const ends={};for(const r of rows)if(!r.none&&r.run&&r.run.ending)ends[r.run.ending]=(ends[r.run.ending]||0)+1;const list=Object.entries(ends).sort((a,b)=>b[1]-a[1]);if(list.length)h+=`<h3>How it ended</h3><div class="ends">${list.map(([k,v],i)=>`<span class="${i===0&&v>(list[1]?list[1][1]:0)?'top':''}"><b>${v}</b> ${esc(ENDINGS[k].title)}</span>`).join('')}</div>`;}
-  h+=boardSummary(rows);
-  const TABS=[['styles','Styles'],['choices','Choices'],['scales','Scales'],['keepers','Keepers'],['numbers','Numbers']];
-  h+=`<div class="btabs" role="tablist">${TABS.map(([k,t],i)=>`<button role="tab" data-t="${k}" class="${i?'':'on'}">${t}</button>`).join('')}</div>`;
-  h+=`<div class="bpanel" data-p="styles">${styleGrid(rows)}</div><div class="bpanel" data-p="choices" hidden>${choiceSplits(rows)}</div><div class="bpanel" data-p="scales" hidden>${await spectraHTML(false)}</div><div class="bpanel" data-p="keepers" hidden>`;
-  if(sup.length)h+=`<h3>Of note</h3><div class="sup">${sup.map(s=>`<div><small>${esc(s[0])}</small><b>${esc(s[1])}</b><span>${esc(s[2])}</span></div>`).join('')}</div>`;
-  const wins={};for(const s2 of sup)(wins[s2[1]]=wins[s2[1]]||[]).push(s2[0]);
   h+=`<h3>Keepers</h3><div class="kcards">`+rows.map(r=>{if(r.none)return `<div class="kc none"><img alt="" src="${r.pic}"><div><b>${esc(r.name)}</b><span class="muted">Has not kept the watch yet.</span></div></div>`;
-    const d=deeds(r),items=(r.run.items||[]).map(k=>ITEMS[k]&&ITEMS[k].the).filter(Boolean);
-    return `<div class="kc"><img alt="" src="${r.pic}"><div><b>${esc(r.name)}${(r.id===UID||r.id==='local')?' · <i>you</i>':''}</b><span class="muted">${r.finished?'Reached dawn · '+fmtWhen(r.t.end):'Still on watch'+(r.hour?' · '+esc(r.hour):'')}</span>
-      <p class="rv"><b>${esc(STYLES[styleOf(r.run)].t)}</b>${r.run.ending&&ENDINGS[r.run.ending]?` · ended with <b>${esc(ENDINGS[r.run.ending].title)}</b>`:''}</p><p class="muted">${esc(character(r))} · ${esc(traits(r.run))}</p>${wins[r.name]?`<p class="rv"><b>${esc(wins[r.name].join(' · '))}</b></p>`:''}${d.length?`<p>The rarest thing ${r.id===UID||r.id==='local'?'you':'they'} did: ${esc(d.join('; '))}.</p>`:`<p class="muted">Rarest choices appear once other keepers have played.</p>`}${r.ropeV?`<p class="muted">At the rope: ${esc(r.ropeV.t.toLowerCase())}.</p>`:''}</div></div>`;}).join('')+`</div>`;
-  h+='</div><div class="bpanel" data-p="numbers" hidden>';
-  const R=rows.filter(r=>!r.none);
-  if(R.length)h+=compareHTML(R);
-  h+='</div>';
-  p.innerHTML=h;p.querySelectorAll('.btabs button').forEach(b=>b.onclick=()=>{p.querySelectorAll('.btabs button').forEach(x=>x.classList.toggle('on',x===b));p.querySelectorAll('.bpanel').forEach(x=>x.hidden=x.dataset.p!==b.dataset.t);});$('board').classList.add('on');$('boardBack').onclick=()=>{$('board').classList.remove('on');if(back)back();};}
+    const d=deeds(r),L=r.run.ending?ladderOf(r.run):null;
+    return `<div class="kc"><img alt="" src="${r.pic}"><div><b>${esc(r.name)}${mine(r)?' · <i>you</i>':''}</b><span class="muted">${r.finished?'Reached the end · '+fmtWhen(r.t.end):'Still on watch'+(r.hour?' · '+esc(r.hour):'')}</span>
+      ${r.run.ending&&ENDINGS[r.run.ending]?`<p class="rv">Ended with <b>${esc(ENDINGS[r.run.ending].title)}</b></p>`:''}${L?`<p class="kl">${[['Alive',L.alive],['Sane',L.sane],['Aware',L.aware]].map(([t,ok])=>`<span class="${ok?'ok':'no'}">${ok?'✓':'✗'} ${t}</span>`).join('')}</p>`:''}
+      ${d.length?`<p>The rarest thing ${mine(r)?'you':'they'} did: ${esc(d.join('; '))}.</p>`:`<p class="muted">Rarest choices appear once other keepers have played.</p>`}${r.ropeV?`<p class="muted">At the rope: ${esc(r.ropeV.t.toLowerCase())}.</p>`:''}</div></div>`;}).join('')+`</div>`;
+  h+=`<h3>The big choices</h3>${choiceSplits(rows)}`;
+  p.innerHTML=h;$('board').classList.add('on');$('boardBack').onclick=()=>{$('board').classList.remove('on');if(back)back();};}
 
 /* ---------- feedback ---------- */
 let mkT=null;function mark(t,red){if(!t)return;const el=$('mark');el.innerHTML=keyHTML(t);el.classList.toggle('red',!!red);el.classList.remove('on');void el.offsetWidth;el.classList.add('on');for(let i=0;i<4;i++)setTimeout(()=>snd.scratch(),i*80);clearTimeout(mkT);mkT=setTimeout(()=>el.classList.remove('on'),5000);}
-function later(t,red,ms=700){setTimeout(()=>mark(t,red),ms);}
+/* a short note after a choice goes into the same strip as the chips; mark() stays for the big reveals */
+function later(t,red,ms=700){if(!t)return;CQN={t,red};clearTimeout(cqP);cqP=setTimeout(()=>cqShow(null),ms);}
 function hourChip(t){V.hour=t;S.hour=t;oilHud(false);const el=$('hour');el.textContent=t;el.classList.add('on');}
 function gain(n){S.oil+=n;snd.tick();setTimeout(()=>snd.tick(),180);oilHud(true);oilFly(`+${n} TIN${n>1?'S':''} FOR THE LAMP`);}
 function spend(n){S.oil=Math.max(0,S.oil-n);snd.thud();oilHud(true);oilFly(`−${n} TIN${n>1?'S':''}: ${n>1?n+' HOURS':'AN HOUR'} LESS LIGHT`);}
@@ -1293,15 +1220,15 @@ async function play(){
     else{const other=v==='boy'?'old':'boy',fo=V.figs[other],fs=V.figs[v];tween(p=>V.wave=lerp(V.wave,0,p),1200);V.rope.target=v;snd.rope();await tween(p=>V.rope.p=p,520);snd.splash();
       const ot=T[other];await wait(500);fo.state='under';snd.splash();await wait(900);fs.state='rocks';V.rope.show=0;V.shake=.3;snd.thud();await wait(600);
       if(hasI('gaff')){tween(p=>V.ropeGone=p,1400);snd.splash();await say(['The wave tears the rope off the rocks. It drifts away.',`The ${other==='old'?'old man':'boy'} is going under. Only the boat hook can reach him now.`]);}
-      if(hasI('gaff')){V.gaffAt=other;const G=v==='boy'?{prompt:'The old man is going under. The rope is gone. You have the boat hook.',left:{label:'Hook him with the iron',icon:'gaff',sub:'A sharp iron hook, through his wrist. It will hurt him. Both men might live.'},right:{label:'Let him sink',sub:'The boy lives. The old man drowns.'}}
-          :{prompt:'The boy is going under. The rope is gone. You have the boat hook.',left:{label:'Hook him with the iron',icon:'gaff',sub:'A sharp iron hook, under his arm. It will hurt him. Both might live.'},right:{label:'Let him sink',sub:'The old man lives. The boy drowns.'}};
+      if(hasI('gaff')){V.gaffAt=other;const G=v==='boy'?{prompt:'The old man is going under. The rope is gone. You have the boat hook.',left:{label:'Hook him with the iron',icon:'gaff',sub:'Through his wrist. It will hurt him. Both men might live, but the sea will take the hook.'},right:{label:'Let him sink',sub:'The boy lives. The old man drowns.'}}
+          :{prompt:'The boy is going under. The rope is gone. You have the boat hook.',left:{label:'Hook him with the iron',icon:'gaff',sub:'Under his arm. It will hurt him. Both might live, but the sea will take the hook.'},right:{label:'Let him sink',sub:'The old man lives. The boy drowns.'}};
         const g=await choose(Object.assign(G,{timer:6000,hint:'He is going under.'}));S.c.gaff=g.side==='left'?'hook':'let';
-        if(S.c.gaff==='hook'){snd.rope();await tween(p=>V.gaffP=.6+p*.4,350);V.shake=.8;snd.thud();addStain(V._targets[other].x/W,V._targets[other].y/H,.05);await wait(500);}
+        if(S.c.gaff==='hook'){S.f.hookLost=true;snd.rope();await tween(p=>V.gaffP=.6+p*.4,350);V.shake=.8;snd.thud();addStain(V._targets[other].x/W,V._targets[other].y/H,.05);await wait(500);}
         tween(p=>V.gaffP=(V.gaffP||0)*(1-p),500);}
       if(S.c.gaff==='hook'){fo.state='rocks';snd.thud();}else{if(ot)addStain(ot.x/W,(ot.y/H)+.03,.075);}}
-    chain({boy:'You threw the rope to the boy.'+(hasI('gaff')?'':' The old man sank with his box.'),old:'You threw the rope to the old man.'+(hasI('gaff')?'':' The boy went under.'),none:'You froze with the rope in your hands. The sea took both.'}[v]);if(hasI('gaff')&&S.c.gaff==='let')chain(v==='boy'?'The old man sank with his box.':'The boy went under.');
-    let gl=null;if(S.c.gaff==='hook'){S.f.both=true;S.survivor='crane';gl=v==='boy'?['The hook goes through the old man\'s wrist. He screams, and holds on to the box.','You drag them both onto the rocks. Both are alive.','The old man is Crane. The boy is Ellis, his nephew. The man who went under first was Crane\'s son.','Crane keeps looking at the boy. As if the sea took the wrong one.']:['The hook takes the boy under the arm. He screams. You pull until the sea lets go.','You drag them both onto the rocks. Both are alive.','The old man is Crane. The boy is Ellis, his nephew. The man who went under first was Crane\'s son.','Crane keeps looking at the boy. As if the sea took the wrong one.'];
-      chain('With the boat hook you hooked the second one too. Both of them lived through the wave.');}
+    chain({boy:'You threw the rope to the boy.'+(S.c.gaff!==undefined?'':' The old man sank with his box.'),old:'You threw the rope to the old man.'+(S.c.gaff!==undefined?'':' The boy went under.'),none:'You froze with the rope in your hands. The sea took both.'}[v]);if(S.c.gaff==='let')chain(v==='boy'?'The old man sank with his box.':'The boy went under.');
+    let gl=null;if(S.c.gaff==='hook'){S.f.both=true;S.survivor='crane';gl=v==='boy'?['The hook goes through the old man\'s wrist. He screams, and holds on to the box.','You drag them both onto the rocks. Both are alive. The wave tears the boat hook out of your hands.','The old man is Crane. The boy is Ellis, his nephew. The man who went under first was Crane\'s son.','Crane keeps looking at the boy. As if the sea took the wrong one.']:['The hook takes the boy under the arm. He screams. You pull until the sea lets go.','You drag them both onto the rocks. Both are alive. The wave tears the boat hook out of your hands.','The old man is Crane. The boy is Ellis, his nephew. The man who went under first was Crane\'s son.','Crane keeps looking at the boy. As if the sea took the wrong one.'];
+      chain('With the boat hook you hooked the second one too. Both of them lived through the wave, and the sea took the hook.');}
     else if(S.c.gaff==='let')chain('The boat hook was in your other hand. You let him sink.');
     await saveState();later(S.c.gaff==='hook'?'Both alive. For now.':v==='none'?'Both men drowned.':`${v==='boy'?'Ellis':'Crane'} owes you his life.`,v==='none');maybeWhisper(r.ms,.5);setTimeout(()=>showStat(S.c.gaff?'gaff':'hands'),1200);
     if(gl)await say(gl);else await say({boy:['You haul the boy in. Behind you, the old man watches you choose, then goes under with his box.','The boy tells you his name: Ellis. The old man was his uncle, Crane. Crane\'s son was the first to go under.'],
@@ -1324,7 +1251,6 @@ async function play(){
     hourChip('1:30');
     if(!S.c.fight)await say({ellis:['Inside. The boy says his name is Ellis. He shakes so hard the chair rattles.'],crane:['Inside. The old man says his name is Crane. He keeps one hand on his box. It sloshes.'],none:['Inside. You set out two cups before you remember.']}[who()||'none']);
     if(!S.c.fight)await say(['On the wall, his wife\'s photograph. Twenty years since the sea took her.']);
-    await slot(.4);
     const Q=who()?{prompt:`${NM(who())} is turning blue. The stove is cold, and the only fuel on the rock is your lamp oil.`,left:{label:'Burn a tin of lamp oil in the stove',sub:'He gets warm. The lamp loses an hour.'},right:{label:'Give him your coat',sub:'You will be cold until dawn.'},v:['oil','coat']}
       :{prompt:'The cold is in your bones. The stove is cold, and the only fuel on the rock is your lamp oil.',left:{label:'Burn a tin of lamp oil in the stove',sub:'You get warm. The lamp loses an hour.'},right:{label:'Endure it',sub:'Your hands will start to shake.'},v:['oil','endure']};
     V.zoomT=who()?.55:0;const r=await choose(Q);V.zoomT=0;const v=Q.v[r.side==='left'?0:1];S.c.warm=v;
@@ -1436,16 +1362,15 @@ async function play(){
       :S.c.hands==='boy'?['I did not choose the boy. You did.','You let an old man sink with the only thing he had left.']:['I did not choose the old man. You did.','That boy looked at me. At me. And you made me turn away.']);
     if(S.c.fight)await sayBig(S.c.fight==='side'?['You let a boy bleed out because the old man made sense.']:['You put the old man down like a dog. For the boy, or for his box?']);
     if(S.f.live&&false)await sayBig([S.f.live==='dom'?'And in the strange hour you made me rule them. Like a lord on a rock.':'And in the strange hour you made me tell the truth. Nobody asked you to.']);
-    {const it=S.items||[];const il=S.f.cut?['You chose the knife. Then you made me use it.']:S.c.gaff==='hook'?['You chose the boat hook. You knew what it was for.']:S.c.gaff==='let'?['You put a boat hook in my hand. It reaches eight feet. You let him sink.']
+    {/* what he made of the three things he carries */const il=S.f.cut?['My own knife. You made me use it on him.']:S.c.gaff==='hook'?['You made me put a boat hook through a man to save him.']:S.c.gaff==='let'?['The boat hook reaches eight feet. You let him sink.']
         :S.f.ringsea?['You gave her ring to the sea. As if it had asked you for it.']
         :null;
-      if(it.length>3)await sayBig([`You went through my things. All of them.`,`${it.length} things. I have two hands.`,'You did not need them. You wanted them.']);
-      else if(it.length===3&&il)await sayBig([`My things. ${ITEMS[it[0]].the[0].toUpperCase()+ITEMS[it[0]].the.slice(1)}. ${ITEMS[it[1]].the[0].toUpperCase()+ITEMS[it[1]].the.slice(1)}. ${ITEMS[it[2]].the[0].toUpperCase()+ITEMS[it[2]].the.slice(1)}. You picked them. Not me.`,...il]);}
+      if(il)await sayBig(il);}
     await sayBig(S.c.log==='lie'?['Then you made me write that it was not me. In my own hand.']:S.c.log==='burned'?['Then you burned my words to save your conscience.']:['At least you let me write it down true.']);
     tweenK('grief');await wait(800);
     await sayBig(['Somebody has been in my head all night. Choosing.']);
-    await talk('why','"Who are you?"',{label:'Only your own voice',sub:'The monster is only in your head. You did all of it.'},{label:'Something under the rock',sub:'The monster is real. It lives under the rock, and it is hungry.'},
-      {voice:['"My own voice."','He listens to the inside of his head for a long time.','"My own voice never sounded so pleased."'],beast:['"Under the rock."','He looks at the floor. Through the floor. At the sea.','"Then it is real. Good. Real things can be fought."'],silent:['You say nothing.','"Good," he says. "Stay quiet. Stay out of my head."']});
+    await talk('why','"Somebody chose for me tonight. Was it you?"',{label:'Yes. It was me.',sub:'The truth: you chose, and he did it.'},{label:'You did what you had to',sub:'Comfort: it was his choice, and a good one.'},
+      {truth:['"Then I am not mad. I am worse. I am not alone."','He looks at his hands for a long time.'],comfort:['"What I had to."','He says it twice, like a prayer. It helps a little.'],silent:['You say nothing.','"Good," he says. "Stay quiet. Stay out of my head."']});
 
   }
   await cut('rocks',900);if(ok())setP(A.storm.gain,1,.8);snd.drone(.12);V.figs.boy.show=0;V.figs.old.show=0;V.rope.show=0;V.lampOn=S.f.wreck?0:1;V.ship=S.f.wreck?0:1;V.shipNear=S.c.end==='call'?.9:.15;hourChip('7:00');
@@ -1463,8 +1388,8 @@ async function lampIntro(lines){await cut('lamp',600);await say(lines);await cut
 const TALK_KEYS=['why','n2why','n3talk','n4talk','n5cup'];
 const BELIEF={log:{truth:-1,lie:1},n2oil:{me:-1,him:1,thing:1},n3report:{sign:-1,refuse:1},n4wife:{guilt:-1,warn:1}};
 function belief(r=S){const c=r.c||{};let b=0;for(const k in BELIEF){const v=c[k];if(v!==undefined&&BELIEF[k][v])b+=BELIEF[k][v];}
-  for(const k of TALK_KEYS){const v=c[k],x=c[k+'x']==='insist'?2:c[k+'x']==='back'?0:1;if(v==='voice'||v==='nobody')b-=x;else if(v==='beast'||v==='decide')b+=x;}return b;}/* insisting doubles a talk answer, backing down cancels it */
-function stance(r=S){const c=r.c||{};let v=0,b=0,s=0;for(const k of TALK_KEYS){const x=c[k];if(x==='voice'||x==='nobody')v++;else if(x==='beast'||x==='decide')b++;else if(x==='silent')s++;}return {v,b,s,lean:belief(r)};}
+  return b;}/* what he believes comes only from the four BIG choices */
+function stance(r=S){const c=r.c||{};let t=0,m=0,q=0;for(const k of TALK_KEYS){const x=c[k];if(x==='truth')t++;else if(x==='comfort')m++;else if(x==='silent')q++;}return {t,m,s:q,lean:belief(r)};}
 const BRUTAL=8;
 function brut(r=S){const f=r.f||{},c=r.c||{};let b=0;
   if(f.craneKilled)b+=2;if(f.sided)b+=2;if(f.cut)b+=3;if(f.sentLost)b+=2;if(c.gaff==='let')b+=1;
@@ -1492,25 +1417,16 @@ function back(t){(S.back=S.back||[]).push({n:S.night||1,t});}
 function timingLine(){const ch=(S.tel&&S.tel.ch)||{},keys=(NIGHT_KEYS[S.night||1]||[]).filter(k=>ch[k]&&ch[k].ms&&LBL[k]&&LBL[k][S.c[k]]);if(!keys.length)return null;
   const slow=keys.reduce((a,b)=>ch[a].ms>=ch[b].ms?a:b),fast=keys.reduce((a,b)=>ch[a].ms<=ch[b].ms?a:b),say=k=>{const t=LBL[k][S.c[k]].replace(/"/g,'');return t[0].toLowerCase()+t.slice(1);};
   if(ch[fast].ms<1500)return `You did not even hesitate. ${say(fast)[0].toUpperCase()+say(fast).slice(1)}, just like that.`;if(ch[slow].ms>10000)return `You took a long time over one thing tonight: ${say(slow)}. I felt you hesitate.`;return null;}
-async function talk(key,prompt,L,R,res){const tl=timingLine();if(tl)await sayBig([tl]);
-  const r=await choose({prompt,timer:12000,hint:'Or say nothing.',left:L,right:R,ask:'The keeper asks you'});
-  const v=r.side==='left'?'voice':r.side==='right'?'beast':'silent';S.c[key]=v;await saveState();
-  if(v==='voice'){tweenK('doubt');later('He doubts his own mind.',true);}else if(v==='beast'){tweenK('anger');later('He is sure now: the monster is real.');}else{tweenK('calm');later('You said nothing.');}
+/* the talk: he asks about tonight. Truth (it hurts, and counts toward him facing it) / comfort (it calms him) / silence.
+   One close-up per night: his eyes do not change with each answer. What he believes comes only from the BIG choices. */
+async function talk(key,prompt,T,C,res){const tl=timingLine();if(tl)await sayBig([tl]);
+  const r=await choose({prompt,timer:12000,hint:'Or say nothing.',left:T,right:C,ask:'The keeper asks you'});
+  const v=r.side==='left'?'truth':r.side==='right'?'comfort':'silent';S.c[key]=v;await saveState();
   await sayBig(res[v]);
   if(v==='silent'){const q=TALK_KEYS.filter(k=>S.c[k]==='silent').length;await sayBig([q<=1?'"When you are quiet, it is quiet too."':q===2?'"Quiet is not the same as letting go."':'"If you ever let go of me, do it on purpose."']);}
-  if(v!=='silent'){const others=KEEPERS.filter(k=>k.id!==UID&&k.c&&k.c[key]!==undefined).length,same=othersWith(key,v);
-    if(others)await sayBig([same?`${same} other voice${same>1?'s':''} told me the same. On other rocks.`:`No other voice told me that. Only you.`]);
-    const r2=await choose({ask:'The keeper pushes back',prompt:PUSH[Math.min(4,(S.night||1)-1)][v==='voice'?0:1],timer:8000,hint:'Or let it go.',left:{label:'Insist',sub:v==='voice'?'The monster is in his head.':'The monster is real.'},right:{label:'Back down',sub:'Let him doubt it.'}});
-    S.c[key+'x']=r2.side==='left'?'insist':'back';await saveState();
-    const nn=(S.night||1)-1,IN=['He looks at the prints for a long time. "In my head," he says. "All of it."','He looks at his hands for a long time. "Mine," he says. "The oil was mine."','"Then I am the thing on the gallery," he whispers.','He turns the mirror to the wall.','He sits very still, as if afraid of what his hands might do.'],OUT=['"Real," he says, and does not look away from the window again.','He takes the boat hook down from the wall and keeps it by his chair.','"Then it can bleed," he says.','He counts what is left to burn, and what is left to fight with.','He laughs, once. "Good. Then I am not mad."'];
-    await sayBig([r2.side==='left'?(v==='voice'?IN[nn]:OUT[nn])||'"So be it."':'"So you are not sure either."']);}
-  showStat(key);await wait(900);}
-/* what the keeper throws back, per night: [if you said "in his head", if you said "real"] */
-const PUSH=[['"Then who left wet prints by my door?"','"Then why does the ship only come closer when you choose?"'],
-  ['"Then who spilled my oil while I slept?"','"Then why did my own hands smell of oil?"'],
-  ['"Then what was Moss so afraid of up there?"','"Then why does Moss write that I talk to no one?"'],
-  ['"Then whose hand was on the glass?"','"Then why did she have my wife\'s face?"'],
-  ['"Then who is coming up my stairs?"','"Then why does it only move when you choose?"']];
+  else{const others=KEEPERS.filter(k=>k.id!==UID&&k.c&&k.c[key]!==undefined).length,same=othersWith(key,v);
+    if(others)await sayBig([same?`${same} other voice${same>1?'s':''} told me the same. On other rocks.`:`No other voice told me that. Only you.`]);}
+  await wait(900);}
 const othersWith=(key,v)=>KEEPERS.filter(k=>k.id!==UID&&k.c&&k.c[key]===v).length;
 const WPN=()=>hasI('gaff')?'gaff':hasI('knife')?'knife':null;
 async function toInside(){if(V.scene!=='inside')await cut('inside',600);}
@@ -1520,7 +1436,7 @@ async function dawnOil(n){const have=S.oil;if(have>=6||S.c['n'+n+'dawn'])return;
 async function endNight(n,lines){await cut('rocks',900);if(ok())setP(A.storm.gain,1,.8);V.beast=0;V.ship=0;V.lampOn=1;V.crowd=0;hourChip('7:00');await say(lines);
   S.nd=n;S.finished=true;if(S.tel){cameBack();S.tel['end'+n]=Date.now();}await saveState();band.classList.add('hide');$('hour').classList.remove('on');$('oilhud').classList.remove('on');await wait(800);busy=false;showEnd();}
 async function talkOpen(lines){await wait(500);snd.silence(true,.02);await wait(900);V.kName='anger';V.scene='face';snd.silence(false,.05);if(ok())setP(A.storm.gain,0,.05);snd.drone(.35);snd.sting();V.faceZoom=0;tween(p=>V.faceZoom=p,14000);await sayBig(lines);}
-const recap=()=>{const s=stance();return s.s>=2?['You go quiet more often now. I notice.']:s.v>s.b?['You keep telling me the monster is only in my head.']:s.b>s.v?['You keep telling me the monster is real.']:['One night the monster is real. The next it is only in my head.'];};
+const recap=()=>{const s=stance();return s.s>=2?['You go quiet more often now. I notice.']:s.t>s.m?['You keep telling me the truth. It does not get easier.']:s.m>s.t?['You keep telling me it will be all right. I almost believe you.']:['One night you tell me the truth. The next you tell me it will be all right.'];};
 
 /* ---------- Night 2: the survivor holds the light ---------- */
 const N2KEYS=['n2sea','n2oil','n2end','n2why'];
@@ -1587,8 +1503,8 @@ async function play2(){
   if(S.c.n2why===undefined){
     await talkOpen([S.c.n2end==='relief'?'You brought Moss here. And you put strangers on the reef to do it.':S.c.n2end==='fishing'?'You saved strangers and sent away the man who could have let me go home.':'You let the beam wander. Both of them, lost.',
       S.c.n2oil==='me'?'And now I tie my own hands at night. Because of you.':S.c.n2oil==='him'?`And you made me call ${NM(S.survivor)} a thief.`:'And you told me something came in.']);
-    await talk('n2why','"What are you?"',{label:'Nobody. Just a voice.',sub:'The monster is in your head. Tired men hear voices.'},{label:'The thing that follows the light',sub:'The monster is real. It follows your light.'},
-      {voice:['"Nobody."','He presses his thumbs into his eyes.','"Then why does nobody pick through my things?"'],beast:['"It follows the light."','"Then I will keep the light, and watch what follows it."'],silent:['Nothing.','He waits a long time. "That is new," he says.']});
+    await talk('n2why','"What happened to my oil?"',{label:'Tell him what really happened',sub:S.f.oilTruth==='me'?'The truth: he spilled it himself, in his sleep.':`The truth: ${NM(S.survivor||'crane')} took it while he slept.`},{label:'Tell him to rest',sub:'Comfort: it does not matter now. He needs sleep.'},
+      {truth:[S.f.oilTruth==='me'?'"My own hands." He holds them up to the light.':'"I trusted him with my light."','"Thank you. I think."'],comfort:['"Rest," he says. "Yes."','He sleeps an hour, sitting up. It is the best hour he has had in days.'],silent:['You say nothing.','He wipes his hands on his trousers until they are red.']});
   }
   const w=who(),cnt=1+(w?1:0)+(S.f.relief?1:0);
   await endNight(2,['7:00. Grey light on the water.',S.f.relief?`${cnt===3?'Three':'Two'} on the rock now: the keeper${w?', '+NM(w):''} and Moss, the replacement keeper.`:w?`Two on the rock: the keeper and ${NM(w)}.`:'One man on the rock.',S.f.fishWreck?'Wood on the reef where a fishing boat was.':'Out at sea, three fishermen are telling someone about a light that saved them.']);
@@ -1660,8 +1576,8 @@ async function play3(){
     await cut('rocks',700);hourChip('6:30');V.beast=1;V.lightning=1;snd.thunder();
     await say(['In the last lightning before dawn, you see it on the rocks below.','It is the monster. Too tall. Standing like a man, made of everything the sea took.']);V.beast=0;
     await talkOpen([S.c.n3hatch==='bar'?'You made me leave Moss up there with it.':S.c.n3hatch==='hold'||S.c.n3hatch==='break'?'You made me stand at that door. I felt it lean on me.':'It climbed my tower and you did nothing.',S.c.n3report==='sign'?'And you made me sign that I am mad.':'And you would not let me sign.',...recap()]);
-    await talk('n3talk','"What do you want?"',{label:'For you to admit it',sub:'The monster is in your head. There was nothing on the gallery.'},{label:'The light',sub:'The monster is real. Put the lamp out and it leaves the others.'},
-      {voice:['"Admit it."',S.f.held?'"Moss held that door with me. Or did I make Moss up as well?"':'"Then what climbed my gallery?"','He looks at his hands as if they belonged to someone else.'],beast:['"The light."','"Then you will have to come and take it from me."'],silent:['Silence.','"Moss says I talk to no one. Tonight, no one talked back."']});
+    await talk('n3talk','"Moss thinks I am mad. Am I?"',{label:'Tell him what you are',sub:'The truth: you are the one who chooses. You were there every night.'},{label:'Tell him he is only tired',sub:'Comfort: Moss is wrong. He just needs sleep.'},
+      {truth:['"Then I am not mad. I am haunted."','"Moss would not know the difference."'],comfort:['"Tired," he says. "Only tired."','He almost smiles.'],silent:['You say nothing.','"Moss says nothing too," he says. "He writes it down instead."']});
   }
   V.mossHolds=0;const w=who();await endNight(3,['7:00. Grey light. Moss comes down and hangs the key back on your hook.',`On the rock: the keeper${w?', '+NM(w):''} and Moss${S.f.mossBroken?', who no longer speaks':''}.`,'Tomorrow the lamp will not light at all.']);
 }
@@ -1742,8 +1658,8 @@ async function play4(){
     if(crowd){back(`${crowd} drowned stood on the rocks at dawn: everyone the sea took on the keeper's watch.`);if(S.f.robbed)back('Because you robbed the drowned on night 2, he stood among them with his hand held out.');if(S.f.fishWreck)back('Because you guided Moss\'s boat in on night 2, the three fishermen stood among them.');await say(['At first light, the rocks below are full of people. Wet. Standing very still.',S.f.robbed?'One of them holds out his hand. The one you robbed.':'They are all looking up at the lamp.','The thing stands among them, up to its waist in the sea.']);}
     else await say(['At first light it stands at the foot of the rock, up to its waist in the sea. Alone.']);
     await talkOpen([S.c.n4h3==='someone'||S.c.n4h3==='throw'?'You fed it. With my hands.':S.c.n4h3==='dark'||S.c.n4h1==='dark'?'You let it keep my light.':'You made me burn my life an hour at a time.',...recap()]);
-    await talk('n4talk','"Show yourself."',{label:'Look at the window',sub:'The monster is your own face in the glass.'},{label:'Tomorrow, I come up the rock',sub:'The monster is real. All of it is coming.'},
-      {voice:['He looks at the dark window. His own face looks back.','He watches it for a long time, waiting for it to move first.'],beast:['"Tomorrow."','"I will be on the gallery. With whatever is left to burn."'],silent:['You let him wait.','"Maybe you were never there," he says. He does not sound relieved.']});
+    await talk('n4talk','"What did I burn tonight?"',{label:'Name all of it',sub:S.c.n4h3==='someone'||S.c.n4h3==='throw'?'The truth: things, then a person.':'The truth: everything he burned, one by one.'},{label:'Tell him it was only things',sub:'Comfort: things can be replaced.'},
+      {truth:[S.c.n4h3==='someone'||S.c.n4h3==='throw'?'"A man. I burned a man\'s hour."':'"My chair. My coat. My life, an hour at a time."','He does not look away from it.'],comfort:['"Only things."','He sits on the floor where the chair used to be.'],silent:['You say nothing.','He counts the ash with one finger.']});
   }
   await endNight(4,['7:00. The storm stops. All at once, like a held breath.','Night five is the last one.']);
 }
@@ -1859,8 +1775,10 @@ function epiFor(end){const a=acts(),base=ENDINGS[end].epi;
 function endingFor(){const lean=belief(),b=brut();if(Math.abs(lean)<=1)return 'fight';if(b>=BRUTAL)return lean>0?'butcher':'puppet';return lean>0?'sane':'devoured';}
 /* facing the truth: the four moments where he can look at it or look away. 3 of 4 makes him ready to be let go */
 const FACING=[['log','truth','You let him write the truth in the logbook'],['n2oil',null,'You let him guess right about the spilled oil'],['n3ask','ask','You let him ask Moss why he was sent'],['n4wife','warn','You let him go down to his wife on the rocks']];
-function facing(r=S){const c=r.c||{},f=r.f||{};return FACING.filter(([k,v])=>v===null?(c[k]!==undefined&&c[k]===f.oilTruth):c[k]===v).length;}
-const READY=3;
+function facing(r=S){const c=r.c||{},f=r.f||{};return FACING.filter(([k,v])=>v===null?(c[k]!==undefined&&c[k]===f.oilTruth):c[k]===v).length+TALK_KEYS.filter(k=>c[k]==='truth').length;}
+const FACE_MAX=FACING.length+TALK_KEYS.length,READY=5;
+/* the ladder: alive, then sane, then aware. Works on any keeper's run */
+function ladderOf(r){const f=r.f||{},sv=ENDING_SURVIVOR[r.ending];return {alive:sv==='keeper'||(r.ending==='fight'&&!!f.held5),sane:brut(r)<BRUTAL,aware:facing(r)>=READY};}
 async function goFree(){S.ending='free';chain('At the end you let him go. He had faced enough to face the monster alone, and it had no hands without you. It sank, and the light kept itself.');V.scene='gallery';V.endShot='confront';
   await say(['You let go of him.','For the first time, you step back on purpose. Without you it has no hands.']);V.endShot='sink';snd.splash();
   await say(['It stands at the rail, waiting for you, and you do not come. Slowly, like a breath let out, it sinks back into the sea.']);V.beast=0;
@@ -1889,8 +1807,8 @@ async function play5(){
     hourChip('1:00');await lampIntro([`The lamp. ${S.oil} tins in the tank. Two hours of light, if nothing goes wrong.`]);await cut('inside',600);V.cups=1;
     const w=who(),ppl=[w&&NM(w),mossHere()&&'Moss'].filter(Boolean);
     await say([`1:00. The keeper sets out cups. One for himself${ppl.length?', one each for '+ppl.join(' and '):''}.`,'And one more. He pours it full, and pushes it across the table. Toward you.']);
-    await talk('n5cup','"Drink with me. If you are there."',{label:'Leave the cup',sub:'You are not there. The monster is only in his head.'},{label:'Drink',sub:'The monster is real. Let him watch the cup empty.'},
-      {voice:['The cup stays full.','He nods slowly, as if that settles something about himself.'],beast:['The cup empties. Nobody lifts it.','He does not flinch. He was ready for it.'],silent:['You do nothing. The cup steams, neither full nor empty.','"Still deciding," he says. "So am I."']});
+    await talk('n5cup','"Drink with me. If you are there."',{label:'Drink',sub:'The truth: you are there. You always were.'},{label:'Leave the cup',sub:'Comfort: let him think he is alone, and safe.'},
+      {truth:['The cup empties. Nobody lifts it.','He does not flinch. "There you are," he says.'],comfort:['The cup stays full.','He nods slowly. "Alone, then. Good."'],silent:['You do nothing. The cup steams, neither full nor empty.','"Still deciding," he says. "So am I."']});
   }
   if(S.c.n5end===undefined){
     hourChip('2:00');await toInside();await say(['2:00. The others sleep. The keeper sits alone with the lamp\'s light coming down the stairs.']);
@@ -1914,7 +1832,7 @@ async function play5(){
     else{V.scene='gallery';V.endShot='confront';V.lampOn=1;hourChip('3:40');snd.sting();await say(['The gallery. The keeper stands at the rail with the lamp behind him.','It comes up over the rail. All of it.']);
       let end=endingFor();S.ending=end;
       if(end!=='butcher'){const ready=facing()>=READY;whisper('(Do not leave me. Or do.)',5000);
-        const r0=await choose({ask:'The keeper asks you',prompt:'"Are you still with me?"',timer:9000,hint:'It is coming over the rail.',left:{label:'Let him go',sub:ready?'Step back. He has faced enough to face this alone.':`Locked. He has not faced enough yet (${facing()} of ${FACING.length}).`},right:{label:'Stay with him',sub:'See it through together.'}});
+        const r0=await choose({ask:'The keeper asks you',prompt:'"Are you still with me?"',timer:9000,hint:'It is coming over the rail.',left:{label:'Let him go',sub:ready?'Step back. He has faced enough to face this alone.':`Locked. He has not faced the truth enough yet (${facing()} of ${READY}).`},right:{label:'Stay with him',sub:'See it through together.'}});
         if(r0.side==='timeout'){await goTaken();end='done';}
         else if(r0.side==='left'&&ready){await goFree();end='done';}
         else if(r0.side==='left'){await say(['You try to let go. He holds on to you.','He is not ready. He never looked at the truth long enough.']);}}
@@ -1968,7 +1886,7 @@ function briefOf(ch){const res=[],pats=[/rope|froze|wave took|sea took both/i,/n
 /* ---------- his hand: the logbook on every dawn page shows how far he is slipping ----------
    slip() reads cruelty, how far belief has swung to an extreme, and wounds. 0 steady · 1 uneasy · 2 slipping · 3 breaking.
    A steady keeper writes down what he readied for the last night; a keeper who faced the truth starts writing to you. */
-function slip(r=S){return brut(r)*.35+Math.max(0,Math.abs(belief(r))-1)*.6+((r.f&&r.f.wounds)||0)*.6;}
+function slip(r=S){const c=r.c||{};return Math.max(0,brut(r)*.35+Math.max(0,Math.abs(belief(r))-1)*.6+((r.f&&r.f.wounds)||0)*.6-TALK_KEYS.filter(k=>c[k]==='comfort').length*.4);}
 function slipLvl(r=S){const v=slip(r);return v<1.4?0:v<2.8?1:v<4.2?2:3;}
 const HAND_HELD=['','I kept the light myself.',null,'Moss kept the light. I was not allowed up the stairs.','No oil. I burned what I had, one hour at a time.','The last night.'];
 const HAND_STATE=[
@@ -1983,7 +1901,7 @@ function handLines(n,last){const L=[],lv=slipLvl(),w=S.orig&&!S.f.both?NM(S.orig
   else L.push(n===2?(w?`I slept. ${w} kept the light.`:'I slept. Nobody kept the light.'):HAND_HELD[n]);
   if(last){const sv=ENDING_SURVIVOR[S.ending];if(S.ending==='free')L.push('It is gone. The voice is gone. The light is mine.');else if(sv==='monster')L.push(lv>=2?'it is on the st':'It is on the stairs. I can hear it on the');else L.push(S.ending==='sane'?'It was real. It is ash now.':S.ending==='fight'?(S.f.held5?'I went over the rail and came back. My arm will not lift.':''):'It is done.');}
   else{L.push(HAND_STATE[lv][(n*7+lv)%5]);if(lv<=1&&HAND_PREP[n])L.push(HAND_PREP[n]);}
-  if(lv<=2&&facing()>=Math.min(3,Math.ceil(n*.75))&&!(last&&ENDING_SURVIVOR[S.ending]==='monster'))L.push(HAND_AWARE[n]);
+  if(lv<=2&&facing()>=Math.min(READY,n+1)&&!(last&&ENDING_SURVIVOR[S.ending]==='monster'))L.push(HAND_AWARE[n]);
   return L.filter(Boolean);}
 const MARGIN={
   tower:'<svg viewBox="0 0 40 70"><path d="M15 66 L18 16 L22 16 L25 66 Z M14 16 h12 M17 10 h6 v6 h-6z M20 4 v6 M26 12 l12-6 M26 13 l12 2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
@@ -2006,25 +1924,25 @@ async function showEnd(){
   await loadKeepers();snd.drone(.08);V.scene='rocks';V.ship=(S.night||1)===1?1:0;V.beast=0;
   const n=doneN()||1,last=n>=NIGHTS&&S.ending,ch=(n===1?S.chain:S['chain'+n])||[],keys=NIGHT_KEYS[n]||[];
   const p=$('endPage');p.classList.toggle('final',!!last);let h=last?`<div class="ehero">${V.endImg?`<img alt="" src="${V.endImg}">`:''}<div><small>The fifth night · the end</small><h2>${esc(ENDINGS[S.ending].title)}</h2><p>${esc(epiFor(S.ending))}</p><span class="who">${ENDING_SURVIVOR[S.ending]==='keeper'?'The keeper survived.':ENDING_SURVIVOR[S.ending]==='monster'?'The monster survived.':S.f.held5?'The keeper survived, barely.':'Nobody won.'}</span></div></div>`:`<h2>Dawn</h2><p class="sub">Night ${n} of ${NIGHTS}.</p>`;
-  if(last){const how={sane:'Tell him the monster is real. Keep his hands clean.',butcher:'Tell him the monster is real. Make him cruel.',puppet:'Tell him the monster is in his head. Make him cruel.',devoured:'Tell him the monster is in his head. Keep his hands clean.',fight:'Never settle it: real one night, in his head the next.',free:'Make him face the truth (the logbook, the oil, Moss, his wife), then let him go at the end.',taken:'Freeze when he asks if you are still with him.',stairs:'Reach the last night without what you need, and fall twice on the climb.'};
+  if(last){const how={sane:'Tell him the monster is real. Keep his hands clean.',butcher:'Tell him the monster is real. Make him cruel.',puppet:'Tell him the monster is in his head. Make him cruel.',devoured:'Tell him the monster is in his head. Keep his hands clean.',fight:'Never settle it: real one night, in his head the next.',free:'Make him face the truth (the logbook, the oil, Moss, his wife, and the truth in the talks), then let him go at the end.',taken:'Freeze when he asks if you are still with him.',stairs:'Reach the last night without what you need, and fall twice on the climb.'};
     const cnt={};for(const k of KEEPERS)if(k.id!==UID&&k.c&&k.c.n5end)cnt[k.c.n5end]=(cnt[k.c.n5end]||0)+1;
     var could=`<h3>What could have been</h3><div class="could">${Object.keys(ENDINGS).map(k=>`<div class="${k===S.ending?'me':''}"><b>${esc(ENDINGS[k].title)}</b><span>${esc(how[k])}</span><small>${k===S.ending?'Your ending':''}${cnt[k]?`${k===S.ending?' · ':''}${cnt[k]} other keeper${cnt[k]>1?'s':''}`:k===S.ending?'':'No one yet'}</small></div>`).join('')}</div>`;}
-  if(n===1&&S.items&&S.items.length)h+=`<div class="kept">${S.items.map(k=>`<figure><img alt="" src="${itemIcon(k,{used:k==='knife'&&(S.f.cut||S.f.sailor),noring:k==='finger'&&S.f.ringsea})}"><figcaption>${esc(ITEMS[k].name)}</figcaption></figure>`).join('')}</div>`;
+  if(n===1&&S.items&&S.items.length)h+=`<div class="kept">${S.items.filter(hasI).map(k=>`<figure><img alt="" src="${itemIcon(k,{used:k==='knife'&&(S.f.cut||S.f.sailor),noring:k==='finger'&&S.f.ringsea})}"><figcaption>${esc(ITEMS[k].name)}</figcaption></figure>`).join('')}</div>`;
   const body=ch.filter(l=>!/^He kept three things close/.test(l));
   if(last){const st=stance(),b=brut(),sv=ENDING_SURVIVOR[S.ending],fc=facing();
     /* the ladder: alive, then sane, then aware. How many of the three you kept him */
-    const alive=sv==='keeper'||(S.ending==='fight'&&!!S.f.held5),sane=b<BRUTAL,aware=fc>=READY,got=[alive,sane,aware].filter(Boolean).length;
+    const {alive,sane,aware}=ladderOf(S),got=[alive,sane,aware].filter(Boolean).length;
     const L=[['Alive',alive,alive?'He lived through the last night.':{stairs:'The monster caught him on the stairs.',taken:'You froze, and the monster took him.',devoured:'He let it in, and it ate him.',fight:'You let go, and he fell with it.'}[S.ending]||'He did not live through the last night.'],
       ['Sane',sane,sane?`You kept his hands clean enough: ${b} cruel act${b===1?'':'s'}.`:`You made him cruel: ${b} cruel acts.`],
-      ['Aware',aware,aware?`He faced the truth ${fc} of ${FACING.length} times.`:`He faced the truth only ${fc} of ${FACING.length} times. He needed ${READY}.`]];
+      ['Aware',aware,aware?`He faced the truth ${fc} times. You told him the truth, and he looked at it.`:`He faced the truth only ${fc} times. He needed ${READY}.`]];
     h+=`<div class="ladder"><div class="lhead"><b>${got} of 3</b><span>${['You kept him nothing.','You kept him one thing.','You kept him two things.','You kept him whole.'][got]}</span></div>${L.map(([t,ok,w])=>`<div class="rung ${ok?'ok':'no'}"><i>${ok?'✓':'✗'}</i><b>${t}</b><span>${esc(w)}</span></div>`).join('')}<p class="lbelief">${st.lean>1?'He came to believe the monster was real.':st.lean<-1?'He came to believe the monster was only in his head.':'He never decided if the monster was real.'}</p></div><h3>The five nights</h3>`;
     h+=`<ol class="enights">${[1,2,3,4,5].map(k=>`<li class="n${k}"><span class="nb">${k}</span><div><b>${esc(['','You held the light','The survivor held the light','Moss held the light','The monster held the light','The keeper alone'][k])}</b><p>${esc(nightLine(k))}</p></div></li>`).join('')}</ol>`;
     h+=`<details class="more"><summary>You among the other keepers</summary>${await spectraHTML(true)}</details>`;h+=could;}
-  else h+=`<h3>The night in three lines</h3><ol class="chain">${briefOf(body).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
   h+=logbookHTML(n,last);
   const bk=(S.back||[]).filter(b=>b.n===n||last);if(bk.length)h+=`<h3>This came back</h3><ul>${bk.map(b=>`<li>${last?`<b>Night ${b.n}.</b> `:''}${esc(b.t)}</li>`).join('')}</ul>`;
-  const rf=rareFinds(keys);if(rf.length)h+=`<h3>Rare</h3>${rf.map(r=>`<p class="rare">${esc(rareLine(r))}</p>`).join('')}`;
-  h+=`<details class="more"><summary>Everything that led to what</summary><ol class="chain">${body.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`;
+  /* his logbook and what came back lead; the rest of the night is folded */
+  const rf=rareFinds(keys);
+  h+=`<details class="more"><summary>${last?'Everything that led to what':'Tonight, in full'}</summary>${last?'':`<h4>In three lines</h4><ol class="chain">${briefOf(body).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`}${rf.length?`<h4>Rare</h4>${rf.map(r=>`<p class="rare">${esc(rareLine(r))}</p>`).join('')}`:''}<h4>Everything that led to what</h4><ol class="chain">${body.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`;
   if(n===1){
     if(DB){const others=KEEPERS.filter(k=>k.id!==UID&&k.finished&&k.log).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,3);
       if(others.length){let names={};if(USER){try{names=await USER.profiles(others.map(k=>k.id))||{};}catch(e){}}
@@ -2036,7 +1954,7 @@ async function showEnd(){
   const tsb=$('toStudio');if(tsb)tsb.onclick=openDesk;$('toBoard').onclick=()=>{$('end').classList.remove('on');showBoard(()=>showEnd());};
   const nb=$('toNext');if(nb)nb.onclick=()=>{audioInit();startNight(n+1);};
   const rb=$('reset');if(rb)rb.onclick=async()=>{rb.disabled=true;try{if(REF)await REF.delete();}catch(e){}try{localStorage.removeItem('keeper-run');}catch(e){}
-    S=fresh();fired.clear();await loadKeepers();$('end').classList.remove('on');resetVisual();showTitle();};
+    S=fresh();await loadKeepers();$('end').classList.remove('on');resetVisual();showTitle();};
 }
 function showTitle(){const t=$('title'),go=$('go');t.classList.remove('gone');go.disabled=false;
   $('studioBtn').hidden=!(OWNER||!DB);const cur=S.night||1,inLater=cur>1&&doneN()<cur;go.textContent=Object.keys(S.c).length?'Return to the watch':'Take the watch';go.onclick=async()=>{audioInit();if(A.c&&A.c.resume)A.c.resume();t.classList.add('gone');if(!S.who){await loadKeepers();await pickWho();}if(inLater)PLAY[cur]();else play();};

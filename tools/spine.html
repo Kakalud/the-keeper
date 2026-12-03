@@ -110,7 +110,7 @@ const SPINE=[
   opts:[['Save the boy, Ellis',[['death','Crane drowns']]],['Save the old man, Crane',[['death','Ellis drowns']]],['Timer runs out',[['death','both drown'],['quiet','silence +1']]]],
   to:[['rope2','the rope is torn away; only the hook is left'],['body','whoever drowned washes up'],['crowd','the drowned stand on the rocks']]},
  {id:'rope2',n:1,lane:'people',type:'small',timer:1,t:'1:00',title:'Hook the second one with the iron?',what:'The wave tears the rope away. The other man is going under. The boat hook can still reach him, through the wrist.',
-  opts:[['Hook him',[['trust','both live'],['plant','one stove, one box']]],['Let him sink',[['death','he drowns'],['cruel','mercy −1']]]],to:[['stab','with both alive, Crane turns on Ellis']]},
+  opts:[['Hook him',[['trust','both live'],['plant','the sea takes the hook']]],['Let him sink',[['death','he drowns'],['cruel','mercy −1']]]],to:[['stab','with both alive, Crane turns on Ellis']]},
  {id:'stab',n:1,lane:'people',type:'small',timer:1,t:'1:15',title:'You walk in on Crane stabbing Ellis',what:'Crane, mad with grief for his drowned son: "Why does this one get to live?" The knife is up for a second blow.',
   opts:[['Look away',[['death','Ellis dies'],['cruel','cruel +2'],['trust','Crane trusts you']]],['Stop Crane (kill him)',[['death','Crane dies'],['cruel','cruel +2'],['oil','+2 oil from his box'],['trust','Ellis trusts you']]]],
   to:[['payoff','Crane, whose side you took, pockets a tin'],['body','night 2 brings back Crane\'s son instead']]},
@@ -126,8 +126,8 @@ const SPINE=[
   opts:[['Sweep the beam: warn her off',[['trust','mercy +1']]],['Hold the beam: call her in',[['plant','her bell on the rocks']]],['Short of oil: burn the logbook / her photo',[['plant','gone for night 4']]],['Short of oil: give her ring to the sea',[['plant','"Thank you."']]]],to:[['h2','what burned now is skipped on night 4']]},
  {id:'log',n:1,lane:'mind',type:'big',t:'dawn',title:'The logbook',what:'He writes the night down. You decide what he writes.',
   opts:[['Write the truth',[['head','in his head −1']]],['Write that something else did it',[['real','real +1'],['plant','the Board gets a copy']]]],to:[['report','Moss reads the Board\'s copy aloud'],['gallery','the truth counts toward letting him go']]},
- {id:'talk1',n:1,lane:'mind',type:'talk',t:'dawn',title:'"Who are you?"',what:'The keeper speaks to you, the player. He quotes a choice you made too fast or too slow, then pushes back: "Then who left wet prints by my door?"',
-  opts:[['"Only your own voice"',[['head','in his head']]],['"The thing outside"',[['real','real']]],['Say nothing',[['quiet','"When you are quiet, it is quiet too."']]]],to:[['gallery','silence alone no longer frees him: up to the way out']]},
+ {id:'talk1',n:1,lane:'mind',type:'talk',t:'dawn',title:'"Was it you?"',what:'The keeper asks you, the player: "Somebody chose for me tonight. Was it you?" One answer, then he replies. The talks do not move belief.',
+  opts:[['The truth: "Yes. It was me."',[['plant','counts toward aware']]],['Comfort: "You did what you had to."',[['trust','his hand steadies']]],['Say nothing',[['quiet','"When you are quiet, it is quiet too."']]]],to:[['gallery','silence alone no longer frees him: up to the way out']]},
  /* ---------------- NIGHT 2 ---------------- */
  {id:'body',n:2,lane:'people',type:'small',t:'1:00',title:'The sea gives back the one you let drown',what:'Crane with his box, Ellis, or Crane\'s son. It is always the survivor\'s family, and they watch from the window.',
   opts:[['Rob the body',[['oil','+1 / +2 oil'],['cruel','cruel +2'],['trust','survivor −1']]],['Bury him',[['oil','−1 oil (lamp untended)'],['trust','survivor +1']]]],to:[['crowd','the robbed one holds out his hand'],['grief3','the survivor remembers']]},
@@ -136,7 +136,7 @@ const SPINE=[
   opts:[['The survivor did it',[['real','real +1'],['plant','if wrong: he turns cold, sides with Moss']]],['The keeper did it, in his sleep',[['head','in his head −1'],['plant','he ties his wrists at night']]]],to:[['truth','the truth comes out'],['gallery','guessing right counts as facing the truth'],['hatch','tied wrists: he cannot hold the door']]},
  {id:'boats',n:2,lane:'moss',type:'small',timer:1,t:'6:30',title:'Two boats, one beam',what:'Your replacement, sent by the Board, or a lost fishing boat with three men.',
   opts:[['Save your replacement\'s boat',[['death','three fishermen drown'],['trust','Moss arrives tonight']]],['Save the fishing boat',[['trust','three men live'],['plant','Moss comes back at noon in daylight']]]],to:[['orders','either way, Moss is there on night 3'],['crowd','the fishermen stand on the rocks']]},
- {id:'talk2',n:2,lane:'mind',type:'talk',t:'dawn',title:'"What are you?"',what:'Pushback: "Then who spilled my oil while I slept?"',opts:[['Voice / thing / silence',[['head','±1'],['real','insist doubles it']]]],to:[]},
+ {id:'talk2',n:2,lane:'mind',type:'talk',t:'dawn',title:'"What happened to my oil?"',what:'Truth tells him who really spilled it. Comfort: "It does not matter. Rest."',opts:[['Truth / comfort / silence',[['plant','truth counts toward aware']]]],to:[]},
  /* ---------------- NIGHT 3 ---------------- */
  {id:'grief3',n:3,lane:'people',type:'event',t:'start',title:'The survivor\'s grief',what:'One line a night. If you robbed his family\'s body he has not spoken to you since; if you buried it he leaves tea on the stones.',opts:[],to:[]},
  {id:'orders',n:3,lane:'moss',type:'small',t:'2:00',title:'Ask Moss why he was sent?',what:'Moss is a Board assessor. His father died on the MARGARET. His orders: "relieve the keeper, by any means."',
@@ -146,7 +146,7 @@ const SPINE=[
  {id:'report',n:3,lane:'mind',type:'big',t:'5:00',title:'Moss\'s report: "The keeper is unfit"',what:'Sign, and Moss takes over and you go home. Refuse, and say the monster is real; Moss judges if you are mad.',
   opts:[['Sign "I am unfit"',[['head','in his head −1'],['plant','Moss keeps the light']]],['Refuse to sign',[['real','real +1'],['trust','believed only if he saw it']]]],to:[['h3','the report can be burned on night 4']]},
  {id:'file',n:3,lane:'wife',type:'event',t:'—',title:'The Board\'s file',what:'His wife was lost on the MARGARET within sight of this light. On his watch.',opts:[],to:[['wife','she comes back on night 4']]},
- {id:'talk3',n:3,lane:'mind',type:'talk',t:'dawn',title:'"What do you want?"',what:'Pushback: "Then what was Moss so afraid of up there?"',opts:[],to:[]},
+ {id:'talk3',n:3,lane:'mind',type:'talk',t:'dawn',title:'"Am I mad?"',what:'Truth: you are the one choosing. Comfort: he is only tired.',opts:[],to:[]},
  /* ---------------- NIGHT 4 ---------------- */
  {id:'truth',n:4,lane:'mind',type:'event',t:'1:00',title:'The truth about the oil',what:'The survivor confesses, or you find the oily rag in your own pocket. "You were right / wrong."',opts:[],to:[]},
  {id:'h1',n:4,lane:'lamp',type:'small',timer:1,t:'1:00',title:'Hour 1: burn the chair or the coat',what:'No oil at all. Each hour of light costs something worse.',
@@ -157,14 +157,14 @@ const SPINE=[
  {id:'h3',n:4,lane:'moss',type:'small',timer:1,t:'5:00',title:'Hour 3: paper, or a person',what:'The monster\'s hand is on the glass. It wants a person. The victim (Moss or the survivor) begs. If Moss is hostile and you never signed, he blocks the stairs with a poker instead.',
   opts:[['Burn Moss\'s report',[['trust','everyone lives']]],['Send Moss / the survivor out to it',[['death','he dies'],['cruel','cruel +4'],['oil','lamp burns bright']]],['Poker: throw Moss down the stairs',[['death','Moss dies'],['cruel','cruel +4']]],['Poker: give Moss the light',[['trust','Moss +1']]]],to:[['climb','who is still alive to help']]},
  {id:'crowd',n:4,lane:'people',type:'event',t:'dawn',title:'The drowned on the rocks',what:'Everyone the sea took on your watch stands below at first light: the rope, the robbed body, the fishermen. The crowd grows with how many players let people drown.',opts:[],to:[]},
- {id:'talk4',n:4,lane:'mind',type:'talk',t:'dawn',title:'"Show yourself."',what:'Pushback: "Then whose hand was on the glass?"',opts:[],to:[]},
+ {id:'talk4',n:4,lane:'mind',type:'talk',t:'dawn',title:'"What did I burn tonight?"',what:'Truth: name all of it. Comfort: it was only things.',opts:[],to:[]},
  /* ---------------- NIGHT 5 ---------------- */
  {id:'cup',n:5,lane:'mind',type:'talk',t:'start',title:'The cup poured for you',what:'The last talk. Then the thing comes up out of the sea.',
-  opts:[['Leave the cup',[['head','in his head']]],['Drink',[['real','real']]],['Say nothing',[['quiet','silence']]]],to:[['gallery','belief decides the ending']]},
+  opts:[['Drink: the truth, you are there',[['plant','counts toward aware']]],['Leave the cup: comfort',[['trust','he thinks he is alone, and safe']]],['Say nothing',[['quiet','silence']]]],to:[['gallery','belief decides the ending']]},
  {id:'climb',n:5,lane:'lamp',type:'climb',timer:1,t:'3:00',title:'The climb: 4 timed steps',what:'Rocks → door → stairs → lamp room. Careful passes only if what you planted is there; desperate costs a wound; the timer is a fail. Two fails: Taken on the Stairs.',
-  opts:[['Rocks',[['oil','oil left in the tank']]],['Door',[['trust','Moss as an ally, or the unburned chair']]],['Stairs',[['plant','the boat hook, or a trusting survivor']]],['Lamp room',[['plant','something not yet burned']]]],
-  warn:'Since everyone carries the boat hook, the stairs step always passes: the torn stair, Ellis lost and Crane\'s fingers no longer matter here.',to:[['gallery','reach the lamp room'],['e-stairs','two fails']]},
- {id:'gallery',n:5,lane:'mind',type:'big',timer:1,t:'the end',title:'"Are you still with me?" Let him go, or stay',what:'At the rail he asks if you are still with him. Let him go works only if he faced the truth 3 of 4 times (the logbook truth, guessing the oil right, asking Moss, going down to his wife); otherwise the card is locked and shows his count. Stay with him: belief and brutality pick the ending. The butcher never asks.',
+  opts:[['Rocks',[['oil','oil left in the tank']]],['Door',[['trust','Moss as an ally, or the unburned chair']]],['Stairs',[['plant','the boat hook (unless the sea took it), or a trusting survivor']]],['Lamp room',[['plant','something not yet burned']]]],
+  to:[['gallery','reach the lamp room'],['e-stairs','two fails']]},
+ {id:'gallery',n:5,lane:'mind',type:'big',timer:1,t:'the end',title:'"Are you still with me?" Let him go, or stay',what:'At the rail he asks if you are still with him. Let him go works only if he faced the truth 5 times (the logbook truth, guessing the oil right, asking Moss, going down to his wife, and every truth told in a talk); otherwise the card is locked and shows his count. Stay with him: belief and brutality pick the ending. The butcher never asks.',
   opts:[['Let him go (ready)',[['plant','The Voice Goes Quiet']]],['Let him go (not ready)',[['plant','he holds on; the ending by belief']]],['Stay with him',[['real','real: Keeper Keeps / Nothing Left to Say'],['head','in his head: The Dark Keeps / Who Holds the Leash'],['plant','|belief| ≤ 1: Over the Rail']]],['Timer runs out',[['death','It Takes Him']]]],to:[['e-free','let go, when ready'],['e-taken','freeze']]}
 ];
 const ENDINGS=[
@@ -176,7 +176,7 @@ const ENDINGS=[
  {id:'e-free',tag:'faced the truth, then let go',title:'The Voice Goes Quiet',x:'exit',c:'#2f3a2a',epi:'You made him face the truth, and at the end you let him go on purpose. Without you the monster has no hands.'},
  {id:'e-taken',tag:'froze at the very end',title:'It Takes Him',x:'exit',c:'#3a1913',epi:'He asked if you were still with him, and you froze. The monster takes him off the gallery.'},
  {id:'e-stairs',tag:'two fails on the climb',title:'Taken on the Stairs',x:'exit',c:'#3a1913',epi:'Two fails in the climb. He came without what he needed.'}];
-const LOOSE=[['climb','The N5 stairs step always passes (everyone has the boat hook). The torn stair, Ellis lost and Crane\'s fingers lost their payoff.'],['gallery','Odds for random play: Over the Rail ~36%, real ~32%, in his head ~32%. The Voice Goes Quiet and Taken on the Stairs are rare.']];
+const LOOSE=[['gallery','Odds for random play: Over the Rail ~36%, real ~32%, in his head ~32%. The Voice Goes Quiet and Taken on the Stairs are rare.']];
 
 /* ======================= layout + drawing ======================= */
 /* notes live in localStorage; where that is blocked (a data: URL) they live in memory for the session */
