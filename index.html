@@ -64,13 +64,76 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .kl{display:flex;gap:10px;margin:4px 0}.kl span{font-family:Silkscreen,monospace;font-size:11px;letter-spacing:.04em}.kl .ok{color:#4f7a44}.kl .no{opacity:.55}
 .split{margin:14px 0}.split>b{font-weight:400;font-size:18px}.split .cbar{display:flex;gap:3px;margin-top:5px}.split .cbar div{background:var(--ink);color:var(--paper);padding:6px 8px;min-width:0}.split .cbar div:nth-child(2){background:#5d5448}.split .cbar div:nth-child(3){background:#8a7f6e}.split .cbar span{display:block;font-size:13px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.split .cbar p{margin:5px 0 0;display:flex;flex-wrap:wrap;gap:3px}.split .cbar img{width:22px;height:22px;image-rendering:pixelated;border:1px solid var(--paper);object-fit:cover}
 :root{--blood:#9e2a1f}
-.could{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:8px 0}.could div{border:1.5px solid rgba(20,18,16,.3);padding:8px 10px;display:flex;flex-direction:column;gap:4px;opacity:.8}.could b{font-weight:400;font-size:18px;line-height:1.1}.could span{font-size:14px;font-style:italic}.could small{font-family:Silkscreen,monospace;font-size:10px;letter-spacing:.04em;opacity:.7;margin-top:auto}.could div.me{opacity:1;background:var(--ink);color:var(--paper);border-color:var(--ink)}.could div.me b{color:var(--keyl)}
-.page.final{max-width:760px}.ehero{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:var(--ink);color:var(--paper);margin:-8px -8px 18px;box-shadow:6px 6px 0 var(--key)}.ehero img{width:100%;display:block;image-rendering:pixelated;border-bottom:3px solid var(--key)}.ehero>div{padding:16px 20px 18px}.ehero small{font-family:Silkscreen,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}.ehero h2{color:var(--keyl);margin:4px 0 8px;font-size:clamp(34px,6vw,52px)}.ehero p{margin:0;font-size:19px;line-height:1.35}.ehero .who{display:inline-block;margin-top:12px;font-family:Silkscreen,monospace;font-size:12px;background:var(--keyl);color:var(--ink);padding:4px 8px}
-.ladder{border:2px solid var(--ink);padding:12px 14px 10px;margin:8px 0 10px}.ladder .lhead{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}.ladder .lhead b{font-family:Silkscreen,monospace;font-weight:400;font-size:26px;background:var(--ink);color:var(--paper);padding:2px 10px}.ladder .lhead span{font-size:19px}
-.rung{display:grid;grid-template-columns:30px 82px 1fr;gap:8px;align-items:baseline;padding:6px 0;border-top:1px dashed #16141344}.rung i{font-style:normal;font-size:22px;text-align:center}.rung b{font-family:Silkscreen,monospace;font-weight:400;font-size:15px}.rung span{font-size:16px;line-height:1.35}
-.rung.ok i{color:#4f7a44}.rung.no i{color:var(--blood,#9e2a1f)}.rung.no b,.rung.no span{opacity:.75}.ladder .lbelief{margin:8px 0 0;font-size:15px;opacity:.75;font-style:italic}
-.enights{list-style:none;padding:0;margin:6px 0;display:flex;flex-direction:column;gap:8px}.enights li{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start;border-left:4px solid var(--ink);padding:6px 0 6px 10px}.enights .nb{font-family:Silkscreen,monospace;font-size:22px;background:var(--ink);color:var(--paper);text-align:center;padding:4px 0}.enights b{font-weight:400;font-size:19px}.enights p{margin:3px 0 0;font-size:16px;line-height:1.35}
-.enights .n2{border-color:#6d7f8c}.enights .n3{border-color:#8a7f6e}.enights .n4{border-color:var(--blood)}.enights .n5{border-color:var(--keyl)}.enights .n4 .nb{background:var(--blood)}.enights .n5 .nb{background:var(--keyl);color:var(--ink)}
+/* the final page: the Board's file on the keeper */
+.page.final{max-width:820px;counter-reset:sec;padding-top:clamp(14px,3vw,26px)}
+.final .fg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter;display:block}
+.fdock{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;font-family:Silkscreen,monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-bottom:3px double var(--ink);padding:0 0 7px;margin:0 0 16px;opacity:.8}
+.page.final>h3{counter-increment:sec;display:flex;align-items:center;gap:10px;font-family:Silkscreen,monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;border-bottom:3px double var(--ink);padding-bottom:6px;margin:38px 0 14px}
+.page.final>h3::before,.final .lastlog>h3::before{content:counter(sec,upper-roman);background:var(--ink);color:var(--paper);padding:3px 7px 2px;font-size:11px;min-width:16px;text-align:center}
+.final .lastlog>h3{counter-increment:sec;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:Silkscreen,monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;border-bottom:3px double var(--ink);padding-bottom:6px;margin:38px 0 14px;font-weight:400}
+.final .lastlog>h3 .hwcap{font-family:VT323,monospace;font-size:18px}
+.ehero{background:var(--ink);color:var(--paper);box-shadow:6px 6px 0 var(--key)}
+.eimg{position:relative;border-bottom:3px solid var(--key);overflow:hidden}.eimg img{width:100%;display:block;image-rendering:pixelated}
+.enoimg{height:clamp(160px,30vw,260px);display:flex;align-items:center;justify-content:center;color:var(--keyl);background:repeating-linear-gradient(0deg,#ffffff10 0 2px,transparent 2px 6px),var(--ink)}.enoimg .fg{width:96px;height:96px;stroke-width:1.5}
+.stamp{position:absolute;right:clamp(10px,3vw,24px);bottom:clamp(10px,3vw,22px);transform:rotate(-6deg);font-family:Silkscreen,monospace;font-size:clamp(11px,1.8vw,15px);letter-spacing:.08em;text-transform:uppercase;color:var(--keyl);border:3px solid var(--keyl);outline:1px solid var(--keyl);outline-offset:2px;padding:5px 10px 4px;background:#16141399}
+.stamp.red{color:#e7a39a;border-color:var(--blood);outline-color:var(--blood);background:#9e2a1fcc;color:var(--paper)}.stamp.dim{color:var(--paper);border-color:var(--paper);outline-color:var(--paper)}
+.etxt{padding:16px clamp(16px,3vw,26px) 20px}.etxt small{font-family:Silkscreen,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+.etxt h2{color:var(--keyl);margin:4px 0 10px;font-family:Silkscreen,monospace;font-weight:400;font-size:clamp(28px,5.4vw,46px);line-height:1.05}.etxt p{margin:0;font-size:clamp(19px,2.2vw,22px);line-height:1.3;max-width:62ch}
+.verdict{border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:16px clamp(12px,3vw,22px) 14px;background:repeating-linear-gradient(transparent 0 23px,#16141310 23px 24px)}
+.vhead{display:flex;align-items:center;gap:16px;margin-bottom:12px}.vhead>b{flex:none;font-family:Silkscreen,monospace;font-weight:400;font-size:clamp(44px,8vw,64px);line-height:.9;display:flex;align-items:baseline;gap:6px}.vhead>b small{font-size:15px;opacity:.7;white-space:nowrap}
+.vhead span{font-size:clamp(22px,3vw,28px);line-height:1.1}.vhead em{display:block;font-size:15px;opacity:.65;margin-top:3px}
+.vtower{display:flex;flex-direction:column}
+.vrow{display:grid;grid-template-columns:120px 1fr;gap:16px;min-height:66px}
+.vrow .tw{margin:0;position:relative;display:flex;align-items:center;justify-content:center}
+.vrow .tw::before{content:'';position:absolute;inset:0;background:var(--ink)}
+.v-aware .tw::before{top:50px;clip-path:polygon(37% 0,63% 0,65% 100%,35% 100%)}
+.v-sane .tw::before{clip-path:polygon(35% 0,65% 0,68% 100%,32% 100%)}
+.v-alive .tw::before{clip-path:polygon(32% 0,68% 0,72% 100%,28% 100%)}
+.vrow .win{position:relative;width:13px;height:20px;border:2px solid #d6cdb655;background:transparent}
+.v-alive .win{height:24px;width:15px;margin-top:14px;border-radius:7px 7px 0 0}
+.v-aware .win{display:none}
+.vrow.ok .win{background:var(--keyl);border-color:var(--keyl);box-shadow:0 0 14px 3px #e0a33a88}
+.lroom{position:absolute;left:0;top:0;width:120px;height:60px;overflow:visible}.lroom .roof,.lroom .rail{fill:var(--ink)}.lroom .glass{fill:var(--ink);stroke:var(--ink);stroke-width:2}
+.v-aware.ok .lroom .glass{fill:var(--keyl)}.lroom .ray{fill:#e0a33a55}.v-aware.no .lroom .glass{fill:#2a2622}
+.vbase{height:12px;margin-right:auto;width:120px;background:var(--ink);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.vtx{display:flex;flex-direction:column;justify-content:center;padding:8px 0;border-top:1px dashed #16141344}.v-aware .vtx{border-top:0}
+.vtx b{font-family:Silkscreen,monospace;font-weight:400;font-size:16px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.vtx b i{font-style:normal;font-family:VT323,monospace;font-size:24px;width:20px;text-align:center}.ok .vtx b i{color:var(--key)}.no .vtx b i{opacity:.6}
+.vtx span{font-size:18px;line-height:1.25}.vrow.no .vtx{opacity:.6}.vrow.no .vtx b{text-decoration:line-through;text-decoration-thickness:2px}
+.scales{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px;padding-top:12px;border-top:3px double var(--ink)}
+.sc>b{display:block;font-family:Silkscreen,monospace;font-weight:400;font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}.sc em{display:block;font-size:15px;line-height:1.2;opacity:.75;margin-top:6px}
+.bel{display:flex;align-items:center;gap:6px;font-size:14px}.bel span{white-space:nowrap;opacity:.75}
+.belbar{position:relative;flex:1;height:12px;border:2px solid var(--ink);min-width:50px}.belbar .mid{position:absolute;left:37.5%;width:25%;top:0;bottom:0;background:repeating-linear-gradient(45deg,#16141355 0 2px,transparent 2px 5px)}
+.belbar .you{position:absolute;top:-7px;width:6px;height:22px;margin-left:-3px;background:var(--key);box-shadow:0 0 0 2px var(--paper)}
+.tally{height:22px;display:block;max-width:100%}.tally path{stroke:var(--ink);stroke-width:2;fill:none}.tally path.red{stroke:var(--blood)}.tally path.line{stroke:var(--blood);stroke-dasharray:3 2;stroke-width:1.5;opacity:.8}.sc .none{font-size:18px}
+.dots{display:flex;gap:4px;flex-wrap:wrap}.dots i{width:14px;height:14px;border:2px solid var(--ink)}.dots i.on{background:var(--keyl);border-color:var(--key)}.dots i.ready{margin-right:8px;position:relative}.dots i.ready::after{content:'';position:absolute;right:-8px;top:-4px;bottom:-4px;border-right:2px dashed var(--ink);opacity:.6}
+.tline{list-style:none;margin:0;padding:0}
+.tline li{display:grid;grid-template-columns:58px 1fr;gap:16px;position:relative;padding-bottom:18px}
+.tline li:not(:last-child)::before{content:'';position:absolute;left:28px;top:58px;bottom:0;border-left:2px dotted var(--ink)}
+.tg{position:relative;width:58px;height:58px;background:var(--ink);color:var(--keyl);padding:11px;box-sizing:border-box;box-shadow:3px 3px 0 var(--key)}.tg span{position:absolute;left:-1px;top:-1px;background:var(--paper);color:var(--ink);font-family:Silkscreen,monospace;font-size:11px;padding:1px 4px 0 3px;line-height:1.2}
+.t4 .tg{color:#e7a39a}.t5 .tg{background:var(--keyl);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.tb>b{display:block;font-family:Silkscreen,monospace;font-weight:400;font-size:13px;letter-spacing:.05em;text-transform:uppercase;line-height:1.3}.tb p{margin:6px 0 0;font-size:19px;line-height:1.28}
+.oilp{display:flex;align-items:center;gap:3px;margin-top:5px;font-size:14px}.oilp b{font-family:Silkscreen,monospace;font-weight:400;font-size:9px;letter-spacing:.08em;text-transform:uppercase;margin-right:4px;opacity:.7}
+.oilp i{width:9px;height:12px;border:1.5px solid var(--ink);box-sizing:border-box}.oilp i.on{background:var(--key)}.oilp i.q{border-style:dashed;font-style:normal;font-size:11px;line-height:9px;text-align:center;width:auto;padding:0 3px}.oilp em{margin-left:6px;opacity:.7}
+.lost{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.lost span{font-family:Silkscreen,monospace;font-size:9px;letter-spacing:.05em;text-transform:uppercase;padding:4px 6px 3px;border:1.5px solid var(--ink);background:var(--paper)}.lost span::before{content:'✝ ';opacity:.6}
+.bchain{list-style:none;margin:0;padding:0 0 0 4px}.bchain li{position:relative;padding:0 0 14px 26px}.bchain li::before{content:'';position:absolute;left:4px;top:6px;width:10px;height:10px;background:var(--key)}
+.bchain li:not(:last-child)::after{content:'';position:absolute;left:8px;top:18px;bottom:2px;border-left:2px solid var(--key)}.bchain .bn{font-family:Silkscreen,monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.7}.bchain p{margin:2px 0 0;font-size:19px;line-height:1.28}
+.emap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;grid-template-areas:"x1 x2 x3" "dev fig san" "pup fig but" "xr xr xr" "fre tak sta"}
+.emap .ax{font-family:Silkscreen,monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;text-align:center;border-bottom:2px solid var(--ink);padding-bottom:4px;opacity:.75}.ax1{grid-area:x1}.ax2{grid-area:x2}.ax3{grid-area:x3}.axr{grid-area:xr;margin-top:8px;text-align:left!important;border-bottom-style:dotted!important}
+.a-devoured{grid-area:dev}.a-fight{grid-area:fig}.a-sane{grid-area:san}.a-puppet{grid-area:pup}.a-butcher{grid-area:but}.a-free{grid-area:fre}.a-taken{grid-area:tak}.a-stairs{grid-area:sta}
+.ec{display:grid;align-content:start;grid-template-columns:30px 1fr;gap:10px;border:1.5px dashed #16141366;padding:10px;color:#161413b0}.ec .fg{width:30px;height:30px;opacity:.45}
+.ec small{display:block;font-family:Silkscreen,monospace;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}.ec b{display:block;font-weight:400;font-size:20px;line-height:1.05;margin:3px 0 4px;color:var(--ink)}.ec span{display:block;font-size:15px;line-height:1.2}
+.ec em{display:block;font-style:normal;font-family:Silkscreen,monospace;font-size:9px;letter-spacing:.05em;text-transform:uppercase;margin-top:7px;opacity:.85}.ec em i{font-style:normal;letter-spacing:-.05em;color:var(--key)}.ec em u{text-decoration:none;background:var(--keyl);color:var(--ink);padding:2px 5px 1px}
+.a-fight{align-self:center}
+.ec.me{border:2px solid var(--ink);background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--key)}.ec.me .fg{opacity:1;color:var(--keyl)}.ec.me b{color:var(--keyl);font-size:22px}
+@media (max-width:620px){
+  .vrow{grid-template-columns:76px 1fr;gap:12px}.vrow .tw::before{left:-10px;right:-10px}.lroom{left:-22px}.vbase{width:76px}
+  .scales{grid-template-columns:1fr;gap:16px}
+  .tline li{grid-template-columns:44px 1fr;gap:12px}.tg{width:44px;height:44px;padding:8px}.tline li:not(:last-child)::before{left:21px;top:44px}
+  .emap{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"san but" "dev pup" "fig fig" "xr xr" "fre tak" "sta sta"}.emap .ax1,.emap .ax2,.emap .ax3{display:none}
+  .ec{grid-template-columns:1fr;gap:4px}.ec .fg{width:24px;height:24px}.a-fight .fg,.a-stairs .fg{display:inline-block}
+  .stamp{font-size:10px;padding:3px 6px 2px}
+}
 #cq{position:absolute;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 104px);transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:min(680px,92vw);opacity:0;transition:opacity .4s;pointer-events:none}#cq.on{opacity:1}
 #cq span{font-family:Silkscreen,monospace;font-size:11px;letter-spacing:.04em;padding:5px 8px 4px;background:var(--ink);color:var(--paper);box-shadow:0 0 0 2px var(--paper)}#cq .good{color:#a9c49a}#cq .bad{color:var(--keyl)}#cq .blood{background:var(--blood,#9e2a1f);color:#fff}#cq .real{color:var(--keyl)}#cq .head{color:#9fb3c2}#cq .quiet{opacity:.85}#cq .note{background:var(--paper);color:var(--ink);font-family:VT323,monospace;font-size:19px;letter-spacing:0;padding:3px 10px 1px;box-shadow:0 0 0 2px var(--ink)}#cq .note.red{color:var(--blood,#9e2a1f)}
 #spk{font-family:Silkscreen,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin:-4px 0 4px;min-height:0}#spk:empty{display:none}
@@ -1920,29 +1983,91 @@ function handHTML(lines,lv,seed){const hh=i=>{const x=Math.sin((i+1)*12.9898+see
   return `<div class="hw l${lv}"><div class="hwm">${marg.map(k=>`<span class="mg ${k}">${MARGIN[k]}</span>`).join('')}</div><div class="hwt" style="transform:rotate(${[0,-.4,-1,-2.2][lv]}deg)">${body}</div>${blots}</div>`;}
 function logbookHTML(n,last){const lv=slipLvl();const cap=['His hand is steady.','His hand is uneasy.','His hand is slipping.','His hand is breaking.'][lv];
   return `<h3>His logbook <span class="hwcap">· ${cap}</span></h3>`+handHTML(handLines(n,last),lv,n*31+(S.c.hands||'').length);}
+/* ---------- the final page (after night 5): the Board's file on the keeper ----------
+   hero shot, the verdict (a lighthouse whose three windows are the ladder), the scales, the five nights as a timeline,
+   his last entry, what came back as a chain, and the eight endings as a map. Everything derives from S */
+const FG={/* 24x24 glyphs, stroked in currentColor */
+  rope:'M4 1q9 5 8 14M1 19q2.75-3 5.5 0t5.5 0 5.5 0 5.5 0M14 15a2.2 2.2 0 1 0 .1 0',
+  tin:'M3 10l8-4 5 9-8 4zM6 8.5l-1.5-3 3-1.5 1.5 3M16 15q2 2.5 0 4.5q-2-2 0-4.5M9 22h13',
+  hatch:'M6 2h12v20H6zM6 8h12M2 13h20M2 16h20M15 13v3',
+  flame:'M12 2c1 5 6 7 6 12a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 2 3 3 3 0-3-1-5 0-8zM3 22h18',
+  lamp:'M7 9h10v6H7zM6 9l6-5 6 5M2 15h20M4 15v7M9 15v7M15 15v7M20 15v7M1 7l4 2M23 7l-4 2M1 12h4M23 12h-4',
+  hook:'M9 1v13a5 5 0 0 0 10 0v-2M19 12l-3 2M9 1h3M3 22h7',
+  leash:'M3 3h18M12 1v6M6 3v9M18 3v9M12 7v4M12 11a2.5 2.5 0 1 0 .1 0M12 16v6M7 18h10',
+  jaws:'M1 9q11-9 22 0M1 15q11 9 22 0M3 9l2 4 2-4 2 4 2-4 2 4 2-4 2 4 2-4 2 4M3 15l2-4 2 4 2-4 2 4 2-4 2 4 2-4 2 4 2-4',
+  rail:'M2 5h20M4 5v7M20 5v7M2 9h20M12 11v10M8 17l4 4 4-4',
+  sink:'M1 13q5.5-3 11 0t11 0M5 18q3.5-2 7 0t7 0M9 22h6M12 3a2 2 0 1 0 .1 0',
+  cap:'M4 16q1-7 8-7t8 7zM2 16h20M8 9V7M1 21h22',
+  steps:'M2 22h5v-5h5v-5h5V7h5M7 22v-5M12 22v-10M17 22V12'};
+const fg=(k,cl='')=>`<svg class="fg ${cl}" viewBox="0 0 24 24" aria-hidden="true"><path d="${FG[k]}"/></svg>`;
+const END_GLYPH={sane:'lamp',butcher:'hook',puppet:'leash',devoured:'jaws',fight:'rail',free:'sink',taken:'cap',stairs:'steps'};
+const END_WHERE={sane:'Real · clean hands',butcher:'Real · made cruel',puppet:'In his head · made cruel',devoured:'In his head · clean hands',fight:'Never decided',free:'Let go at the end',taken:'Froze at the end',stairs:'Fell on the climb'};
+const END_HOW={sane:'Tell him the monster is real. Keep his hands clean.',butcher:'Tell him the monster is real. Make him cruel.',puppet:'Tell him the monster is in his head. Make him cruel.',devoured:'Tell him the monster is in his head. Keep his hands clean.',fight:'Never settle it: real one night, in his head the next.',free:'Make him face the truth (the logbook, the oil, Moss, his wife, and the truth in the talks), then let him go at the end.',taken:'Freeze when he asks if you are still with him.',stairs:'Reach the last night without what you need, and fall twice on the climb.'};
+/* who and what each night took, for the timeline chips */
+function lossesOf(){const c=S.c,f=S.f,L={1:[],2:[],3:[],4:[],5:[]};
+  if(c.hands==='none')L[1].push('Ellis, drowned','Crane, drowned');
+  else if(f.both){if(f.sided)L[1].push('Ellis, stabbed');if(f.craneKilled)L[1].push('Crane, killed');}
+  else if(c.hands==='boy'||c.hands==='old')L[1].push((c.hands==='boy'?'Crane':'Ellis')+', drowned');
+  if(f.sentLost&&S.orig)L[1].push(NM(S.orig)+', lost in the storm');if(f.craneWalk)L[1].push('Crane, walked into the sea');
+  if(c.n2end==='relief')L[2].push('the fishing boat');if(c.n2oil)L[2].push('the spilled oil');
+  if(f.mossBroken)L[3].push('Moss\'s voice');
+  const burnt=[c.n4h1==='chair'?'the chair':c.n4h1==='coat'?'his coat':null,c.n4h2==='log'?'the logbook':c.n4h2==='photo'?'her photograph':null,c.n4h3==='report'?(f.stairsBurnt?'the stairs':'Moss\'s report'):null].filter(Boolean);
+  L[4].push(...burnt.map(x=>'burned '+x));if(f.mossDead)L[4].push('Moss, thrown down the stairs');else if(f.mossGone)L[4].push('Moss, given to it');else if(f.given)L[4].push(NM(f.given)+', given to it');
+  if(!ladderOf(S).alive)L[5].push('the keeper');return L;}
+/* the lamp each night, in tins (6 last a night): 5, 4, Moss's hidden ration, none, 2 */
+function oilPips(n){const t=[0,5,4,null,0,2][n],box=k=>`<i class="${k}"></i>`;
+  if(t===null)return `<span class="oilp"><b>Lamp</b>${'?'.split('').map(()=>'<i class="q">?</i>').join('')}<em>Moss's hidden ration</em></span>`;
+  return `<span class="oilp"><b>Lamp</b>${Array.from({length:6},(_,i)=>box(i<t?'on':'')).join('')}<em>${t?`${t} of 6 tins`:n===4?'no oil: he burned things':'no oil'}</em></span>`;}
+/* cruelty as tally marks, struck in groups of five; past the line they are in blood */
+function tallies(b){let s='',x=2;for(let i=0;i<b;i++){const g=i%5===4,red=i>=BRUTAL?' class="red"':'';
+    if(g){s+=`<path${red} d="M${x-27} 18L${x-1} 4"/>`;x+=8;}else{s+=`<path${red} d="M${x} 3v16"/>`;x+=6;}}
+  const lx=2+Math.floor(BRUTAL/5)*32+(BRUTAL%5)*6-3;
+  return `<svg class="tally" viewBox="0 0 ${Math.max(x,lx+8)} 22" style="width:${Math.max(x,lx+8)}px">${s}<path class="line" d="M${lx} 0v22"/></svg>`;}
+async function finalHTML(n,keys,body){const end=S.ending,sv=ENDING_SURVIVOR[end],b=brut(),fc=facing(),st=stance(),lean=st.lean;
+  const {alive,sane,aware}=ladderOf(S),got=[alive,sane,aware].filter(Boolean).length,name=S.who&&RNAME[S.who];
+  const who=sv==='keeper'?'The keeper survived':sv==='monster'?'The monster survived':S.f.held5?'The keeper survived, barely':'Nobody won';
+  let h=`<header class="fdock"><span>The Board · file on the keeper of the light</span><span>${name?`Kept by ${esc(name)} · `:''}Five nights · closed</span></header>`;
+  /* I. the ending and its picture */
+  h+=`<section class="ehero e-${end}"><div class="eimg">${V.endImg?`<img alt="" src="${V.endImg}">`:`<div class="enoimg">${fg(END_GLYPH[end])}</div>`}<span class="stamp ${sv==='monster'?'red':sv==='keeper'?'':'dim'}">${esc(who)}</span></div>
+    <div class="etxt"><small>The fifth night · the end</small><h2>${esc(ENDINGS[end].title)}</h2><p>${esc(epiFor(end))}</p></div></section>`;
+  /* II. the verdict: a lighthouse, one window per rung of the ladder (alive at the foot, aware in the lamp room) */
+  const R={alive:['Alive',alive,alive?'He lived through the last night.':{stairs:'The monster caught him on the stairs.',taken:'You froze, and the monster took him.',devoured:'He let it in, and it ate him.',fight:'You let go, and he fell with it.'}[end]||'He did not live through the last night.'],
+    sane:['Sane',sane,sane?`You kept his hands clean enough: ${b} cruel act${b===1?'':'s'}.`:`You made him cruel: ${b} cruel acts.`],
+    aware:['Aware',aware,aware?`He faced the truth ${fc} times. You told him the truth, and he looked at it.`:`He faced the truth only ${fc} time${fc===1?'':'s'}. He needed ${READY}.`]};
+  const rung=k=>{const [t,ok,w]=R[k];return `<div class="vrow v-${k} ${ok?'ok':'no'}"><div class="tw">${k==='aware'?`<svg class="lroom" viewBox="0 0 120 60" aria-hidden="true">${ok?'<path class="ray" d="M60 34L0 14V54ZM60 34L120 14V54Z"/>':''}<path class="roof" d="M42 22L60 6 78 22Z"/><rect class="glass" x="44" y="22" width="32" height="24"/><path class="rail" d="M36 46h48v4H36z"/></svg>`:''}<span class="win"></span></div><div class="vtx"><b><i>${ok?'✓':'✗'}</i>${t}</b><span>${esc(w)}</span></div></div>`;};
+  const pos=Math.max(0,Math.min(1,(lean+4)/8));
+  h+=`<h3>The verdict</h3><section class="verdict"><div class="vhead"><b>${got}<small>of 3</small></b><span>${['You kept him nothing.','You kept him one thing.','You kept him two things.','You kept him whole.'][got]}<em>Alive, then sane, then aware: the ladder climbs the tower.</em></span></div>
+    <div class="vtower">${rung('aware')}${rung('sane')}${rung('alive')}<div class="vbase"></div></div>
+    <div class="scales"><div class="sc"><b>What he came to believe</b><div class="bel"><span>In his head</span><div class="belbar"><i class="mid"></i><i class="you" style="left:${(pos*100).toFixed(1)}%"></i></div><span>Real</span></div><em>${lean>1?'He came to believe the monster was real.':lean<-1?'He came to believe the monster was only in his head.':'He never decided if the monster was real.'}</em></div>
+      <div class="sc"><b>What you made him do</b>${b?tallies(b):'<span class="none">Not one cruel act.</span>'}<em>${b?`${b} cruel act${b===1?'':'s'}. `:''}At ${BRUTAL}, he is cruel.</em></div>
+      <div class="sc"><b>The truth he faced</b><span class="dots">${Array.from({length:FACE_MAX},(_,i)=>`<i class="${i<fc?'on':''}${i===READY-1?' ready':''}"></i>`).join('')}</span><em>${fc} of ${FACE_MAX}. At ${READY} he is ready to be let go.</em></div></div></section>`;
+  /* III. the five nights as a timeline */
+  const held=['','You held the light',`${S.f.n2keeper?NM(S.f.n2keeper):'The survivor'} held the light`,'Moss held the light','The monster held the light','The keeper alone'],gl=['','rope','tin','hatch','flame','lamp'],loss=lossesOf();
+  h+=`<h3>The five nights</h3><ol class="tline">${[1,2,3,4,5].map(k=>`<li class="t${k}"><div class="tg">${fg(gl[k])}<span>${k}</span></div><div class="tb"><b>Night ${NWORD[k]} · ${esc(held[k])}</b>${oilPips(k)}<p>${esc(nightLine(k))}</p>${loss[k].length?`<div class="lost">${loss[k].map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}</div></li>`).join('')}</ol>`;
+  /* IV. his last entry, in his hand */
+  h+=`<div class="lastlog">${logbookHTML(n,true)}</div>`;
+  /* V. what came back: a chain of causes */
+  const bk=S.back||[];if(bk.length)h+=`<h3>This came back</h3><ol class="bchain">${bk.map(x=>`<li><span class="bn">Night ${x.n}</span><p>${esc(x.t)}</p></li>`).join('')}</ol>`;
+  /* VI. what could have been: the eight endings as a map */
+  const cnt={};for(const k of KEEPERS)if(k.id!==UID&&k.c&&k.c.n5end)cnt[k.c.n5end]=(cnt[k.c.n5end]||0)+1;
+  const card=k=>{const me=k===end,c=cnt[k]||0;return `<div class="ec a-${k}${me?' me':''}">${fg(END_GLYPH[k])}<div><small>${esc(END_WHERE[k])}</small><b>${esc(ENDINGS[k].title)}</b><span>${esc(END_HOW[k])}</span><em>${me?'<u>Your ending</u>':''}${c?`${me?' · ':''}${c} other keeper${c>1?'s':''} <i>${'▮'.repeat(Math.min(c,12))}</i>`:me?'':'No one yet'}</em></div></div>`;};
+  h+=`<h3>What could have been</h3><div class="emap"><span class="ax ax1">In his head</span><span class="ax ax2">Undecided</span><span class="ax ax3">Real</span><span class="ax axr">Or, at the very end</span>${Object.keys(ENDINGS).map(card).join('')}</div>`;
+  /* folded: you among the others, and everything in full */
+  const rf=rareFinds(keys);
+  h+=`<details class="more"><summary>You among the other keepers</summary>${await spectraHTML(true)}</details>`;
+  h+=`<details class="more"><summary>Everything that led to what</summary>${rf.length?`<h4>Rare</h4>${rf.map(r=>`<p class="rare">${esc(rareLine(r))}</p>`).join('')}`:''}<h4>Everything that led to what</h4><ol class="chain">${body.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`;
+  return h;}
 async function showEnd(){
   await loadKeepers();snd.drone(.08);V.scene='rocks';V.ship=(S.night||1)===1?1:0;V.beast=0;
   const n=doneN()||1,last=n>=NIGHTS&&S.ending,ch=(n===1?S.chain:S['chain'+n])||[],keys=NIGHT_KEYS[n]||[];
-  const p=$('endPage');p.classList.toggle('final',!!last);let h=last?`<div class="ehero">${V.endImg?`<img alt="" src="${V.endImg}">`:''}<div><small>The fifth night · the end</small><h2>${esc(ENDINGS[S.ending].title)}</h2><p>${esc(epiFor(S.ending))}</p><span class="who">${ENDING_SURVIVOR[S.ending]==='keeper'?'The keeper survived.':ENDING_SURVIVOR[S.ending]==='monster'?'The monster survived.':S.f.held5?'The keeper survived, barely.':'Nobody won.'}</span></div></div>`:`<h2>Dawn</h2><p class="sub">Night ${n} of ${NIGHTS}.</p>`;
-  if(last){const how={sane:'Tell him the monster is real. Keep his hands clean.',butcher:'Tell him the monster is real. Make him cruel.',puppet:'Tell him the monster is in his head. Make him cruel.',devoured:'Tell him the monster is in his head. Keep his hands clean.',fight:'Never settle it: real one night, in his head the next.',free:'Make him face the truth (the logbook, the oil, Moss, his wife, and the truth in the talks), then let him go at the end.',taken:'Freeze when he asks if you are still with him.',stairs:'Reach the last night without what you need, and fall twice on the climb.'};
-    const cnt={};for(const k of KEEPERS)if(k.id!==UID&&k.c&&k.c.n5end)cnt[k.c.n5end]=(cnt[k.c.n5end]||0)+1;
-    var could=`<h3>What could have been</h3><div class="could">${Object.keys(ENDINGS).map(k=>`<div class="${k===S.ending?'me':''}"><b>${esc(ENDINGS[k].title)}</b><span>${esc(how[k])}</span><small>${k===S.ending?'Your ending':''}${cnt[k]?`${k===S.ending?' · ':''}${cnt[k]} other keeper${cnt[k]>1?'s':''}`:k===S.ending?'':'No one yet'}</small></div>`).join('')}</div>`;}
+  const p=$('endPage');p.classList.toggle('final',!!last);let h=last?await finalHTML(n,keys,ch.filter(l=>!/^He kept three things close/.test(l))):`<h2>Dawn</h2><p class="sub">Night ${n} of ${NIGHTS}.</p>`;
   if(n===1&&S.items&&S.items.length)h+=`<div class="kept">${S.items.filter(hasI).map(k=>`<figure><img alt="" src="${itemIcon(k,{used:k==='knife'&&(S.f.cut||S.f.sailor),noring:k==='finger'&&S.f.ringsea})}"><figcaption>${esc(ITEMS[k].name)}</figcaption></figure>`).join('')}</div>`;
   const body=ch.filter(l=>!/^He kept three things close/.test(l));
-  if(last){const st=stance(),b=brut(),sv=ENDING_SURVIVOR[S.ending],fc=facing();
-    /* the ladder: alive, then sane, then aware. How many of the three you kept him */
-    const {alive,sane,aware}=ladderOf(S),got=[alive,sane,aware].filter(Boolean).length;
-    const L=[['Alive',alive,alive?'He lived through the last night.':{stairs:'The monster caught him on the stairs.',taken:'You froze, and the monster took him.',devoured:'He let it in, and it ate him.',fight:'You let go, and he fell with it.'}[S.ending]||'He did not live through the last night.'],
-      ['Sane',sane,sane?`You kept his hands clean enough: ${b} cruel act${b===1?'':'s'}.`:`You made him cruel: ${b} cruel acts.`],
-      ['Aware',aware,aware?`He faced the truth ${fc} times. You told him the truth, and he looked at it.`:`He faced the truth only ${fc} times. He needed ${READY}.`]];
-    h+=`<div class="ladder"><div class="lhead"><b>${got} of 3</b><span>${['You kept him nothing.','You kept him one thing.','You kept him two things.','You kept him whole.'][got]}</span></div>${L.map(([t,ok,w])=>`<div class="rung ${ok?'ok':'no'}"><i>${ok?'✓':'✗'}</i><b>${t}</b><span>${esc(w)}</span></div>`).join('')}<p class="lbelief">${st.lean>1?'He came to believe the monster was real.':st.lean<-1?'He came to believe the monster was only in his head.':'He never decided if the monster was real.'}</p></div><h3>The five nights</h3>`;
-    h+=`<ol class="enights">${[1,2,3,4,5].map(k=>`<li class="n${k}"><span class="nb">${k}</span><div><b>${esc(['','You held the light','The survivor held the light','Moss held the light','The monster held the light','The keeper alone'][k])}</b><p>${esc(nightLine(k))}</p></div></li>`).join('')}</ol>`;
-    h+=`<details class="more"><summary>You among the other keepers</summary>${await spectraHTML(true)}</details>`;h+=could;}
-  h+=logbookHTML(n,last);
+  if(!last){h+=logbookHTML(n,last);
   const bk=(S.back||[]).filter(b=>b.n===n||last);if(bk.length)h+=`<h3>This came back</h3><ul>${bk.map(b=>`<li>${last?`<b>Night ${b.n}.</b> `:''}${esc(b.t)}</li>`).join('')}</ul>`;
   /* his logbook and what came back lead; the rest of the night is folded */
   const rf=rareFinds(keys);
-  h+=`<details class="more"><summary>${last?'Everything that led to what':'Tonight, in full'}</summary>${last?'':`<h4>In three lines</h4><ol class="chain">${briefOf(body).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`}${rf.length?`<h4>Rare</h4>${rf.map(r=>`<p class="rare">${esc(rareLine(r))}</p>`).join('')}`:''}<h4>Everything that led to what</h4><ol class="chain">${body.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`;
+  h+=`<details class="more"><summary>${last?'Everything that led to what':'Tonight, in full'}</summary>${last?'':`<h4>In three lines</h4><ol class="chain">${briefOf(body).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`}${rf.length?`<h4>Rare</h4>${rf.map(r=>`<p class="rare">${esc(rareLine(r))}</p>`).join('')}`:''}<h4>Everything that led to what</h4><ol class="chain">${body.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`;}
   if(n===1){
     if(DB){const others=KEEPERS.filter(k=>k.id!==UID&&k.finished&&k.log).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,3);
       if(others.length){let names={};if(USER){try{names=await USER.profiles(others.map(k=>k.id))||{};}catch(e){}}
