@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 a = "(async()=>{V.lampOn=1;await initStore();"
 assert a in s, 'boot line moved; update make_dbg.py'
-hook = "window.__d={get S(){return S},V,get CFG(){return CFG},LOOKS,resize,ART,setPix(v){PIXPREF=v;resize();},reset(){S=fresh();resetVisual();}};\n"
+hook = "window.__d={get S(){return S},V,get CFG(){return CFG},LOOKS,resize,ART,setPix(v){PIXPREF=v;resize();},reset(){S=fresh();resetVisual();},setS(o){S=o;},fresh,showEnd,slip,slipLvl,get KIT(){return KIT}};\n"
 fake = r'''window.__fake=()=>{const H=86400000,mk=(id,who,o)=>({id,who,finished:true,c:o.c,ending:o.c.n5end,refuse:o.refuse||0,run:{items:o.items,c:o.c,f:o.f||{},hour:'7:00',ending:o.c.n5end,refuse:o.refuse||0},tel:o.tel});
 const ch=(ms,n,to)=>{const o={};['hands','warm','gutter','end','log','why','n2sea','n2oil','n2end','n2why','n3ask','n3hatch','n3report','n3talk'].slice(0,n).forEach((k,i)=>o[k]={ms:ms*(.6+((i*37)%10)/10),flips:i%3===0?1:0,timeout:i<to});return o;};
 const tel=(ago,mins,ms,to,extra)=>Object.assign({start:Date.now()-ago,end:Date.now()-ago+mins*60000,clicks:120,keys:20,away:1,awayMs:30000,lines:120,read:90,skipped:20,ch:ch(ms,14,to)},extra||{});

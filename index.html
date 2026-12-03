@@ -207,6 +207,15 @@ button:disabled{opacity:.5;cursor:wait}
 .page .sub{font-style:italic;opacity:.65;margin:6px 0 22px}
 .page h3{font-weight:400;font-size:22px;margin:28px 0 8px;border-bottom:1px solid var(--ink);padding-bottom:4px}
 .hand{font-family:VT323,monospace;font-size:22px;line-height:1.3;color:var(--ink)}
+.hwcap{font-weight:400;opacity:.6;text-transform:none;letter-spacing:0}
+.hw{position:relative;display:flex;gap:14px;margin:6px 0 14px;padding:14px 16px 16px 12px;background:repeating-linear-gradient(transparent 0 31px,#16141322 31px 32px),#e4dcc6;border:1px solid #16141333;box-shadow:3px 3px 0 #1614131a;color:#1f1a14;overflow:hidden}
+.hwm{flex:0 0 62px;display:flex;flex-direction:column;gap:8px;align-items:center;border-right:1px solid #8b2f2f44;padding-right:10px}
+.hwm .mg{display:block;width:52px;color:#2a221a}.hwm svg{width:100%;height:auto;display:block}.hw.l0 .hwm .mg,.hw.l1 .hwm .mg{opacity:.55;width:34px}
+.hw.l3 .hwm .mg:nth-child(2n){transform:rotate(-12deg)}.hw.l3 .hwm .mg.thing{width:46px}
+.hwt{flex:1;font-family:VT323,monospace;font-size:24px;line-height:1.32;transform-origin:left top}.hwt p{margin:0 0 6px}
+.hwt span{display:inline-block;margin-right:.18em}.hw.l3 .hwt span{margin-right:.32em}.hwt s{opacity:.55;text-decoration-thickness:2px}
+.hw.l2 .hwt{font-size:25px}.hw.l3 .hwt{font-size:26px;letter-spacing:.02em}
+.hw .blot{position:absolute;aspect-ratio:1;border-radius:46% 54% 40% 60%;background:radial-gradient(circle at 40% 40%,#1a1512 55%,#1a151200 72%);opacity:.8}
 .page ul{margin:0;padding-left:1.1em}.page li{margin:4px 0}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:8px 0;font-size:16px}
 .bar{grid-column:1/-1;height:8px;background:rgba(20,18,16,.12)}
@@ -2100,6 +2109,43 @@ function rareFinds(keys){const res=[];if(!DB)return res;for(const key of keys){c
 const rareLine=r=>r.c===1?`No other keeper ${PHR[r.key][r.v]}. Only you.`:`Only ${r.c} of ${r.n} keepers ${PHR[r.key][r.v]}. You were one of them.`;
 function briefOf(ch){const res=[],pats=[/rope|froze|wave took|sea took both/i,/never came back|walked into the sea|fingers|dosed|opened his box|cut the tin|buried|logbook for an hour|read another/i,/struck the reef|until dawn|turned away|replacement\'s boat|ring into the sea|light lasted|oil ran out/i];
   for(const re of pats){const x=ch.find(l=>re.test(l)&&!res.includes(l));if(x)res.push(x);}return res.length?res:ch.slice(-3);}
+/* ---------- his hand: the logbook on every dawn page shows how far he is slipping ----------
+   slip() reads cruelty, how far belief has swung to an extreme, and wounds. 0 steady · 1 uneasy · 2 slipping · 3 breaking.
+   A steady keeper writes down what he readied for the last night; a keeper who faced the truth starts writing to you. */
+function slip(r=S){return brut(r)*.35+Math.max(0,Math.abs(belief(r))-1)*.6+((r.f&&r.f.wounds)||0)*.6;}
+function slipLvl(r=S){const v=slip(r);return v<1.4?0:v<2.8?1:v<4.2?2:3;}
+const HAND_HELD=['','I kept the light myself.',null,'Moss kept the light. I was not allowed up the stairs.','No oil. I burned what I had, one hour at a time.','The last night.'];
+const HAND_STATE=[
+  ['All in order.','Slept a little. Hands steady.','Calm. The sea is only the sea tonight.','Clear head.','I am still myself.'],
+  ['Slept badly. Checked the door twice.','The tins look fewer than I counted.','I hear the stairs when nobody is on them.','My hand shakes when I write the hour.','I am tired of the sound of my own name.'],
+  ['Checked the door. Checked the door. Checked the door.','Counted the tins wrong three times. Someone is moving them.','Something listens when I write.','The clock says the wrong hour. I set it right. It is wrong again.','Do not look at the window. Do not look at the window.'],
+  ['IT READS THIS','it reads this. do not write its name','you you you you','the sea is in the walls. the sea is in my hands','who is holding the pen']];
+const HAND_PREP=['','Ready for tomorrow: rope coiled by the door, wick trimmed.','Spare glass for the lamp. Oil rag burned. Door oiled.','I know the stairs by heart now. I can climb them in the dark.','Whatever comes up the stairs, I will be ready.',''];
+const HAND_AWARE=['','I wrote it true. Something made me.','There is someone else in my head when I decide. I am starting to hear them.','I know you are there. You are the one who chooses.','You. I am writing this to you. I am not afraid of you tonight.','If you are reading this: let go of me when it is time.'];
+function handLines(n,last){const L=[],lv=slipLvl(),w=S.orig&&!S.f.both?NM(S.orig):S.survivor?NM(S.survivor):null;
+  if(n===1)L.push(S.log||'(The page is burned.)');
+  else L.push(n===2?(w?`I slept. ${w} kept the light.`:'I slept. Nobody kept the light.'):HAND_HELD[n]);
+  if(last){const sv=ENDING_SURVIVOR[S.ending];if(S.ending==='free')L.push('It is gone. The voice is gone. The light is mine.');else if(sv==='monster')L.push(lv>=2?'it is on the st':'It is on the stairs. I can hear it on the');else L.push(S.ending==='sane'?'It was real. It is ash now.':S.ending==='fight'?(S.f.held5?'I went over the rail and came back. My arm will not lift.':''):'It is done.');}
+  else{L.push(HAND_STATE[lv][(n*7+lv)%5]);if(lv<=1&&HAND_PREP[n])L.push(HAND_PREP[n]);}
+  if(lv<=2&&facing()>=Math.min(3,Math.ceil(n*.75))&&!(last&&ENDING_SURVIVOR[S.ending]==='monster'))L.push(HAND_AWARE[n]);
+  return L.filter(Boolean);}
+const MARGIN={
+  tower:'<svg viewBox="0 0 40 70"><path d="M15 66 L18 16 L22 16 L25 66 Z M14 16 h12 M17 10 h6 v6 h-6z M20 4 v6 M26 12 l12-6 M26 13 l12 2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+  eye:'<svg viewBox="0 0 60 34"><path d="M3 17 Q30 -6 57 17 Q30 40 3 17 Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="17" r="8" fill="currentColor"/><circle cx="33" cy="14" r="2.4" fill="var(--paper)"/></svg>',
+  tally:'<svg viewBox="0 0 60 30"><path d="M6 3v24M14 3v24M22 3v24M30 3v24M2 22 L36 6 M44 3v24M52 3v24" stroke="currentColor" stroke-width="2"/></svg>',
+  thing:'<svg viewBox="0 0 50 90"><path d="M8 88 Q10 40 18 22 Q25 6 32 22 Q40 40 42 88 Z M18 34 Q4 44 2 70 M32 34 Q46 40 48 64" fill="currentColor" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="20" r="1.8" fill="var(--paper)"/><circle cx="28" cy="20" r="1.8" fill="var(--paper)"/></svg>',
+  spiral:'<svg viewBox="0 0 50 50"><path d="M25 25 m0 -2 a2 2 0 1 1 -2 3 a5 5 0 1 1 6 -6 a9 9 0 1 1 -12 10 a14 14 0 1 1 20 -16 a19 19 0 1 1 -28 22" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+  you:'<svg viewBox="0 0 60 26"><text x="2" y="22" font-family="VT323,monospace" font-size="27" fill="currentColor" transform="rotate(-8 30 13)">YOU</text></svg>'};
+function handHTML(lines,lv,seed){const hh=i=>{const x=Math.sin((i+1)*12.9898+seed*78.233)*43758.5453;return x-Math.floor(x);};const amp=[0,1.1,4,10][lv],dy=[0,.6,2.2,5][lv];let i=0;
+  const word=w=>{i++;const r=(hh(i)-.5)*2*amp,y=(hh(i+99)-.5)*2*dy,sc=lv>=3?.85+hh(i+7)*.5:1,up=lv>=3&&hh(i+3)>.8;
+    let out=`<span style="transform:translateY(${y.toFixed(1)}px) rotate(${r.toFixed(1)}deg) scale(${sc.toFixed(2)})">${esc(up?w.toUpperCase():w)}</span>`;
+    if(lv>=2&&hh(i+11)>(lv>=3?.72:.86))out=`<s>${esc(w)}</s> `+out;return out;};
+  const body=lines.map((l,k)=>`<p style="margin-left:${lv>=2?((hh(k+40)-.5)*lv*10).toFixed(0):0}px">${l.split(/\s+/).map(word).join(' ')}</p>`).join('');
+  const marg=lv===0?['tower']:lv===1?['tower']:lv===2?['eye','tally']:['thing','eye','you','spiral'];
+  const blots=lv>=3?[0,1,2].map(k=>`<i class="blot" style="left:${(20+hh(k+60)*70).toFixed(0)}%;top:${(10+hh(k+70)*70).toFixed(0)}%;width:${(8+hh(k+80)*16).toFixed(0)}px"></i>`).join(''):'';
+  return `<div class="hw l${lv}"><div class="hwm">${marg.map(k=>`<span class="mg ${k}">${MARGIN[k]}</span>`).join('')}</div><div class="hwt" style="transform:rotate(${[0,-.4,-1,-2.2][lv]}deg)">${body}</div>${blots}</div>`;}
+function logbookHTML(n,last){const lv=slipLvl();const cap=['His hand is steady.','His hand is uneasy.','His hand is slipping.','His hand is breaking.'][lv];
+  return `<h3>His logbook <span class="hwcap">· ${cap}</span></h3>`+handHTML(handLines(n,last),lv,n*31+(S.c.hands||'').length);}
 async function showEnd(){
   await loadKeepers();snd.drone(.08);V.scene='rocks';V.ship=(S.night||1)===1?1:0;V.beast=0;
   const n=doneN()||1,last=n>=NIGHTS&&S.ending,ch=(n===1?S.chain:S['chain'+n])||[],keys=NIGHT_KEYS[n]||[];
@@ -2117,11 +2163,12 @@ async function showEnd(){
     h+=`<ol class="enights">${[1,2,3,4,5].map(k=>`<li class="n${k}"><span class="nb">${k}</span><div><b>${esc(['','You held the light','The survivor held the light','Moss held the light','The monster held the light','The keeper alone'][k])}</b><p>${esc(nightLine(k))}</p></div></li>`).join('')}</ol>`;
     h+=await spectraHTML(true);h+=could;}
   else h+=`<h3>The night in three lines</h3><ol class="chain">${briefOf(body).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+  h+=logbookHTML(n,last);
   const bk=(S.back||[]).filter(b=>b.n===n||last);if(bk.length)h+=`<h3>This came back</h3><ul>${bk.map(b=>`<li>${last?`<b>Night ${b.n}.</b> `:''}${esc(b.t)}</li>`).join('')}</ul>`;
   const rf=rareFinds(keys);if(rf.length)h+=`<h3>Rare</h3>${rf.map(r=>`<p class="rare">${esc(rareLine(r))}</p>`).join('')}`;
   if(S.items&&S.items.length>3&&n===1)h+=`<p class="rare">You made him carry ${S.items.length} things.</p>`;
   h+=`<details class="more"><summary>Everything that led to what</summary><ol class="chain">${body.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`;
-  if(n===1){h+=`<h3>Your logbook</h3><p class="hand">${S.log?esc(S.log):'<i>Burned.</i>'}</p>`;
+  if(n===1){
     if(DB){const others=KEEPERS.filter(k=>k.id!==UID&&k.finished&&k.log).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,3);
       if(others.length){let names={};if(USER){try{names=await USER.profiles(others.map(k=>k.id))||{};}catch(e){}}
         h+=`<h3>Their logbooks</h3>`+others.map(k=>`<div class="log"><b>${esc(RNAME[k.who]||(names[k.id]&&names[k.id].name)||'A keeper')}</b><span class="hand">${esc(cap(k.log,220))}</span></div>`).join('');}}}
