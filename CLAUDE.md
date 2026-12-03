@@ -64,6 +64,7 @@ A moral-choice horror game about a lighthouse keeper, played with left/right dra
 - **Ellis and Crane (Nov 2026):** Crane is Ellis's uncle; Crane's son was the first to go under in the wreck. That grief is why Crane stabs Ellis. You walk in on it (Crane kneels on Ellis, pose `FIG.crane.kneel`, `V.kneelHold`): *Look away* (`fight=side`) or *Stop Crane* (`kill`). The gaff is called **the boat hook** in player text (the key stays `gaff`). The rope is torn away after the first rescue (`V.ropeGone`), and the wreck is drawn snapped in half (`wreck()`, `V.wreck`).
 - **One start for everyone:** the item picker and hidden greed are cut. Every keeper carries `KIT` = boat hook, flensing knife, her finger (said in the intro). Pistol, fat and laudanum code stays but is never reached. The 2:30 beat is now a real choice for everyone (listen/search, listen/steal key, read/watch). With Crane's key, *Take the box* replaces *Cut it from his hands*.
 - **Pushback per night:** `PUSH[night]` = [if you said "in his head", if you said "real"], each quoting that night's events. **Silence** gets a keeper reaction that grows each time ("When you are quiet, it is quiet too."), seeding the free ending.
+- **The best ending is earned, not waited for (Dec 2026):** on the gallery (every ending except butcher) the keeper asks "Are you still with me?": *Let him go* / *Stay with him*. Let him go works only if `facing()` ≥ `READY` (3 of 4 `FACING` moments: logbook truth, guessing the oil right, asking Moss, going down to his wife); otherwise the card says "Locked" with his count and the run goes on to the belief ending. The timer there, and in the later ending choices, = `goTaken()`, the new ending **It Takes Him** (`taken`). Silence in the talks is a voice, not the way out.
 - **Survivor grief:** `griefLine(n)` adds one line to the intros of nights 2–4 (Crane's son, Ellis's family; robbing or burying the body on night 2 changes night 3's line).
 - **Night 2's drowned body** is the one *you* let drown (Crane with his box, Ellis, or Crane's son after a double rescue), plus a line on how many other keepers let him drown too.
 - **Choice cards can show an item icon:** `choose({left:{...,icon:'gaff'|'knife'|'pistol'}})`, drawn with `drawItem`.
@@ -77,7 +78,7 @@ A moral-choice horror game about a lighthouse keeper, played with left/right dra
 - **The final page** ends with "What could have been": every ending, how to reach it, and how many other keepers got it.
 - **Payoffs:** call `back('...')` when an earlier choice comes back; the dawn page lists them under "This came back". Hidden truths: `S.f.oilTruth` (night 2, revealed night 4).
 - **The climb** (`climbSteps`): 4 timed steps; left = careful (passes only if what was planted is there), right = desperate (costs a wound), timer = fail. Two fails = `stairs` ending.
-- **Endings** (`endingFor`, on `belief()`): |belief| ≤ 1 = fight; `brut()>=BRUTAL` → outside: butcher, inside: puppet; else outside: sane, inside: devoured. The final timer = free. Two climb fails = stairs. Epilogues name your acts (`epiFor`). The board shows each friend's ending, traits, the most common ending, most brutal and most silent.
+- **Endings** (`endingFor`, on `belief()`): |belief| ≤ 1 = fight; `brut()>=BRUTAL` → outside: butcher, inside: puppet; else outside: sane, inside: devoured. Earned *Let him go* = free; the final timer = taken. Two climb fails = stairs. Epilogues name your acts (`epiFor`). The board shows each friend's ending, traits, the most common ending, most brutal and most silent.
 - **The lamp is upstairs.** Scene `lamp` (`lampRoom`) shows the lens and the tank (one mark per tin, the dawn line at 6). `pour(n)` cuts up and tips tins in; `gain`/`spend` flash a key-coloured note under the HUD. In the room, the lamp is the light falling down the stairwell; the table light is just a lantern.
 - **Amber in the picture:** whatever the line on screen mentions (`HOTK` maps key words to objects) is printed in the key colour in the scene: `hotDraw(key, fn)` with the same geometry, `paintHot` after dithering. New objects should call `hotDraw`.
 - **Name tags:** every person on screen carries a tag (`figure(...,{tag})` / `tag()`), synced to `#tags`. Moss stands behind the table; survivors sit; the dead lie on the floor.
@@ -107,7 +108,7 @@ A moral-choice horror game about a lighthouse keeper, played with left/right dra
 **Story (5 nights)** — see `story-plan.json` (also editable in the story map)
 - One keeper, slowly breaking. Nights unlock instantly (for now).
 - **The twist:** the player is *literally the monster*, the one choosing at a screen. Each night ends with the keeper talking to it. At night 5 the monster is physically real whatever you said; what you said decides whether he turns the dark inward or outward.
-- The only way out is refusing to choose (letting the last timer run out).
+- The way out is earned: make him face the truth, then let him go on purpose at the end. Freezing at the end lets the monster take him.
 - **Shared world:** the sea returns other players' losses, their logbooks become yours, and majority choices shape the world.
 
 **Night 1**

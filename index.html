@@ -1018,7 +1018,7 @@ const PHR={hands:{boy:'saved the boy',old:'saved the old man',none:'froze and le
   n4h1:{chair:'burned the chair for light',coat:'burned the coat for light',dark:'burned nothing in the first dark hour'},n4wife:{warn:'believed the drowned wife was warning them',guilt:'called the drowned wife their guilt'},
   n4h2:{log:'burned the logbook for light',photo:'burned her photograph for light',dark:'kept the logbook and the photograph, and the dark',none:'had nothing of hers left to burn'},n4h3:{report:'burned the Board\'s verdict for light',someone:'gave someone to the thing for light',throw:'threw Moss down the stairs',give:'gave Moss the light',dark:'gave the thing nothing'},
   n5s1:{pass:'ran up the rocks in the light',cost:'turned and faced it on the rocks',fail:'fell on the rocks'},n5s2:{pass:'held the door',cost:'left the door open behind them',fail:'lost the door'},n5s3:{pass:'made it up the stairs',cost:'climbed the wall',fail:'fell on the stairs'},n5s4:{pass:'lit the lamp in time',cost:'fled onto the gallery',fail:'found nothing left to burn'},
-  n5end:{stairs:'were taken on the stairs',sane:'were burned off the rock by a sane man',butcher:'were butchered without a word',puppet:'ended on the keeper\'s leash',devoured:'ate the rock, the light and the keeper',fight:'went over the rail with him',free:'let go, and the light kept itself'}};
+  n5end:{stairs:'were taken on the stairs',sane:'were burned off the rock by a sane man',butcher:'were butchered without a word',puppet:'ended on the keeper\'s leash',devoured:'ate the rock, the light and the keeper',fight:'went over the rail with him',free:'let him go, and the light kept itself',taken:'froze, and the monster took him'}};
 const LBL={hands:{boy:'Saved the boy',old:'Saved the old man',none:'Froze at the rope'},fight:{side:'Sided with Crane',kill:'Killed Crane'},live:{left:'Dominance',right:'Truth'},gaff:{hook:'Used the boat hook',let:'Held the boat hook back'},warm:{oil:'Burned a tin for warmth',coat:'Gave the coat away',endure:'Endured the cold',fat:'Burned the fat',boycoat:'Gave away the dead boy\'s coat'},
   gutter:{gun:'Took the box at gunpoint',gunsend:'Sent Ellis at gunpoint',shield:'Cupped the flame',let:'Let it gutter',cut:'Cut the box free',cove:'Went to the cove',send:'Sent Ellis',ask:'Asked for the box',take:'Took the box',stair:'Tore up the stair',freeze:'Froze'},
   end:{flare:'Fired the pistol',warn:'Warned the ship away',call:'Called the ship in',burnlog:'Burned the logbook',burnphoto:'Burned her photograph',ring:'Gave her ring to the sea',dark:'Let the light die'},
@@ -1032,7 +1032,7 @@ const LBL={hands:{boy:'Saved the boy',old:'Saved the old man',none:'Froze at the
   n5cup:{silent:'Said nothing',beast:'Drank',voice:'Left the cup'},n2oil:{him:'Blamed him',me:'Blamed himself',thing:'Something came in'},n2end:{relief:'Guided Moss in',fishing:'Saved the fishermen',both:'Held neither',dark:'Light died'},n3ask:{ask:'Asked Moss',dont:'Did not ask'},n3hatch:{bar:'Barred the hatch',hold:'Held the door',break:'Broke the hatch',shout:'Shouted up',wait:'Waited below',freeze:'Did nothing'},n3report:{sign:'Signed "unfit"',refuse:'Refused to sign'},
   n4h1:{chair:'Burned the chair',coat:'Burned the coat',dark:'Stayed dark'},n4wife:{warn:'"She is warning me"',guilt:'"She is my guilt"'},n4h2:{log:'Burned the logbook',photo:'Burned her photograph',dark:'Stayed dark',none:'Nothing left'},n4h3:{report:'Burned the report',someone:'Gave it someone',throw:'Threw Moss down',give:'Gave Moss the light',dark:'Stayed dark'},
   n5s1:{pass:'Ran',cost:'Faced it',fail:'Fell'},n5s2:{pass:'Held the door',cost:'Left it open',fail:'Lost the door'},n5s3:{pass:'Up the stairs',cost:'Climbed the wall',fail:'Fell'},n5s4:{pass:'Lit the lamp',cost:'Fled outside',fail:'Nothing to burn'},
-  n5end:{stairs:'Taken on the stairs',sane:'The keeper keeps',butcher:'Nothing left to say',puppet:'Who holds the leash',devoured:'The dark keeps',fight:'Over the rail',free:'The voice goes quiet'}};
+  n5end:{stairs:'Taken on the stairs',sane:'The keeper keeps',butcher:'Nothing left to say',puppet:'Who holds the leash',devoured:'The dark keeps',fight:'Over the rail',free:'The voice goes quiet',taken:'It takes him'}};
 function count(key){const out={},mine=S.c[key];let n=0;const list=KEEPERS.filter(k=>k.id!==UID);for(const k of list){const v=k.c&&k.c[key];if(v===undefined)continue;out[v]=(out[v]||0)+1;n++;}
   if(mine!==undefined){out[mine]=(out[mine]||0)+1;n++;}return {out,n};}
 function statLine(key){const v=S.c[key],{out,n}=count(key);if(!DB||v===undefined)return '';const same=out[v]||0,ph=PHR[key][v];
@@ -1622,7 +1622,7 @@ async function talk(key,prompt,L,R,res){const tl=timingLine();if(tl)await sayBig
   const v=r.side==='left'?'voice':r.side==='right'?'beast':'silent';S.c[key]=v;await saveState();
   if(v==='voice'){tweenK('doubt');later('He doubts his own mind.',true);}else if(v==='beast'){tweenK('anger');later('He is sure now: the monster is real.');}else{tweenK('calm');later('You said nothing.');}
   await sayBig(res[v]);
-  if(v==='silent'){const q=TALK_KEYS.filter(k=>S.c[k]==='silent').length;await sayBig([q<=1?'"When you are quiet, it is quiet too."':q===2?'"Again. You said nothing, and nothing moved."':'"The only quiet nights are the ones you do not choose."']);}
+  if(v==='silent'){const q=TALK_KEYS.filter(k=>S.c[k]==='silent').length;await sayBig([q<=1?'"When you are quiet, it is quiet too."':q===2?'"Quiet is not the same as letting go."':'"If you ever let go of me, do it on purpose."']);}
   if(v!=='silent'){const others=KEEPERS.filter(k=>k.id!==UID&&k.c&&k.c[key]!==undefined).length,same=othersWith(key,v);
     if(others)await sayBig([same?`${same} other voice${same>1?'s':''} told me the same. On other rocks.`:`No other voice told me that. Only you.`]);
     const r2=await choose({ask:'The keeper pushes back',prompt:PUSH[Math.min(4,(S.night||1)-1)][v==='voice'?0:1],timer:8000,hint:'Or let it go.',left:{label:'Insist',sub:v==='voice'?'The monster is in his head.':'The monster is real.'},right:{label:'Back down',sub:'Let him doubt it.'}});
@@ -1960,9 +1960,10 @@ const ENDINGS={
   puppet:{title:'Who Holds the Leash',epi:'He decided the monster was only in his head, and you had made him cruel. So he became the monster, and you became his voice.'},
   devoured:{title:'The Dark Keeps',epi:'He decided the monster was only in his head, and blamed himself for everything. So he let it in, and it ate him.'},
   fight:{title:'Over the Rail',epi:'He never decided if the monster was real or only in his head. So he fought it with both hands.'},
-  free:{title:'The Voice Goes Quiet',epi:'At the end you said nothing. Without you, the monster had no hands. Saying nothing was the only way out.'},
+  free:{title:'The Voice Goes Quiet',epi:'You made him face the truth, night after night. At the end he was ready, and you let him go. Without you, the monster had no hands.'},
+  taken:{title:'It Takes Him',epi:'At the very end you froze. Nobody chose for him, and the monster took him off the gallery.'},
   stairs:{title:'Taken on the Stairs',epi:'He came to the last night without what he needed. The monster caught him on the stairs.'}};
-const ENDING_SURVIVOR={sane:'keeper',butcher:'keeper',puppet:'keeper',free:'keeper',devoured:'monster',stairs:'monster',fight:null};
+const ENDING_SURVIVOR={taken:'monster',sane:'keeper',butcher:'keeper',puppet:'keeper',free:'keeper',devoured:'monster',stairs:'monster',fight:null};
 /* what you did, as phrases the endings can name */
 function acts(){const f=S.f,c=S.c,cruel=[],kind=[];
   if(f.cut)cruel.push('the knife you put through Crane\'s fingers');if(f.sentLost)cruel.push('the rope you let go slack');if(f.sided)cruel.push('the boy you let bleed on the floor');if(f.craneKilled)cruel.push('the old man you put down like a dog');
@@ -1987,14 +1988,24 @@ function epiFor(end){const a=acts(),base=ENDINGS[end].epi;
   if(end==='butcher'||end==='puppet')return base+(a.cruel.length?' He remembers '+a.cruel.slice(0,3).join(', ')+'.':'');
   if(end==='sane')return base+(a.kind.length?' He kept '+a.kind.slice(0,3).join(', ')+'.':'');
   if(end==='devoured')return base+(S.f.burnPhoto||S.burned==='photo'?' He had already burned her face to keep the light.':'');
-  if(end==='free')return base+` You stayed silent ${S.refuse||0} time${S.refuse===1?'':'s'}.`;
+  if(end==='free'){const got=FACING.filter(([k,v])=>v===null?(S.c[k]!==undefined&&S.c[k]===S.f.oilTruth):S.c[k]===v).map(x=>x[2]);return base+(got.length?` ${got.join('. ')}.`:'');}
+  if(end==='taken')return base+(facing()>=READY?' He was ready. You could have let him go.':'');
   if(end==='fight')return base+(S.c.hands==='boy'?' It started with a boy on a rope.':S.c.hands==='old'?' It started with an old man on a rope.':' It started with a rope you never threw.');
   if(end==='stairs')return base+(S.f.n5miss?' '+S.f.n5miss+'.':'');return base;}
 function endingFor(){const lean=belief(),b=brut();if(Math.abs(lean)<=1)return 'fight';if(b>=BRUTAL)return lean>0?'butcher':'puppet';return lean>0?'sane':'devoured';}
-async function goFree(){S.ending='free';chain('At the end you did not choose. Without you the monster had no hands. It sank, and the light kept itself.');V.scene='gallery';V.endShot='confront';
-  await say(['You do not answer.','For the first time, you do not choose. Without you it has no hands.']);V.endShot='sink';snd.splash();
+/* facing the truth: the four moments where he can look at it or look away. 3 of 4 makes him ready to be let go */
+const FACING=[['log','truth','You let him write the truth in the logbook'],['n2oil',null,'You let him guess right about the spilled oil'],['n3ask','ask','You let him ask Moss why he was sent'],['n4wife','warn','You let him go down to his wife on the rocks']];
+function facing(r=S){const c=r.c||{},f=r.f||{};return FACING.filter(([k,v])=>v===null?(c[k]!==undefined&&c[k]===f.oilTruth):c[k]===v).length;}
+const READY=3;
+async function goFree(){S.ending='free';chain('At the end you let him go. He had faced enough to face the monster alone, and it had no hands without you. It sank, and the light kept itself.');V.scene='gallery';V.endShot='confront';
+  await say(['You let go of him.','For the first time, you step back on purpose. Without you it has no hands.']);V.endShot='sink';snd.splash();
   await say(['It stands at the rail, waiting for you, and you do not come. Slowly, like a breath let out, it sinks back into the sea.']);V.beast=0;
-  V.scene='face';tweenK('calm');await sayBig(['"Are you still there?"']);await wait(1500);await sayBig(['Nobody answers.','"Good. Stay quiet. The light is mine now."']);}
+  V.scene='face';tweenK('calm');await sayBig(['"Are you still there?"']);await wait(1500);await sayBig(['Nobody answers.','"Good. I can do the rest myself. The light is mine now."']);}
+/* freezing at the very end: nobody chooses for him, and the monster takes him */
+async function goTaken(){S.ending='taken';chain('At the very end you froze. Nobody chose for him, and the monster took him off the gallery.');V.scene='gallery';
+  await say(['You freeze. He waits for you. It does not wait.']);V.endShot='grab';snd.thud();V.shake=1;await say(['It takes him by the chest and lifts him off the deck.']);
+  V.endShot='eaten';V.redFlash=1.5;V.shake=1.2;snd.thunder();await say(['It takes him over the rail and down into the black water.','His cap stays on the deck.']);
+  V.endShot='empty';V.beast=0;await say(['The lamp burns until dawn with nobody to trim it.']);V.scene='mface';snd.drone(.4);await sayBig(['"You went quiet when he needed you."','"So I chose for you."']);}
 /* the climb: four steps. A = the careful way, safe only if what you planted is there; B = the desperate way, always costs; the timer = you fall */
 function climbSteps(){const w=S.survivor;
   return [
@@ -2036,8 +2047,14 @@ async function play5(){
       await say(['It catches him on the stairs, between one step and the next.']);V.endShot='stairsAfter';V.redFlash=1.4;V.shake=1;snd.thud();await say(['It tears him apart on the steps. There is not much left of him to find.']);V.beast=0;
       V.scene='mface';snd.drone(.4);await sayBig(['"He climbed with nothing you had left him."','"Next time, leave him something."']);}
     else{V.scene='gallery';V.endShot='confront';V.lampOn=1;hourChip('3:40');snd.sting();await say(['The gallery. The keeper stands at the rail with the lamp behind him.','It comes up over the rail. All of it.']);
-      const end=endingFor();S.ending=end;
-      if(end==='butcher'){
+      let end=endingFor();S.ending=end;
+      if(end!=='butcher'){const ready=facing()>=READY;whisper('(Do not leave me. Or do.)',5000);
+        const r0=await choose({ask:'The keeper asks you',prompt:'"Are you still with me?"',timer:9000,hint:'It is coming over the rail.',left:{label:'Let him go',sub:ready?'Step back. He has faced enough to face this alone.':`Locked. He has not faced enough yet (${facing()} of ${FACING.length}).`},right:{label:'Stay with him',sub:'See it through together.'}});
+        if(r0.side==='timeout'){await goTaken();end='done';}
+        else if(r0.side==='left'&&ready){await goFree();end='done';}
+        else if(r0.side==='left'){await say(['You try to let go. He holds on to you.','He is not ready. He never looked at the truth long enough.']);}}
+      if(end==='done'){}
+      else if(end==='butcher'){
         await say(['He does not wait for you to say anything.']);V.endShot='strike';V.redFlash=1.3;V.shake=1;snd.thud();
         await say([V.weapon==='knife'?'He opens it from the throat down with the flensing knife, the way you taught him on Crane.':V.weapon==='gaff'?'He hooks it through the jaw with the boat hook and pulls, the way you taught him in the water.':V.weapon==='pistol'?'He puts the one bullet where its eyes are. Then he uses the grip.':'He does it with his hands. He goes for the eyes first.']);
         V.endShot='strike2';V.redFlash=1.5;V.shake=1;snd.thunder();await say(['It screams the way the sea screams in a cave. It goes down on its knees. He does not stop.']);
@@ -2046,7 +2063,7 @@ async function play5(){
       else if(end==='sane'){
         await say(['He is not afraid. He knows now: the monster is real, and it is not him.']);V.scene='face';tweenK('calm');await sayBig(['"I know what you are now."','"You are not me. You never were."']);V.scene='gallery';V.endShot='confront';
         const r=await choose({prompt:'He turns the beam full into it.',timer:9000,hint:'Or say nothing.',left:{label:'Tell him the monster is him',sub:'One last time.'},right:{label:'Pull him into the sea',sub:'With all of you.'}});
-        if(r.side==='timeout')await goFree();
+        if(r.side==='timeout')await goTaken();
         else{chain('He knew he was sane. He turned the beam on the monster and burned it off the rock.');V.endShot='burn';V.flashWhite=.8;snd.sting();await say(['He does not hear you. He has stopped listening to you.','The beam goes into it like a nail. It burns the way wet things burn: slowly, then all at once.']);
           V.endShot='ash';V.beast=0;await say(['By dawn there is nothing on the gallery but salt and ash.']);V.scene='face';await sayBig(['"It was real. And it was never me."','"I am the keeper of this light. You are nothing now."','He closes the window on you.']);}}
       else if(end==='puppet'){
@@ -2057,7 +2074,7 @@ async function play5(){
       else if(end==='devoured'){
         await say(['He opens the gallery door for it.']);V.scene='face';tweenK('sorry');await sayBig(['"You told me the monster was only in my head. All of it was me."','"Then it should be let in. It is only coming home."']);V.scene='gallery';
         const r=await choose({prompt:'It is in the doorway.',timer:9000,hint:'Or say nothing.',left:{label:'Tell him it is real',sub:'Take back every night of lies.'},right:{label:'Let it in',sub:'It is hungry. So are you.'}});
-        if(r.side==='timeout')await goFree();
+        if(r.side==='timeout')await goTaken();
         else{if(r.side==='left')await say(['He does not believe you. You taught him not to.']);chain('He believed the monster was only in his head, and opened the door to it. It ate the light, the tower and the keeper.');
           V.endShot='grab';snd.thud();V.shake=1;await say(['It takes him by the chest and lifts him off the deck.']);
           V.endShot='eaten';V.redFlash=1.5;V.shake=1.2;snd.thunder();await say(['It eats him. Head first. His boots kick, and then they stop.','His cap rolls across the deck.']);
@@ -2066,7 +2083,7 @@ async function play5(){
       else{
         await say(['He meets it at the rail. He has never known if it is real or in his head, so he fights it with both hands.']);V.endShot='rail';V.shake=.8;snd.thud();
         const r=await choose({prompt:'They go over the rail together. He has one hand on the iron.',timer:9000,hint:'Or say nothing.',left:{label:'Hold him up',sub:'Be his voice once more. Pull.'},right:{label:'Let go of him',sub:'Let him fall with it.'}});
-        if(r.side==='timeout')await goFree();
+        if(r.side==='timeout')await goTaken();
         else if(r.side==='left'){S.f.held5=true;chain('He went over the rail with the monster. You held him up. It went into the sea alone.');V.endShot='hold';snd.splash();await say(['His hand holds. The monster goes down alone into the black water.','He climbs back over the rail with one arm hanging wrong.']);V.beast=0;V.scene='face';tweenK('calm');await sayBig(['"I still do not know what you are."','"But I am still here."']);}
         else{chain('He went over the rail with the monster. You let go. He hit the rocks. The monster went back into the sea.');V.endShot='fall1';snd.splash();await say(['You let go. He falls past his own tower, with the monster still holding him.']);
           V.endShot='fall2';V.redFlash=1.3;V.shake=1.2;snd.thud();await say(['He hits the rocks. The monster slides off him into the sea.']);V.endShot='fell';V.beast=0;await say(['Up on the gallery, only his cap on the rail. The lamp burns on without him.']);
@@ -2087,7 +2104,7 @@ async function showEnd(){
   await loadKeepers();snd.drone(.08);V.scene='rocks';V.ship=(S.night||1)===1?1:0;V.beast=0;
   const n=doneN()||1,last=n>=NIGHTS&&S.ending,ch=(n===1?S.chain:S['chain'+n])||[],keys=NIGHT_KEYS[n]||[];
   const p=$('endPage');p.classList.toggle('final',!!last);let h=last?`<div class="ehero">${V.endImg?`<img alt="" src="${V.endImg}">`:''}<div><small>The fifth night · the end</small><h2>${esc(ENDINGS[S.ending].title)}</h2><p>${esc(epiFor(S.ending))}</p><span class="who">${ENDING_SURVIVOR[S.ending]==='keeper'?'The keeper survived.':ENDING_SURVIVOR[S.ending]==='monster'?'The monster survived.':S.f.held5?'The keeper survived, barely.':'Nobody won.'}</span></div></div>`:`<h2>Dawn</h2><p class="sub">Night ${n} of ${NIGHTS}.</p>`;
-  if(last){const how={sane:'Tell him the monster is real. Keep his hands clean.',butcher:'Tell him the monster is real. Make him cruel.',puppet:'Tell him the monster is in his head. Make him cruel.',devoured:'Tell him the monster is in his head. Keep his hands clean.',fight:'Never settle it: real one night, in his head the next.',free:'At the very end, say nothing.',stairs:'Reach the last night without what you need, and fall twice on the climb.'};
+  if(last){const how={sane:'Tell him the monster is real. Keep his hands clean.',butcher:'Tell him the monster is real. Make him cruel.',puppet:'Tell him the monster is in his head. Make him cruel.',devoured:'Tell him the monster is in his head. Keep his hands clean.',fight:'Never settle it: real one night, in his head the next.',free:'Make him face the truth (the logbook, the oil, Moss, his wife), then let him go at the end.',taken:'Freeze when he asks if you are still with him.',stairs:'Reach the last night without what you need, and fall twice on the climb.'};
     const cnt={};for(const k of KEEPERS)if(k.id!==UID&&k.c&&k.c.n5end)cnt[k.c.n5end]=(cnt[k.c.n5end]||0)+1;
     var could=`<h3>What could have been</h3><div class="could">${Object.keys(ENDINGS).map(k=>`<div class="${k===S.ending?'me':''}"><b>${esc(ENDINGS[k].title)}</b><span>${esc(how[k])}</span><small>${k===S.ending?'Your ending':''}${cnt[k]?`${k===S.ending?' · ':''}${cnt[k]} other keeper${cnt[k]>1?'s':''}`:k===S.ending?'':'No one yet'}</small></div>`).join('')}</div>`;}
   if(n===1&&S.items&&S.items.length)h+=`<div class="kept">${S.items.map(k=>`<figure><img alt="" src="${itemIcon(k,{used:(k==='fat'&&S.c.warm==='fat')||(k==='knife'&&(S.f.cut||S.f.sailor))||(k==='pistol'&&(S.f.shot||S.f.gunKill)),noring:k==='finger'&&S.f.ringsea,lvl:k==='laudanum'&&(S.f.drugged||S.f.selfdose)?.18:undefined})}"><figcaption>${esc(ITEMS[k].name)}</figcaption></figure>`).join('')}</div>`;

@@ -125,22 +125,22 @@ const SPINE=[
  {id:'ship',n:1,lane:'wife',type:'small',t:'6:00',title:'The ship is the MARGARET',what:'The ship that sank here 20 years ago, with his wife on board. Enough oil: you steer her with the beam. Not enough: the lamp is dark and something must burn.',
   opts:[['Sweep the beam: warn her off',[['trust','mercy +1']]],['Hold the beam: call her in',[['plant','her bell on the rocks']]],['Short of oil: burn the logbook / her photo',[['plant','gone for night 4']]],['Short of oil: give her ring to the sea',[['plant','"Thank you."']]]],to:[['h2','what burned now is skipped on night 4']]},
  {id:'log',n:1,lane:'mind',type:'big',t:'dawn',title:'The logbook',what:'He writes the night down. You decide what he writes.',
-  opts:[['Write the truth',[['head','in his head −1']]],['Write that something else did it',[['real','real +1'],['plant','the Board gets a copy']]]],to:[['report','Moss reads the Board\'s copy aloud']]},
+  opts:[['Write the truth',[['head','in his head −1']]],['Write that something else did it',[['real','real +1'],['plant','the Board gets a copy']]]],to:[['report','Moss reads the Board\'s copy aloud'],['gallery','the truth counts toward letting him go']]},
  {id:'talk1',n:1,lane:'mind',type:'talk',t:'dawn',title:'"Who are you?"',what:'The keeper speaks to you, the player. He quotes a choice you made too fast or too slow, then pushes back: "Then who left wet prints by my door?"',
-  opts:[['"Only your own voice"',[['head','in his head']]],['"The thing outside"',[['real','real']]],['Say nothing',[['quiet','"When you are quiet, it is quiet too."']]]],to:[['cup','silences add up to the way out']]},
+  opts:[['"Only your own voice"',[['head','in his head']]],['"The thing outside"',[['real','real']]],['Say nothing',[['quiet','"When you are quiet, it is quiet too."']]]],to:[['gallery','silence alone no longer frees him: up to the way out']]},
  /* ---------------- NIGHT 2 ---------------- */
  {id:'body',n:2,lane:'people',type:'small',t:'1:00',title:'The sea gives back the one you let drown',what:'Crane with his box, Ellis, or Crane\'s son. It is always the survivor\'s family, and they watch from the window.',
   opts:[['Rob the body',[['oil','+1 / +2 oil'],['cruel','cruel +2'],['trust','survivor −1']]],['Bury him',[['oil','−1 oil (lamp untended)'],['trust','survivor +1']]]],to:[['crowd','the robbed one holds out his hand'],['grief3','the survivor remembers']]},
  {id:'collapse',n:2,lane:'lamp',type:'event',t:'2:00',title:'You collapse; the survivor holds the light',what:'Trust decides if he keeps it or takes oil. That is the hidden truth of the next choice.',opts:[],to:[['spill','he did it, or you did']]},
  {id:'spill',n:2,lane:'mind',type:'big',t:'5:00',title:'Spilled oil. Who does he blame?',what:'The tank is low, oil is on the floor, and his own hands smell of it.',
-  opts:[['The survivor did it',[['real','real +1'],['plant','if wrong: he turns cold, sides with Moss']]],['The keeper did it, in his sleep',[['head','in his head −1'],['plant','he ties his wrists at night']]]],to:[['truth','the truth comes out'],['hatch','tied wrists: he cannot hold the door']]},
+  opts:[['The survivor did it',[['real','real +1'],['plant','if wrong: he turns cold, sides with Moss']]],['The keeper did it, in his sleep',[['head','in his head −1'],['plant','he ties his wrists at night']]]],to:[['truth','the truth comes out'],['gallery','guessing right counts as facing the truth'],['hatch','tied wrists: he cannot hold the door']]},
  {id:'boats',n:2,lane:'moss',type:'small',timer:1,t:'6:30',title:'Two boats, one beam',what:'Your replacement, sent by the Board, or a lost fishing boat with three men.',
   opts:[['Save your replacement\'s boat',[['death','three fishermen drown'],['trust','Moss arrives tonight']]],['Save the fishing boat',[['trust','three men live'],['plant','Moss comes back at noon in daylight']]]],to:[['orders','either way, Moss is there on night 3'],['crowd','the fishermen stand on the rocks']]},
  {id:'talk2',n:2,lane:'mind',type:'talk',t:'dawn',title:'"What are you?"',what:'Pushback: "Then who spilled my oil while I slept?"',opts:[['Voice / thing / silence',[['head','±1'],['real','insist doubles it']]]],to:[]},
  /* ---------------- NIGHT 3 ---------------- */
  {id:'grief3',n:3,lane:'people',type:'event',t:'start',title:'The survivor\'s grief',what:'One line a night. If you robbed his family\'s body he has not spoken to you since; if you buried it he leaves tea on the stones.',opts:[],to:[]},
  {id:'orders',n:3,lane:'moss',type:'small',t:'2:00',title:'Ask Moss why he was sent?',what:'Moss is a Board assessor. His father died on the MARGARET. His orders: "relieve the keeper, by any means."',
-  opts:[['Ask',[['plant','trusted: he reads his orders'],['trust','not trusted: Moss −1']]],['Don\'t ask',[['plant','you learn nothing']]]],to:[['h3','if he turns on you, the poker is no surprise']]},
+  opts:[['Ask',[['plant','trusted: he reads his orders'],['trust','not trusted: Moss −1']]],['Don\'t ask',[['plant','you learn nothing']]]],to:[['h3','if he turns on you, the poker is no surprise'],['gallery','asking counts as facing the truth']]},
  {id:'hatch',n:3,lane:'moss',type:'small',timer:1,t:'3:00',title:'The thing climbs the gallery; Moss is up there',what:'If Moss distrusts you, he bars the hatch on YOU instead.',
   opts:[['Bar the hatch',[['cruel','cruel'],['plant','Moss comes down white-haired, silent']]],['Go up and hold the door',[['oil','tank cracks −1'],['trust','Moss saw it too']]],['Wrists tied: shout up to him',[['trust','mercy +1']]],['He barred you in: break it open',[['cruel','cruel']]]],to:[['report','if he held the door, he believes you'],['climb','a broken Moss can\'t hold the door on N5']]},
  {id:'report',n:3,lane:'mind',type:'big',t:'5:00',title:'Moss\'s report: "The keeper is unfit"',what:'Sign, and Moss takes over and you go home. Refuse, and say the monster is real; Moss judges if you are mad.',
@@ -152,7 +152,7 @@ const SPINE=[
  {id:'h1',n:4,lane:'lamp',type:'small',timer:1,t:'1:00',title:'Hour 1: burn the chair or the coat',what:'No oil at all. Each hour of light costs something worse.',
   opts:[['The chair',[['plant','nothing to wedge the door on N5']]],['The coat',[['trust','whoever wears it freezes']]],['Timer runs out',[['quiet','dark; the crowd comes closer']]]],to:[['climb','the unburned chair wedges the door']]},
  {id:'wife',n:4,lane:'wife',type:'big',t:'2:30',title:'A woman on the rocks: his wife',what:'"Do not let it choose."',
-  opts:[['She is warning me',[['real','real +1'],['oil','lamp untended']]],['She is my guilt',[['head','in his head −1'],['plant','she knocks from inside']]]],to:[['cup','her words hint that silence is a way out']]},
+  opts:[['She is warning me',[['real','real +1'],['oil','lamp untended']]],['She is my guilt',[['head','in his head −1'],['plant','she knocks from inside']]]],to:[['gallery','going down to her counts as facing the truth']]},
  {id:'h2',n:4,lane:'wife',type:'small',t:'3:00',title:'Hour 2: the logbook or her photograph',what:'Whatever already burned on night 1 is skipped.',opts:[['Burn the logbook',[['plant','his record is gone']]],['Burn her photograph',[['plant','her face is gone']]]],to:[['climb','something left to burn helps in the lamp room']]},
  {id:'h3',n:4,lane:'moss',type:'small',timer:1,t:'5:00',title:'Hour 3: paper, or a person',what:'The monster\'s hand is on the glass. It wants a person. The victim (Moss or the survivor) begs. If Moss is hostile and you never signed, he blocks the stairs with a poker instead.',
   opts:[['Burn Moss\'s report',[['trust','everyone lives']]],['Send Moss / the survivor out to it',[['death','he dies'],['cruel','cruel +4'],['oil','lamp burns bright']]],['Poker: throw Moss down the stairs',[['death','Moss dies'],['cruel','cruel +4']]],['Poker: give Moss the light',[['trust','Moss +1']]]],to:[['climb','who is still alive to help']]},
@@ -164,8 +164,8 @@ const SPINE=[
  {id:'climb',n:5,lane:'lamp',type:'climb',timer:1,t:'3:00',title:'The climb: 4 timed steps',what:'Rocks → door → stairs → lamp room. Careful passes only if what you planted is there; desperate costs a wound; the timer is a fail. Two fails: Taken on the Stairs.',
   opts:[['Rocks',[['oil','oil left in the tank']]],['Door',[['trust','Moss as an ally, or the unburned chair']]],['Stairs',[['plant','the boat hook, or a trusting survivor']]],['Lamp room',[['plant','something not yet burned']]]],
   warn:'Since everyone carries the boat hook, the stairs step always passes: the torn stair, Ellis lost and Crane\'s fingers no longer matter here. The lamp-room "unspent bullet" help can never happen (no pistol).',to:[['gallery','reach the lamp room'],['e-stairs','two fails']]},
- {id:'gallery',n:5,lane:'mind',type:'big',t:'the end',title:'The gallery: what he believes, and what you made him',what:'Belief (all BIG choices and talks) and brutality decide the ending. Letting the very last timer run out is the only way out.',
-  opts:[['|belief| ≤ 1',[['plant','Over the Rail']]],['Real + gentle / real + cruel',[['real','Keeper Keeps / Nothing Left to Say']]],['In his head + gentle / + cruel',[['head','The Dark Keeps / Who Holds the Leash']]],['Last timer runs out',[['quiet','The Voice Goes Quiet']]]],to:[]}
+ {id:'gallery',n:5,lane:'mind',type:'big',timer:1,t:'the end',title:'"Are you still with me?" Let him go, or stay',what:'At the rail he asks if you are still with him. Let him go works only if he faced the truth 3 of 4 times (the logbook truth, guessing the oil right, asking Moss, going down to his wife); otherwise the card is locked and shows his count. Stay with him: belief and brutality pick the ending. The butcher never asks.',
+  opts:[['Let him go (ready)',[['plant','The Voice Goes Quiet']]],['Let him go (not ready)',[['plant','he holds on; the ending by belief']]],['Stay with him',[['real','real: Keeper Keeps / Nothing Left to Say'],['head','in his head: The Dark Keeps / Who Holds the Leash'],['plant','|belief| ≤ 1: Over the Rail']]],['Timer runs out',[['death','It Takes Him']]]],to:[['e-free','let go, when ready'],['e-taken','freeze']]}
 ];
 const ENDINGS=[
  {id:'e-sane',tag:'real · gentle',title:'The Keeper Keeps',x:'real',y:'gentle',c:'#3a2c14',epi:'The monster was real, and you never made him cruel. He fights it and wins, then shuts you out.'},
@@ -173,7 +173,8 @@ const ENDINGS=[
  {id:'e-fight',tag:'never decided',title:'Over the Rail',x:'mid',y:'any',c:'#2d2a26',epi:'He never decided. He fights it with both hands. Belief between −1 and +1.'},
  {id:'e-puppet',tag:'in his head · cruel',title:'Who Holds the Leash',x:'head',y:'cruel',c:'#2b2433',epi:'Only in his head, and cruel. He becomes the monster; you become his voice.'},
  {id:'e-devoured',tag:'in his head · gentle',title:'The Dark Keeps',x:'head',y:'gentle',c:'#1d2b33',epi:'Only in his head; he blames himself. He lets it in, and it eats him.'},
- {id:'e-free',tag:'the last timer runs out',title:'The Voice Goes Quiet',x:'exit',c:'#2a2a2a',epi:'You let the last timer run out. Without you the monster has no hands.'},
+ {id:'e-free',tag:'faced the truth, then let go',title:'The Voice Goes Quiet',x:'exit',c:'#2f3a2a',epi:'You made him face the truth, and at the end you let him go on purpose. Without you the monster has no hands.'},
+ {id:'e-taken',tag:'froze at the very end',title:'It Takes Him',x:'exit',c:'#3a1913',epi:'He asked if you were still with him, and you froze. The monster takes him off the gallery.'},
  {id:'e-stairs',tag:'two fails on the climb',title:'Taken on the Stairs',x:'exit',c:'#3a1913',epi:'Two fails in the climb. He came without what he needed.'}];
 const LOOSE=[['climb','The N5 stairs step always passes (everyone has the boat hook). The torn stair, Ellis lost and Crane\'s fingers lost their payoff.'],['climb','The lamp-room "unspent bullet" help is unreachable (no pistol in the kit).'],['gallery','Odds for random play: Over the Rail ~36%, real ~32%, in his head ~32%. The Voice Goes Quiet and Taken on the Stairs are rare.']];
 
@@ -204,9 +205,9 @@ function layout(){board.querySelectorAll('.node,.col-head,.lane-name,.lane-bg,.m
   /* endings: a map of belief × cruelty, plus the two exits */
   const m=document.createElement('div');m.className='matrix';m.style.left=(W+4)+'px';m.style.top=(HEADH+52)+'px';m.style.width='420px';
   const E=Object.fromEntries(ENDINGS.map(e=>[e.id,e]));const cell=(id,st='')=>{const e=E[id];return `<div class="cell" data-e="${id}" style="background:${e.c};${st}"><b>${e.title}</b><small>${e.tag||''}</small></div>`;};
-  m.innerHTML=`<h4>Seven endings</h4><p>Belief = every BIG choice and talk. Cruelty = brutal acts (8+ is cruel).</p>
+  m.innerHTML=`<h4>Eight endings</h4><p>Belief = every BIG choice and talk. Cruelty = brutal acts (8+ is cruel).</p>
    <div class="grid"><div class="axisY">cruel ↑ &nbsp; gentle ↓</div>${cell('e-puppet','grid-column:2')}<div class="cell" data-e="e-fight" style="background:${E['e-fight'].c};grid-row:1/3;grid-column:3"><b>Over the Rail</b><small>never decided</small></div>${cell('e-butcher')}${cell('e-devoured','grid-column:2')}${cell('e-sane')}<div></div><div class="axisX">in his head</div><div class="axisX">±1</div><div class="axisX">real</div></div>
-   <div class="exits">${cell('e-free')}${cell('e-stairs')}</div>`;
+   <div class="exits">${cell('e-free')}${cell('e-taken')}${cell('e-stairs')}</div>`;
   board.appendChild(m);m.querySelectorAll('.cell').forEach(c=>{c.onclick=()=>openEnding(c.dataset.e);EL[c.dataset.e]=c;});
   board.style.width=(W+460)+'px';board.style.height=(y+40)+'px';const mh=m.offsetTop+m.offsetHeight+40;if(mh>y+40)board.style.height=mh+'px';
   svg.setAttribute('width',board.style.width);svg.setAttribute('height',board.style.height);drawEdges();focus(SEL);updNotes();}
@@ -219,7 +220,7 @@ function drawEdges(){svg.innerHTML='';EDGES=[];const r=e=>({x:e.offsetLeft,y:e.o
     const t=document.createElementNS(NS,'text');t.setAttribute('class','elabel');const L=path.getTotalLength(),mid=path.getPointAtLength(L*[.3,.5,.7,.4,.6][EDGES.length%5]);t.setAttribute('x',mid.x+4);t.setAttribute('y',mid.y-4);t.textContent=why.length>44?why.slice(0,42)+'…':why;svg.appendChild(t);
     EDGES.push({a,b,path,t});};
   for(const n of SPINE)for(const [to,why] of n.to||[])add(n.id,to,why,n.n!==(byId[to]||{n:n.n}).n);
-  add('gallery','e-sane','');add('gallery','e-devoured','');add('cup','e-free','silence');add('climb','e-stairs','two fails');}
+  add('gallery','e-sane','');add('gallery','e-devoured','');add('climb','e-stairs','two fails');}
 /* hover/selection: light up what a card touches, upstream and downstream */
 let SEL=null;
 function reach(id){const s=new Set([id]);let grow=true;const up=new Set([id]),down=new Set([id]);
