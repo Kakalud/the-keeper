@@ -54,6 +54,8 @@ SCENES = {
   'room_upstairs': ('inside', "S.night=2;S.survivor='ellis';S.orig='ellis';V.upstairs='ellis';V.spill=1;V.hour='5:00';"),
   'room_prints': ('inside', "S.night=2;S.survivor=null;S.c.n2oil='thing';V.spill=1;V.hour='5:00';"),
   'room_mossup': ('inside', "S.night=3;S.survivor='crane';S.orig='crane';V.mossAway=1;V.upstairs='moss';V.hour='3:00';"),
+  'room_moss':   ('inside', "S.night=3;S.survivor='crane';S.orig='crane';S.f.relief=true;V.hour='1:00';"),
+  'room_moss_e': ('inside', "S.night=3;S.survivor='ellis';S.orig='ellis';S.f.relief=true;V.hour='1:00';"),
   'room_nochair': ('inside', "S.night=4;S.survivor='crane';S.orig='crane';S.c.n4h1='chair';V.hour='2:30';"),
   'room_beastin': ('inside', "S.night=5;S.survivor='ellis';S.orig='ellis';S.c.n5s2='cost';V.sleepHold=true;V.hour='3:20';"),
   'lamp_fire': ('lamp', "S.night=4;S.oil=0;V.fuel='chair';V.beast=1;"),

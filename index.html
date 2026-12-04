@@ -489,25 +489,30 @@ const LIE=(k,o={})=>{const h=k*1.0,t=o.t||0;return [['p',[2.8,0,2.85,-1.25-t,2.3
   ['l',.74*k,[-.5,-.45,-3.1,-.45,-5.4,-.4]],['l',.7*k,[-.5,-.95,-2.7,-1.6,-5.1,-.95]],
   ['p',[-5.85,-.05,-5.72,-1.2*h,-5.3,-1.15*h,-5.25,-.05]],['p',[-5.55,-.62,-5.38,-1.75*h,-4.95,-1.68*h,-4.92,-.62]],
   ['l',.46*k,[2.3,-1.25,1.2,-.48,-.1,-.4]],HAND(-.35,-.4,.27*k),['l',.46*k,[2.4,-1.45-t,1.5,-1.85-t,.75,-1.6-t]],HAND(.6,-1.6-t,.27*k)];};
+/* a sitter's legs under the open table: the lap behind the table edge, two shins, two boots on the floor. d = floor depth below the table top */
+const SEAT=(d,w,k=1)=>{const M=a=>a.map((v,i)=>i%2?v:-v),L=[-w*.95,1.45,-w*.95+.62*k,1.45,-w*.78+.56*k,d-.5,-w*.78,d-.5],B=[-w*.78-.38,d,-w*.78-.26,d-.58,-w*.78+.62*k,d-.58,-w*.78+.74*k,d];
+  return [['p',[-w,.55,w,.55,w*.98,1.7,.14,1.7,0,1.25,-.14,1.7,-w*.98,1.7]],['p',L],['p',M(L)],['p',B],['p',M(B)]];};
 const FIG={
   ellis:{
-    sit:()=>[['p',[-1.75,0,-1.72,-1.3,-1.55,-2.05,-1.05,-2.45,-.42,-2.62,-.3,-3.1,.3,-3.1,.42,-2.62,1.05,-2.45,1.55,-2.05,1.72,-1.3,1.75,0]],...EARS(0,-3.8),['e',0,-3.85,.8,.97],...CAP_E(0,-3.85),
-      ['l',.5,[-1.5,-1.95,-2.1,-.6,-1.0,-.14]],['l',.5,[1.5,-1.95,2.1,-.6,1.0,-.14]],HAND(-.82,-.16,.28),HAND(.82,-.16,.28),...EYES(.06,-3.66)],
+    sit:()=>[['p',[-1.25,0,-1.35,-1.05,-1.62,-1.95,-1.45,-2.35,-.95,-2.55,-.4,-2.66,-.28,-3.1,.28,-3.1,.4,-2.66,.95,-2.55,1.45,-2.35,1.62,-1.95,1.35,-1.05,1.25,0]],...EARS(0,-3.8),['e',0,-3.85,.8,.97],...CAP_E(0,-3.85),
+      ['l',.48,[-1.45,-2.05,-1.82,-.7,-.95,-.16]],['l',.48,[1.45,-2.05,1.82,-.7,.95,-.16]],HAND(-.8,-.16,.27),HAND(.8,-.16,.27),...EYES(.06,-3.66)],
+    legs:d=>SEAT(d,1.15),
     sleep:()=>[['p',[-1.75,0,-1.75,-1.15,-1.45,-1.85,-.6,-2.1,.4,-2.05,1.3,-1.8,1.7,-1.1,1.75,0]],['e',.1,-.3,2.1,.34],['e',.55,-2.8,.8,.97,.45],...CAP_E(.55,-2.8,.45)],
     lie:()=>[...LIE(1),['e',4.95,-.2,.8,.22,.12]],
     sea:()=>[['p',[-1.6,.7,-1.45,-.35,-.42,-.75,-.32,-1.1,.32,-1.1,.42,-.75,1.45,-.35,1.6,.7]],...EARS(0,-1.92),['e',0,-1.95,.8,.97],...CAP_E(0,-1.95,-.1),
       ['l',.5,[1.3,-.4,2.0,-2.0,2.3,-3.5]],HAND(2.35,-3.8,.32),['l',.48,[-1.3,-.3,-2.2,-1.0,-2.75,-1.85]],HAND(-2.85,-2.05,.28),...EYES(.02,-1.78)],
     under:()=>[['l',.55,[1.1,.6,1.5,-.9,1.7,-2.2]],HAND(1.75,-2.5,.36)],
-    coat:p=>{const k=p==='sleep'?.72:0;return [['p',[-2.6,0,-2.5,-2.1+k*.6,-1.1,-2.9+k,-.6,-3.55+k,0,-2.85+k,.6,-3.55+k,1.1,-2.9+k,2.5,-2.1+k*.6,2.6,0]]];}},
+    coat:p=>{const k=p==='sleep'?.72:0;return [['p',[-2.15,0,-2.15,-2.1+k*.6,-1.1,-2.9+k,-.6,-3.55+k,0,-2.85+k,.6,-3.55+k,1.1,-2.9+k,2.15,-2.1+k*.6,2.15,0]]];}},
   crane:{
-    sit:o=>[['l',.66,[-2.35,-1.6,-2.9,-.45,-1.25,-.14]],['l',.66,[2.35,-1.6,2.9,-.45,1.25,-.14]],HAND(-1.05,-.2,.36),HAND(1.05,-.2,.36),
-      ['p',[-2.65,0,-2.6,-1.4,-2.3,-2.2,-1.4,-2.62,-.55,-2.78,.55,-2.78,1.4,-2.62,2.3,-2.2,2.6,-1.4,2.65,0]],['e',.15,-3.3,.86,.95],
+    sit:o=>[['l',.58,[-1.85,-1.85,-2.22,-.6,-1.12,-.16]],['l',.58,[1.85,-1.85,2.22,-.6,1.12,-.16]],HAND(-.98,-.2,.33),HAND(.98,-.2,.33),
+      ['p',[-1.55,0,-1.68,-1.0,-2.0,-1.9,-1.85,-2.35,-1.25,-2.62,-.55,-2.78,.55,-2.78,1.25,-2.62,1.85,-2.35,2.0,-1.9,1.68,-1.0,1.55,0]],['e',.15,-3.3,.86,.95],
       ['p',[-.68,-3.0,.98,-3.0,.95,-2.45,.6,-1.95,.15,-1.6,-.3,-1.95,-.65,-2.45]],...HAT_C(.15,-3.3),...EYES(.15,-3.14,.32),
       ...(o.key?[['L',.09,[-.45,-2.55,.15,-1.6,.75,-2.55]],['P',[.02,-1.65,.28,-1.65,.28,-1.15,.02,-1.15]]]:[])],
-    sleep:o=>[['e',-.2,-.36,2.5,.48],['p',[-2.6,0,-2.55,-1.3,-2.1,-2.05,-.9,-2.35,.9,-2.35,2.1,-2.05,2.55,-1.3,2.6,0]],['e',-.45,-2.55,.85,.95,-.45],['p',[-.9,-2.3,.5,-2.2,0,-1.45,-.6,-1.5]],...HAT_C(-.6,-2.6,-.45),
+    legs:d=>SEAT(d,1.4,1.15),
+    sleep:o=>[['e',-.2,-.36,2.15,.46],['p',[-1.6,0,-1.75,-1.1,-1.9,-1.85,-.9,-2.35,.9,-2.35,1.9,-1.85,1.75,-1.1,1.6,0]],['e',-.45,-2.55,.85,.95,-.45],['p',[-.9,-2.3,.5,-2.2,0,-1.45,-.6,-1.5]],...HAT_C(-.6,-2.6,-.45),
       ...(o.key?[['L',.09,[-.7,-2.0,-.2,-1.35,.4,-2.1]],['P',[-.32,-1.4,-.06,-1.4,-.06,-.9,-.32,-.9]]]:[])],
     lie:()=>[...LIE(1.2,{t:.35}),['p',[3.35,-1.45,2.0,-2.3,2.55,-1.5,3.2,-1.05]],['e',5.3,-.25,1.4,.3,.1]],
-    sea:()=>[['p',[-2.1,.7,-1.9,-.5,-.6,-.95,.6,-.95,1.9,-.5,2.1,.7]],['e',0,-1.85,.85,.95],['p',[-.65,-1.55,.65,-1.55,.35,-.7,0,-.45,-.35,-.7]],...HAT_C(0,-1.85),...EYES(0,-1.7,.32),
+    sea:()=>[['p',[-1.8,.7,-1.65,-.5,-.6,-.95,.6,-.95,1.65,-.5,1.8,.7]],['e',0,-1.85,.85,.95],['p',[-.65,-1.55,.65,-1.55,.35,-.7,0,-.45,-.35,-.7]],...HAT_C(0,-1.85),...EYES(0,-1.7,.32),
       ['l',.6,[-1.3,-.4,-1.5,-2.4,-1.0,-3.6]],['l',.6,[1.3,-.4,1.5,-2.4,1.0,-3.6]],HAND(-.95,-3.75,.36),HAND(.95,-3.75,.36)],
     under:()=>[],
     /* kneeling on Ellis, facing left: both knees down, one hand pins him, the other lifts the knife */
@@ -516,7 +521,7 @@ const FIG={
       ['e',-1.25,-6.25,.85,.95,-.2],['p',[-2.05,-6.05,-.55,-5.85,-.95,-4.8,-1.45,-4.65,-1.8,-5.1]],...HAT_C(-1.25,-6.25,-.2),['D',-1.82,-6.12,.09],
       ['l',.62,[-1.0,-4.7,-2.4,-3.1,-3.05,-1.4]],HAND(-3.1,-1.15,.38),
       ['l',.62,[.7,-5.2,1.7,-6.8,1.3,-8.2]],HAND(1.3,-8.45,.42),['L',.22,[1.25,-8.75,1.0,-10.6]],['P',[1.0,-8.75,1.55,-8.75,1.5,-8.5,1.05,-8.5]]],
-    coat:p=>{const k=p==='sleep'?.4:0;return [['p',[-2.9,0,-2.8,-1.9+k*.6,-1.2,-2.7+k,-.65,-3.2+k,0,-2.6+k,.65,-3.2+k,1.2,-2.7+k,2.8,-1.9+k*.6,2.9,0]]];}},
+    coat:p=>{const k=p==='sleep'?.4:0;return [['p',[-2.45,0,-2.4,-1.9+k*.6,-1.2,-2.7+k,-.65,-3.2+k,0,-2.6+k,.65,-3.2+k,1.2,-2.7+k,2.4,-1.9+k*.6,2.45,0]]];}},
   /* drowned twenty years: hair up, a shawl, a long skirt, one hand waving */
   wife:{stand:()=>[['e',0,-9.2,.8,.5],['e',-.62,-9.55,.42,.4],['e',0,-8.7,.72,.88],['p',[-.3,-7.95,.3,-7.95,.35,-7.5,-.35,-7.5]],
     ['p',[-.4,-7.7,.4,-7.7,1.35,-7.35,1.55,-6.4,1.1,-4.8,-1.1,-4.8,-1.55,-6.4,-1.35,-7.35]],['p',[-1.1,-5.0,1.1,-5.0,2.45,-.25,2.2,0,-2.2,0,-2.45,-.25]],
@@ -565,7 +570,7 @@ function sil(prims,x,y,s,o={}){const m=o.flip?-1:1,X=v=>x+v*s*m,Y=v=>y+v*s,ink=g
   for(const p of light){if(p[0]!=='D'){one(p,gy(o.lit||225),0,0);continue;}
     const n=Math.max(1,Math.min(2,Math.round(p[3]*2*s))),T=ctx.getTransform(),flat=!T.b&&!T.c&&Math.abs(T.a-1)<1e-6&&Math.abs(T.d-1)<1e-6;
     let ex=X(p[1])-n/2,ey=Y(p[2])-n/2;if(flat){ex=Math.round(ex+T.e)-T.e;ey=Math.round(ey+T.f)-T.f;}ctx.fillStyle=eye;ctx.fillRect(ex,ey,n,n);}}
-function figure(who,pose,x,y,s,o={}){const f=FIG[who];if(!f||!f[pose])return;let pr=f[pose](o);if(o.coat&&f.coat&&(pose==='sit'||pose==='sleep'))pr=f.coat(pose).concat(pr);sil(pr,x,y,s,o);
+function figure(who,pose,x,y,s,o={}){const f=FIG[who];if(!f||!f[pose])return;let pr=f[pose](o);if(o.coat&&f.coat&&(pose==='sit'||pose==='sleep'))pr=f.coat(pose).concat(pr);if(o.legs&&f.legs&&(pose==='sit'||pose==='sleep'))pr=f.legs(o.legs).concat(pr);sil(pr,x,y,s,o);
   if(o.hot)hotDraw(o.hot,()=>sil(pr.filter(p=>p[0]===p[0].toLowerCase()),x,y,s,{ink:255}));
   if(o.tag)tag(o.tag,x,y-(o.tagH||5.2)*s,o.hot);}
 /* ---------- key colour in the picture ----------
@@ -740,11 +745,11 @@ function inside(){const fy=H*.8,u=M/100,dt=V.dt||.016,R=roomState();
   if(R.prints){ctx.fillStyle=ga(235,.4);for(let i=0;i<5;i++){const x=dx0-u*(4+i*9),y=fy+u*(2.2+(i%2)*2.4);ctx.beginPath();ctx.ellipse(x,y,u*2.6,u*.55,0,0,7);ctx.fill();}}
   if(R.beastIn)figure('beast','rise',dx0+u*3,fy+u*.5,u*2.15,{rim:1,ink:3,hi:150,lit:240,hot:'beast',tag:'IT CAME IN',tagH:15.4});
   if(R.moss==='huddle')figure('relief','huddle',dx0-u*11,fy,u*3.1,{rim:-1,hot:'moss',tag:'MOSS',tagH:4.6});
-  const tx0=W*.36,tx1=Math.min(W*.95,tx0+u*72),ty=H*.62,TL=tx1-tx0,at=f=>tx0+TL*f,s=u*(R.sit==='crane'?4.4:4.1),px=at(.2);V.focus={x:px,y:ty-s*3.2};
-  if(R.chair){const ch=()=>{ctx.fillStyle=gy(30);for(const k of[-1,1])ctx.fillRect(px+k*u*5.8-u*.6,ty-u*17,u*1.2,u*17);ctx.fillRect(px-u*6.4,ty-u*17.5,u*12.8,u*1.4);ctx.fillRect(px-u*5.8,ty-u*11,u*11.6,u*.9);};ch();if(!R.sit)hotDraw('chair',ch);}
+  const tx0=W*.36,tx1=Math.min(W*.95,tx0+u*72),ty=H*.62,TL=tx1-tx0,at=f=>tx0+TL*f,s=u*(R.sit==='crane'?4.25:4.1),px=at(.2);V.focus={x:px,y:ty-s*3.2};
+  if(R.chair){const ch=()=>{ctx.fillStyle=gy(30);for(const k of[-1,1])ctx.fillRect(px+k*u*5.8-u*.6,ty-u*17,u*1.2,u*17);ctx.fillRect(px-u*6.4,ty-u*17.5,u*12.8,u*1.4);ctx.fillRect(px-u*5.8,ty-u*11,u*11.6,u*.9);const sy=ty+(fy-ty)*.3;ctx.fillRect(px-u*6.6,sy,u*13.2,u*1.3);for(const k of[-1,1])ctx.fillRect(px+k*u*5.9-u*.65,sy,u*1.3,fy-sy);};ch();if(!R.sit)hotDraw('chair',ch);}
   if(R.wet){ctx.fillStyle=ga(220,.35);ctx.beginPath();ctx.ellipse(px,fy+u*1.5,u*9,u*1.2,0,0,7);ctx.fill();}
   if(R.moss==='stand')figure('relief','stand',at(.58),fy,u*3.4,{rim:1,hot:'moss',tag:'MOSS',tagH:10});/* Moss stands behind the table, so his tag clears the choice cards */
-  if(R.sit)figure(R.sit,R.pose,px,R.chair?ty:fy,s,{rim:1,coat:R.coat,key:R.key,hot:R.sit,tag:NAME(R.sit),tagH:R.pose==='sleep'?4.2:5.2});
+  if(R.sit)figure(R.sit,R.pose,px,R.chair?ty:fy,s,{rim:1,coat:R.coat,key:R.key,legs:R.chair?(fy-ty)/s:0,hot:R.sit,tag:NAME(R.sit),tagH:R.pose==='sleep'?4.2:5.2});
   else if(V.scene==='inside'&&R.chair&&!(S.f.both&&S.c.fight===undefined))tag('EMPTY CHAIR',px,ty-u*18.5,'chair');
   const lx=at(.89),ly=ty;ctx.fillStyle=gy(25);ctx.fillRect(tx0+u*2,ty,u*2.2,fy-ty);ctx.fillRect(tx1-u*4.2,ty,u*2.2,fy-ty);ctx.fillStyle=lin(tx0,0,tx1,0,[[0,gy(90)],[.8,gy(170)],[1,gy(140)]]);ctx.fillRect(tx0,ty,tx1-tx0,u*2);ctx.fillStyle=gy(20);ctx.fillRect(tx0,ty+u*2,tx1-tx0,u*1.1);
   if(R.rope){const rp=()=>{ctx.strokeStyle=gy(170);ctx.lineWidth=Math.max(1,u*.5);ctx.beginPath();ctx.moveTo(tx0+u*3,ty+u*3);if(R.rope==='taut')ctx.lineTo(dr.x+u*1.5,fy-u*9);else ctx.bezierCurveTo(tx0+u*14,fy+u*6,dr.x-u*10,fy+u*2,dr.x+u*2,fy-u*.5);ctx.stroke();};rp();hotDraw('rope',rp);}
