@@ -23,8 +23,7 @@ A moral-choice horror game about a lighthouse keeper, played with left/right dra
     - `config`: read view, write owner
     - `artimg`: read view, write owner
   - `user` with scope `profile`
-  - The live artifact still declares `sample` (from the cut live Claude scene). **Drop it at the next publish.**
-- **Publishing a new version:** use the claude-artifacts MCP tools if this Claude Code session has them: `get_artifact`, then `publish_files` with the slug, `base_version` = current version and mode `patch`. Otherwise, open a claude.ai chat and ask Claude to publish `index.html` to that slug. Never publish `dbg.html`.
+- **Publishing a new version:** from Claude Code, the `Artifact` tool can publish `index.html` with `url` set to the link above (read the live version first; a refused publish hands back the diff, which counts as the read). Or use the claude-artifacts MCP tools if this Claude Code session has them: `get_artifact`, then `publish_files` with the slug, `base_version` = current version and mode `patch`. Otherwise, open a claude.ai chat and ask Claude to publish `index.html` to that slug. Never publish `dbg.html`.
 
 ## Map of index.html (search for these section comments)
 
