@@ -67,7 +67,7 @@ Moss is your replacement, a Board assessor with orders to relieve you "by any me
 | Dawn | **The talk:** "Moss thinks I am mad. Am I?" | | |
 
 ## Night 4 — The monster holds the light
-No oil. The lamp burns only what you give it, and each hour costs more.
+No oil. The lamp burns only what you give it, and each hour costs more. Burning is a fire in a pan under the lens, never oil: the tank stays dry. Once the chair is burned, the survivor sits on the floor.
 
 | Time | Beat | Options | ↩ |
 |---|---|---|---|
@@ -81,7 +81,7 @@ No oil. The lamp burns only what you give it, and each hour costs more.
 ## Night 5 — The keeper alone
 2 tins. The talk comes first (the cup poured for you: drink = the truth, you are there / leave it = comfort / silence), then the monster comes up out of the sea.
 
-**The climb**, 4 timed steps: careful passes only if what you planted is there; desperate costs a wound; the timer is a fail. Two fails: *Taken on the Stairs*.
+**The climb**, 4 timed steps: careful passes only if what you planted is there; desperate costs a wound; the timer is a fail. Two fails: *Taken on the Stairs*. Options: the rocks (run straight for the door / turn and fight it off), the door (bar the door / leave it open and run: the monster then stands in the doorway), the stairs (jump the gap or run up the stairs / climb slowly), the lamp room (burn something of his / run out onto the gallery).
 
 | Step | Helps | Hurts |
 |---|---|---|
@@ -92,7 +92,7 @@ No oil. The lamp burns only what you give it, and each hour costs more.
 
 **The gallery.** He asks: *"Are you still with me?"* (not asked if he has become the butcher)
 
-- **Let him go:** works only if he is aware (faced the truth 5 times). Otherwise the card is locked and shows his count.
+- **Let him go:** works only if he is aware (faced the truth 5 times). Otherwise the card says "He is not ready. He has looked away too often." (no number in play).
 - **Stay with him:** the ending comes from belief and cruelty.
 - **Freeze:** *It Takes Him*.
 
