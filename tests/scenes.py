@@ -51,6 +51,13 @@ SCENES = {
   'end_mface': ('mface', ""),
   'n2_boats': ('rocks', "S.night=2;V.ship=1;V.shipNear=.45;V.fishBoat=1;"),
   'n2_relief':   ('rocks',  "S.night=2;S.f.relief=true;S.c.n2end='relief';V.ship=1;V.shipNear=.9;"),
+  'room_upstairs': ('inside', "S.night=2;S.survivor='ellis';S.orig='ellis';V.upstairs='ellis';V.spill=1;V.hour='5:00';"),
+  'room_prints': ('inside', "S.night=2;S.survivor=null;S.c.n2oil='thing';V.spill=1;V.hour='5:00';"),
+  'room_mossup': ('inside', "S.night=3;S.survivor='crane';S.orig='crane';V.mossAway=1;V.upstairs='moss';V.hour='3:00';"),
+  'room_nochair': ('inside', "S.night=4;S.survivor='crane';S.orig='crane';S.c.n4h1='chair';V.hour='2:30';"),
+  'room_beastin': ('inside', "S.night=5;S.survivor='ellis';S.orig='ellis';S.c.n5s2='cost';V.sleepHold=true;V.hour='3:20';"),
+  'lamp_fire': ('lamp', "S.night=4;S.oil=0;V.fuel='chair';V.beast=1;"),
+  'lamp_self': ('lamp', "S.night=4;S.oil=0;V.fuel='self';V.beast=1;"),
 }
 async def main():
     want = sys.argv[1].split(',') if len(sys.argv) > 1 else list(SCENES)
