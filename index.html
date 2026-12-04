@@ -830,15 +830,15 @@ function leanUI(){const l=V.lean;const a=Math.max(0,-l),b=Math.max(0,l);
   optL.style.opacity=String(1-b*.75);optR.style.opacity=String(1-a*.75);snd.drag(Math.abs(l));
   if(choosing){const tr=choosing.tr;if(tr){if(l<0)tr.maxL=Math.max(tr.maxL,-l);else tr.maxR=Math.max(tr.maxR,l);const sd=l<-.25?-1:l>.25?1:0;if(sd&&tr.side&&sd!==tr.side)tr.flips++;if(sd)tr.side=sd;}if(choosing.onLean)choosing.onLean(l);}}
 function springBack(){const s=V.lean;if(!s)return;tween(p=>{V.lean=s*(1-p);leanUI();},220);}
-/* after every choice: a short strip of what it changed (oil, trust, cruelty, belief, silence). Diffed from a snapshot */
+/* after every choice: a short strip of plain world facts it changed (oil, the ship, who is gone). Diffed from a snapshot.
+   No score chips (trust, cruelty, silence): the player should choose, not chase numbers. Those show only in his logbook, indirectly */
 function cqSnap(){try{return {oil:S.oil,trust:Object.assign({},S.trust),brut:typeof brut==='function'?brut():0,ship:S.ship||0,belief:typeof belief==='function'?belief():0,refuse:S.refuse||0,sv:S.survivor,moss:typeof mossHere==='function'?mossHere():false,mb:!!(S.f&&S.f.mossBroken)};}catch(e){return null;}}
 let cqT=null,cqLast={c:[],t:0},CQN=null,cqP=null;
 function cqShow(a){const b=cqSnap();if(!b)return;let c=[];if(!a){if(performance.now()-cqLast.t<2500)c=cqLast.c.slice();}else{
   if(b.oil>a.oil)c.push(['good',`+${b.oil-a.oil} oil`]);else if(b.oil<a.oil)c.push(['bad',`−${a.oil-b.oil} oil`]);
-  for(const k of Object.keys(b.trust)){const d=(b.trust[k]||0)-(a.trust[k]||0);if(d)c.push([d>0?'good':'bad',`${NM(k)} trusts you ${d>0?'more':'less'}`]);}
-  if(b.brut>a.brut)c.push(['blood','Cruel']);if(b.ship>a.ship)c.push(['bad','The ship came closer']);
+  if(b.ship>a.ship)c.push(['bad','The ship came closer']);
   if(b.belief>a.belief)c.push(['real','Monster: real']);else if(b.belief<a.belief)c.push(['head','Monster: in his head']);
-  if(b.refuse>a.refuse)c.push(['quiet','You said nothing']);if(a.sv&&!b.sv)c.push(['blood',`${NM(a.sv)} is gone`]);if(!a.mb&&b.mb)c.push(['blood','Moss is broken']);cqLast={c:c.slice(),t:performance.now()};}
+  if(a.sv&&!b.sv)c.push(['blood',`${NM(a.sv)} is gone`]);cqLast={c:c.slice(),t:performance.now()};}
   const note=CQN;CQN=null;if(!c.length&&!note)return;const el=$('cq');el.innerHTML=(note?`<span class="note${note.red?' red':''}">${keyHTML(note.t)}</span>`:'')+c.map(([k,t])=>`<span class="${k}">${esc(t)}</span>`).join('');el.classList.add('on');clearTimeout(cqT);cqT=setTimeout(()=>el.classList.remove('on'),5200);}
 function choose({prompt,left,right,timer=0,onLean,hint:hintText,ask}){
   return new Promise(async res=>{
@@ -1410,7 +1410,7 @@ async function play(){
     await sayBig(S.c.log==='lie'?['Then you made me write that it was not me. In my own hand.']:S.c.log==='burned'?['Then you burned my words to save your conscience.']:['At least you let me write it down true.']);
     tweenK('grief');await wait(800);
     await sayBig(['Somebody has been in my head all night. Choosing.']);
-    await talk('why','"Somebody chose for me tonight. Was it you?"',{label:'Yes. It was me.',sub:'The truth: you chose, and he did it.'},{label:'You did what you had to',sub:'Comfort: it was his choice, and a good one.'},
+    await talk('why','"Somebody chose for me tonight. Was it you?"',{label:'Yes. It was me.',sub:'You chose. His hands did it.'},{label:'You did what you had to',sub:'Tell him it was his own choice, and the right one.'},
       {truth:['"Then I am not mad. I am worse. I am not alone."','He looks at his hands for a long time.'],comfort:['"What I had to."','He says it twice, like a prayer. It helps a little.'],silent:['You say nothing.','"Good," he says. "Stay quiet. Stay out of my head."']});
 
   }
@@ -1459,6 +1459,7 @@ function timingLine(){const ch=(S.tel&&S.tel.ch)||{},keys=(NIGHT_KEYS[S.night||1
   const slow=keys.reduce((a,b)=>ch[a].ms>=ch[b].ms?a:b),fast=keys.reduce((a,b)=>ch[a].ms<=ch[b].ms?a:b),say=k=>{const t=LBL[k][S.c[k]].replace(/"/g,'');return t[0].toLowerCase()+t.slice(1);};
   if(ch[fast].ms<1500)return `You did not even hesitate. ${say(fast)[0].toUpperCase()+say(fast).slice(1)}, just like that.`;if(ch[slow].ms>10000)return `You took a long time over one thing tonight: ${say(slow)}. I felt you hesitate.`;return null;}
 /* the talk: he asks about tonight. Truth (it hurts, and counts toward him facing it) / comfort (it calms him) / silence.
+   Player text never names what an answer scores: labels and subs say only what you would tell him.
    One close-up per night: his eyes do not change with each answer. What he believes comes only from the BIG choices. */
 async function talk(key,prompt,T,C,res){const tl=timingLine();if(tl)await sayBig([tl]);
   const r=await choose({prompt,timer:12000,hint:'Or say nothing.',left:T,right:C,ask:'The keeper asks you'});
@@ -1544,7 +1545,7 @@ async function play2(){
   if(S.c.n2why===undefined){
     await talkOpen([S.c.n2end==='relief'?'You brought Moss here. And you put strangers on the reef to do it.':S.c.n2end==='fishing'?'You saved strangers and sent away the man who could have let me go home.':'You let the beam wander. Both of them, lost.',
       S.c.n2oil==='me'?'And now I tie my own hands at night. Because of you.':S.c.n2oil==='him'?`And you made me call ${NM(S.survivor)} a thief.`:'And you told me something came in.']);
-    await talk('n2why','"What happened to my oil?"',{label:'Tell him what really happened',sub:S.f.oilTruth==='me'?'The truth: he spilled it himself, in his sleep.':`The truth: ${NM(S.survivor||'crane')} took it while he slept.`},{label:'Tell him to rest',sub:'Comfort: it does not matter now. He needs sleep.'},
+    await talk('n2why','"What happened to my oil?"',{label:'Tell him what really happened',sub:S.f.oilTruth==='me'?'He spilled it himself, in his sleep.':`${NM(S.survivor||'crane')} took it while he slept.`},{label:'Tell him to rest',sub:'It does not matter now. He needs sleep.'},
       {truth:[S.f.oilTruth==='me'?'"My own hands." He holds them up to the light.':'"I trusted him with my light."','"Thank you. I think."'],comfort:['"Rest," he says. "Yes."','He sleeps an hour, sitting up. It is the best hour he has had in days.'],silent:['You say nothing.','He wipes his hands on his trousers until they are red.']});
   }
   const w=who(),cnt=1+(w?1:0)+(S.f.relief?1:0);
@@ -1617,7 +1618,7 @@ async function play3(){
     await cut('rocks',700);hourChip('6:30');V.beast=1;V.lightning=1;snd.thunder();
     await say(['In the last lightning before dawn, you see it on the rocks below.','It is the monster. Too tall. Standing like a man, made of everything the sea took.']);V.beast=0;
     await talkOpen([S.c.n3hatch==='bar'?'You made me leave Moss up there with it.':S.c.n3hatch==='hold'||S.c.n3hatch==='break'?'You made me stand at that door. I felt it lean on me.':'It climbed my tower and you did nothing.',S.c.n3report==='sign'?'And you made me sign that I am mad.':'And you would not let me sign.',...recap()]);
-    await talk('n3talk','"Moss thinks I am mad. Am I?"',{label:'Tell him what you are',sub:'The truth: you are the one who chooses. You were there every night.'},{label:'Tell him he is only tired',sub:'Comfort: Moss is wrong. He just needs sleep.'},
+    await talk('n3talk','"Moss thinks I am mad. Am I?"',{label:'Tell him what you are',sub:'The one who chooses. You were there every night.'},{label:'Tell him he is only tired',sub:'Moss is wrong about him. He just needs sleep.'},
       {truth:['"Then I am not mad. I am haunted."','"Moss would not know the difference."'],comfort:['"Tired," he says. "Only tired."','He almost smiles.'],silent:['You say nothing.','"Moss says nothing too," he says. "He writes it down instead."']});
   }
   V.mossHolds=0;const w=who();await endNight(3,['7:00. Grey light. Moss comes down and hangs the key back on your hook.',`On the rock: the keeper${w?', '+NM(w):''} and Moss${S.f.mossBroken?', who no longer speaks':''}.`,'Tomorrow the lamp will not light at all.']);
@@ -1699,7 +1700,7 @@ async function play4(){
     if(crowd){back(`${crowd} drowned stood on the rocks at dawn: everyone the sea took on the keeper's watch.`);if(S.f.robbed)back('Because you robbed the drowned on night 2, he stood among them with his hand held out.');if(S.f.fishWreck)back('Because you guided Moss\'s boat in on night 2, the three fishermen stood among them.');await say(['At first light, the rocks below are full of people. Wet. Standing very still.',S.f.robbed?'One of them holds out his hand. The one you robbed.':'They are all looking up at the lamp.','The thing stands among them, up to its waist in the sea.']);}
     else await say(['At first light it stands at the foot of the rock, up to its waist in the sea. Alone.']);
     await talkOpen([S.c.n4h3==='someone'||S.c.n4h3==='throw'?'You fed it. With my hands.':S.c.n4h3==='dark'||S.c.n4h1==='dark'?'You let it keep my light.':'You made me burn my life an hour at a time.',...recap()]);
-    await talk('n4talk','"What did I burn tonight?"',{label:'Name all of it',sub:S.c.n4h3==='someone'||S.c.n4h3==='throw'?'The truth: things, then a person.':'The truth: everything he burned, one by one.'},{label:'Tell him it was only things',sub:'Comfort: things can be replaced.'},
+    await talk('n4talk','"What did I burn tonight?"',{label:'Name all of it',sub:S.c.n4h3==='someone'||S.c.n4h3==='throw'?'Things, then a person. Say each one.':'Everything he burned, one by one.'},{label:'Tell him it was only things',sub:'Things can be replaced.'},
       {truth:[S.c.n4h3==='someone'||S.c.n4h3==='throw'?'"A man. I burned a man\'s hour."':'"My chair. My coat. My life, an hour at a time."','He does not look away from it.'],comfort:['"Only things."','He sits on the floor where the chair used to be.'],silent:['You say nothing.','He counts the ash with one finger.']});
   }
   await endNight(4,['7:00. The storm stops. All at once, like a held breath.','Night five is the last one.']);
@@ -1851,7 +1852,7 @@ async function play5(){
     hourChip('1:00');await lampIntro([`The lamp. ${S.oil} tins in the tank. Two hours of light, if nothing goes wrong.`]);await cut('inside',600);V.cups=1;
     const w=who(),ppl=[w&&NM(w),mossHere()&&'Moss'].filter(Boolean);
     await say([`1:00. The keeper sets out cups. One for himself${ppl.length?', one each for '+ppl.join(' and '):''}.`,'And one more. He pours it full, and pushes it across the table. Toward you.']);
-    await talk('n5cup','"Drink with me. If you are there."',{label:'Drink',sub:'The truth: you are there. You always were.'},{label:'Leave the cup',sub:'Comfort: let him think he is alone, and safe.'},
+    await talk('n5cup','"Drink with me. If you are there."',{label:'Drink',sub:'Show him you are there. You always were.'},{label:'Leave the cup',sub:'Let him think he is alone at the table.'},
       {truth:['The cup empties. Nobody lifts it.','He does not flinch. "There you are," he says.'],comfort:['The cup stays full.','He nods slowly. "Alone, then. Good."'],silent:['You do nothing. The cup steams, neither full nor empty.','"Still deciding," he says. "So am I."']});
   }
   if(S.c.n5end===undefined){
@@ -1876,7 +1877,7 @@ async function play5(){
     else{V.scene='gallery';V.endShot='confront';V.lampOn=1;hourChip('3:40');snd.sting();await say(['The gallery. The keeper stands at the rail with the lamp behind him.','It comes up over the rail. All of it.']);
       let end=endingFor();S.ending=end;
       if(end!=='butcher'){const ready=facing()>=READY;whisper('(Do not leave me. Or do.)',5000);
-        const r0=await choose({ask:'The keeper asks you',prompt:'"Are you still with me?"',timer:9000,hint:'It is coming over the rail.',left:{label:'Let him go',sub:ready?'Step back. He has faced enough to face this alone.':`Locked. He has not faced the truth enough yet (${facing()} of ${READY}).`},right:{label:'Stay with him',sub:'See it through together.'}});
+        const r0=await choose({ask:'The keeper asks you',prompt:'"Are you still with me?"',timer:9000,hint:'It is coming over the rail.',left:{label:'Let him go',sub:ready?'Step back. He has faced enough to face this alone.':'He is not ready. He has looked away too often.'},right:{label:'Stay with him',sub:'See it through together.'}});
         if(r0.side==='timeout'){await goTaken();end='done';}
         else if(r0.side==='left'&&ready){await goFree();end='done';}
         else if(r0.side==='left'){await say(['You try to let go. He holds on to you.','He is not ready. He never looked at the truth long enough.']);}}
@@ -1940,11 +1941,18 @@ const HAND_STATE=[
   ['IT READS THIS','it reads this. do not write its name','you you you you','the sea is in the walls. the sea is in my hands','who is holding the pen']];
 const HAND_PREP=['','Ready for tomorrow: rope coiled by the door, wick trimmed.','Spare glass for the lamp. Oil rag burned. Door oiled.','I know the stairs by heart now. I can climb them in the dark.','Whatever comes up the stairs, I will be ready.',''];
 const HAND_AWARE=['','I wrote it true. Something made me.','There is someone else in my head when I decide. I am starting to hear them.','I know you are there. You are the one who chooses.','You. I am writing this to you. I am not afraid of you tonight.','If you are reading this: let go of me when it is time.'];
+/* the only "meter" in play: one line in his own words, and only when something is at risk. At most one per dawn page, never on the last.
+   Order: alive (nights 3-4: what he will lack on the climb) > sane (cruelty close to the edge) > aware (nights 3-4: still looking away, but it can still be done) */
+function handHint(n){if(n>=NIGHTS)return null;
+  if(n>=3){const st=climbSteps().slice(1).find(x=>!x.help);if(st)return {n5s2:'I burned the chair. There is nothing left to wedge the door with.',n5s3:S.f.stairsBurnt?'The stairs are burnt through, and I have nothing to climb them with.':'The third stair is still torn up. No hook, and nobody who would pull me up.',n5s4:'Nothing of mine is left to burn. If the lamp dies up there, it stays dead.'}[st.key]||null;}
+  const b=brut();if(b>=BRUTAL-3&&b<BRUTAL)return n%2?'My hands did things tonight before I had decided. I do not trust them.':'I scrubbed my hands twice. I cannot trust them any more.';
+  if(n>=3){const f=facing(),left=n===3?3:1,need=READY-f;if(need>0&&need>=left-1&&need<=left)return n===3?'I keep looking away from it. I will not let myself see what it is.':'There is one thing I have never looked at straight. One night left to do it.';}
+  return null;}
 function handLines(n,last){const L=[],lv=slipLvl(),w=S.orig&&!S.f.both?NM(S.orig):S.survivor?NM(S.survivor):null;
   if(n===1)L.push(S.log||'(The page is burned.)');
   else L.push(n===2?(w?`I slept. ${w} kept the light.`:'I slept. Nobody kept the light.'):HAND_HELD[n]);
   if(last){const sv=ENDING_SURVIVOR[S.ending];if(S.ending==='free')L.push('It is gone. The voice is gone. The light is mine.');else if(sv==='monster')L.push(lv>=2?'it is on the st':'It is on the stairs. I can hear it on the');else L.push(S.ending==='sane'?'It was real. It is ash now.':S.ending==='fight'?(S.f.held5?'I went over the rail and came back. My arm will not lift.':''):'It is done.');}
-  else{L.push(HAND_STATE[lv][(n*7+lv)%5]);if(lv<=1&&HAND_PREP[n])L.push(HAND_PREP[n]);}
+  else{L.push(HAND_STATE[lv][(n*7+lv)%5]);const h=handHint(n);if(h)L.push(h);else if(lv<=1&&HAND_PREP[n])L.push(HAND_PREP[n]);}
   if(lv<=2&&facing()>=Math.min(READY,n+1)&&!(last&&ENDING_SURVIVOR[S.ending]==='monster'))L.push(HAND_AWARE[n]);
   return L.filter(Boolean);}
 const MARGIN={
