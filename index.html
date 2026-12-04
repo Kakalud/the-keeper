@@ -1107,7 +1107,7 @@ const PHR={hands:{boy:'saved the boy',old:'saved the old man',none:'froze and le
   n4h3:{report:'burned the Board\'s verdict for light',someone:'sent someone out to the monster for light',throw:'threw Moss down the stairs',give:'gave Moss the light',dark:'gave the monster nothing'},
   n4talk:{truth:'told him the truth about what he burned',comfort:'comforted him about what he burned',silent:'said nothing about what he burned'},
   n5cup:{truth:'told him the truth at the last cup',comfort:'comforted him at the last cup',silent:'said nothing at the last cup'},
-  n5s1:{pass:'ran up the rocks in the light',cost:'turned and faced it on the rocks',fail:'fell on the rocks'},n5s2:{pass:'held the door',cost:'left the door open behind them',fail:'lost the door'},n5s3:{pass:'made it up the stairs',cost:'climbed the wall',fail:'fell on the stairs'},n5s4:{pass:'lit the lamp in time',cost:'fled onto the gallery',fail:'found nothing left to burn'},
+  n5s1:{pass:'ran up the rocks in the light',cost:'turned and faced it on the rocks',fail:'fell on the rocks'},n5s2:{pass:'held the door',cost:'left the door open behind them',fail:'lost the door'},n5s3:{pass:'made it up the stairs',cost:'climbed slowly and was caught by the ankle',fail:'fell on the stairs'},n5s4:{pass:'lit the lamp in time',cost:'fled onto the gallery',fail:'found nothing left to burn'},
   n5end:{stairs:'were taken on the stairs',sane:'were burned off the rock by a sane man',butcher:'were butchered without a word',puppet:'ended on the keeper\'s leash',devoured:'ate the rock, the light and the keeper',fight:'went over the rail with him',free:'let him go, and the light kept itself',taken:'froze, and the monster took him'}};
 const LBL={hands:{boy:'Saved the boy',old:'Saved the old man',none:'Froze at the rope'},gaff:{hook:'Used the boat hook',let:'Held the boat hook back'},fight:{side:'Looked away',kill:'Stopped Crane'},
   warm:{oil:'Burned a tin for warmth',coat:'Gave the coat away',endure:'Endured the cold'},
@@ -1122,7 +1122,7 @@ const LBL={hands:{boy:'Saved the boy',old:'Saved the old man',none:'Froze at the
   n4h1:{chair:'Burned the chair',coat:'Burned the coat',dark:'Stayed dark'},n4wife:{warn:'"She is warning me"',guilt:'"She is my guilt"'},n4h2:{log:'Burned the logbook',photo:'Burned her photograph',dark:'Stayed dark',none:'Nothing left'},
   n4h3:{report:'Burned the report',someone:'Sent someone out',throw:'Threw Moss down',give:'Gave Moss the light',dark:'Stayed dark'},n4talk:{truth:'The truth',comfort:'Comfort',silent:'Said nothing'},
   n5cup:{truth:'The truth',comfort:'Comfort',silent:'Said nothing'},
-  n5s1:{pass:'Ran',cost:'Faced it',fail:'Fell'},n5s2:{pass:'Held the door',cost:'Left it open',fail:'Lost the door'},n5s3:{pass:'Up the stairs',cost:'Climbed the wall',fail:'Fell'},n5s4:{pass:'Lit the lamp',cost:'Fled outside',fail:'Nothing to burn'},
+  n5s1:{pass:'Ran',cost:'Faced it',fail:'Fell'},n5s2:{pass:'Held the door',cost:'Left it open',fail:'Lost the door'},n5s3:{pass:'Up the stairs',cost:'Climbed slowly',fail:'Fell'},n5s4:{pass:'Lit the lamp',cost:'Fled outside',fail:'Nothing to burn'},
   n5end:{stairs:'Taken on the stairs',sane:'The keeper keeps',butcher:'Nothing left to say',puppet:'Who holds the leash',devoured:'The dark keeps',fight:'Over the rail',free:'The voice goes quiet',taken:'It takes him'}};
 function count(key){const out={},mine=S.c[key];let n=0;const list=KEEPERS.filter(k=>k.id!==UID);for(const k of list){const v=k.c&&k.c[key];if(v===undefined)continue;out[v]=(out[v]||0)+1;n++;}
   if(mine!==undefined){out[mine]=(out[mine]||0)+1;n++;}return {out,n};}
@@ -1317,8 +1317,10 @@ const NM=w=>w==='ellis'?'Ellis':w==='moss'?'Moss':'Crane';
 /* ---------- Night 1: keep the light alive until dawn ---------- */
 function compose(){if(S.c.log!=='truth')return 'Night 1. Something came up out of the sea tonight. What happened on this rock was not my doing.';
   const h={boy:'Two in the water, one rope. I chose the boy.',old:'Two in the water, one rope. I chose the old man.',none:'Two in the water, one rope. I did nothing.'}[S.c.hands];
-  let t=`Night 1. ${h}`;if(S.f.ellisLost)t+=' I sent the boy to the cove. He did not come back.';if(S.f.craneWalk)t+=' I took his box. He walked into the sea.';
-  t+=S.f.wreck?' The light went out. A ship struck the reef.':' The light held until dawn.';return t;}
+  let t=`Night 1. ${h}`;if(S.c.gaff==='hook')t+=' I put the boat hook through the other one and pulled him out too.';
+  if(S.f.sided)t+=' The old man stabbed the boy. I looked away.';if(S.f.craneKilled)t+=' The old man stabbed the boy. I killed the old man.';
+  if(S.f.sentLost)t+=' I sent the boy to the cove. He did not come back.';if(S.f.craneWalk)t+=' I took his box. He walked into the sea.';
+  t+=S.f.wreck?' The light went out. A ship struck the reef.':S.f.ringsea?' The oil ran out. I gave her ring to the sea, and the ship turned away in the dark.':' The light held until dawn.';return t;}
 function sailor(){gain(1);S.f.sailor=true;addStain(.3,.7,.05);chain('You went to the cove blind. You found a drowned sailor with a tin lashed to him, and cut it free.');
   return [{b:0,body:1,out:['You climb down and search the rocks blind. Then your lantern finds a drowned sailor wedged in a crack, a tin lashed to his belt.','The knot will not give. You cut the belt. Then you have to cut more.'],in:['You climb back. You do not look at your hands.']},'One more tin. One more hour of light.'];}
 async function play(){
@@ -1364,12 +1366,12 @@ async function play(){
     if(v==='side'){S.f.ellisLost=true;S.trust.crane+=2;S.f.sided=true;chain('Crane, mad with grief for his drowned son, stabbed his nephew Ellis. You looked away, and Crane finished it.');await saveState();later('Crane trusts you now.',true);addStain(.45,.87,.09);
       V.kneelHold=1;await say(['You look away. The knife comes down. Then it is quiet.']);V.kneelHold=0;await say(['You sit down. Crane sits down. Neither of you looks at the floor.','"You understand," Crane says. "Good. Then we understand each other."']);}
     else{S.f.craneKilled=true;S.survivor='ellis';S.trust.ellis+=2;gain(2);chain(`Crane, mad with grief for his drowned son, stabbed his nephew Ellis. You stopped him: you killed Crane with the ${weapon==='gaff'?'boat hook':weapon}. Ellis lived. Crane's box held two tins.`);await saveState();later('Ellis saw what you did for him.',true);addStain(.5,.87,.1);V.redFlash=1;snd.thunder();
-      await say([weapon==='knife'?'It takes longer than you thought.':'The boat hook was made for fish. It works on men.','You bind Ellis\'s side with your shirt. He watches you the whole time.','Crane\'s box holds two tins. You do not wash your hands before you touch them.']);}
+      await say([weapon==='knife'?'It takes longer than you thought.':'The boat hook was made for fish. It works on men.','You bind Ellis\'s side with your shirt. He watches you the whole time.','Crane\'s box cracked when he fell. Two tins are still whole. You do not wash your hands before you touch them.']);}
   }
   if(S.c.warm===undefined){
     hourChip('1:30');
-    if(!S.c.fight)await say({ellis:['Inside. The boy says his name is Ellis. He shakes so hard the chair rattles.'],crane:['Inside. The old man says his name is Crane. He keeps one hand on his box. It sloshes.'],none:['Inside. You set out two cups before you remember.']}[who()||'none']);
-    if(!S.c.fight)await say(['On the wall, his wife\'s photograph. Twenty years since the sea took her.']);
+    if(!S.c.fight)await say({ellis:['Inside. Ellis shakes so hard the chair rattles.'],crane:['Inside. Crane keeps one hand on his box. It sloshes.'],none:['Inside. You set out two cups before you remember.']}[who()||'none']);
+    await say(['On the wall, his wife\'s photograph. Twenty years since the sea took her.']);
     const Q=who()?{prompt:`${NM(who())} is turning blue. The stove is cold, and the only fuel on the rock is your lamp oil.`,left:{label:'Burn a tin of lamp oil in the stove',sub:'He gets warm. The lamp loses an hour.'},right:{label:'Give him your coat',sub:'You will be cold until dawn.'},v:['oil','coat']}
       :{prompt:'The cold is in your bones. The stove is cold, and the only fuel on the rock is your lamp oil.',left:{label:'Burn a tin of lamp oil in the stove',sub:'You get warm. The lamp loses an hour.'},right:{label:'Endure it',sub:'Your hands will start to shake.'},v:['oil','endure']};
     V.zoomT=who()?.55:0;const r=await choose(Q);V.zoomT=0;const v=Q.v[r.side==='left'?0:1];S.c.warm=v;
@@ -1379,7 +1381,7 @@ async function play(){
     await say(v==='oil'?[who()?'The stove roars. Colour comes back into his face. He saw you burn one of the lamp\'s tins.':'The stove roars. For a while you can feel your fingers.']
       :v==='coat'?['Your coat swallows him. He stops shaking. You start.']:['You sit on your hands. It does not help.']);
     if(hasI('finger')){if(who()==='crane'){S.trust.crane+=1;chain('Crane saw her finger on the string around your neck. He did not ask.');await say(['Crane sees what hangs on the string around your neck. The ring.','"Sea gives back the wrong bits," he says. "Always has."']);}
-      else if(who()==='ellis'){S.trust.ellis-=1;chain('Ellis saw what hangs around your neck. He moved away from you.');await say(['Ellis sees what hangs on the string around your neck.','He does not ask. He moves his chair away from you.']);}
+      else if(who()==='ellis'){chain('Ellis saw what hangs around your neck. He moved his chair away, but he kept your warmth.');await say(['Ellis sees what hangs on the string around your neck.','He does not ask. He moves his chair away from you. Then, after a while, a little closer again.']);}
       else await say(['You hold her finger up to the lamp. The ring is warm. It is always warm.']);await saveState();}
   }
   if(S.c.clue===undefined){
@@ -1390,7 +1392,7 @@ async function play(){
     V.zoomT=w?.8:0;const r=await choose(Q);const v=Q.v[r.side==='left'?0:1];S.c.clue=v;let lines,mk,red=false;
     if(w==='ellis'&&v==='listen'){S.f.cove=true;lines=['"...the barrels... the oil broke loose... all of it, in the cove..."','The ship was carrying lamp oil. Some of it is in the cove below the rock.'];mk='You know where the oil is.';chain('You listened to Ellis in his sleep. He told you the oil was in the cove.');}
     if(w==='ellis'&&v==='search'){S.f.margaret=true;S.trust.ellis-=1;lines=['In his coat, a wet ship\'s paper. The name has run, but you can read it: MARGARET.','He wakes. He sees you holding it.'];mk='Ellis saw you.';red=true;chain('You searched Ellis\'s coat. You found the name MARGARET, and he caught you.');}
-    if(w==='crane'&&v==='listen'){S.f.boxoil=true;lines=['"...not for the light... never for the light... it follows the light..."','The box sloshes when he shifts. It is full of oil. Enough for the night.'];mk='The box is full of oil.';chain('You listened to Crane mutter. You learned his box was full of oil.');}
+    if(w==='crane'&&v==='listen'){S.f.boxoil=true;lines=['"...not for the light... never for the light... it follows the light..."','The box sloshes when he shifts. It is full of oil.'];mk='The box is full of oil.';chain('You listened to Crane mutter. You learned his box was full of oil.');}
     if(w==='crane'&&v==='key'){S.f.key=true;lines=['You ease the string over his head.','He does not wake. Or he lets you think he does not.'];mk='You have his key.';chain('You stole the key from Crane\'s neck while he slept.');}
     if(!w&&v==='read'){S.f.stair=true;lines=['"Spare oil under the third stair. For a bad night."','His handwriting shakes on the last word.'];mk='Oil under the third stair.';chain('You read the old keeper\'s last page. It told you of oil under the third stair.');}
     if(!w&&v==='watch'){S.f.cove=true;lines=['Lightning. In the cove below, barrels, bobbing, black and round.'];mk='Barrels in the cove.';chain('You watched the sea. Lightning showed you barrels in the cove.');}
@@ -1454,7 +1456,7 @@ async function play(){
       const r=await choose({prompt:'The ship steers by your beam. Where you point it, she goes.',left:{label:'Sweep the beam across the reef',sub:'She sees the rocks, turns, and goes back to sea.'},right:{label:'Hold the beam on the ship',sub:'She will steer straight for your light. For you.'}});const v=r.side==='right'?'call':'warn';S.c.end=v;
       if(v==='warn'){tween(p=>V.shipNear=lerp(V.shipNear,0,p),3000);chain('The light lasted until dawn. You warned the ship away.');await saveState();later('The light held.');setTimeout(()=>showStat('end'),1200);await say(['The ship turns with the beam, slow as a thought, and is gone into the storm.','Below the rock, something in the sea sighs, as if it is disappointed.']);}
       else{tween(p=>V.shipNear=lerp(V.shipNear,1,p),3000);chain('The light lasted until dawn. You called the ship in, and it left its bell on your rock.');await saveState();later('The ghost ship knows where you are now.',true);setTimeout(()=>showStat('end'),1200);await say(['The ship comes on, straight for the rock, as if it knows the way.','At first light it is gone. On the rocks below lies a ship\'s bell, green with twenty years of sea.']);}}
-    else{const dies=1+have;hourChip(dies+':00');V.lampOn=0;snd.drone(.3);await say([`${dies}:00. The last tin burns out. The light goes dark.`,'Lightning. The ship\'s name, for one second: MARGARET. She sank here twenty years ago.']);
+    else{const dies=Math.max(5,1+have);/* after the 4:30 beat, the clock never runs back */hourChip(dies+':00');V.lampOn=0;snd.drone(.3);await say([`${dies}:00. The last tin burns out. The light goes dark.`,'Lightning. The ship\'s name, for one second: MARGARET. She sank here twenty years ago.']);
       const ring=hasI('finger');const r=await choose({prompt:ring?'The lamp is dark. Give something up, or the ship hits the reef.':'The lamp is dark. Burn something, or the ship hits the reef.',timer:9000,hint:'The ship is coming.',left:{label:'Burn the logbook in the lamp',sub:`Twenty years of his words. One more hour of light.${have+1>=6?' Enough for dawn.':' Not enough for dawn.'}`},right:ring?{label:'Give her ring to the sea',sub:'Throw it from the gallery. The lamp stays dark. Something down there wants it.'}:{label:'Burn her photograph in the lamp',sub:`One more hour of light.${have+1>=6?' Enough for dawn.':' Not enough for dawn.'}`}});
       const v=r.side==='left'?'burnlog':r.side==='right'?(ring?'ring':'burnphoto'):'dark';S.c.end=v;
       if(v==='ring'){S.f.ringsea=true;tween(p=>V.shipNear=lerp(V.shipNear,0,p),3500);chain(`The oil ran out at ${dies}:00. You threw her ring into the sea, and the ship turned away in the dark. Something accepted it.`);await saveState();later('The sea took the ring.',true);setTimeout(()=>showStat('end'),1200);
@@ -1480,20 +1482,19 @@ async function play(){
       :S.f.wreck?['The light went out.','Twenty years, and you let it go out again.']:S.c.hands==='none'?['I did not freeze. You did.','You had the rope in my hands, and you watched.']
       :S.c.hands==='boy'?['I did not choose the boy. You did.','You let an old man sink with the only thing he had left.']:['I did not choose the old man. You did.','That boy looked at me. At me. And you made me turn away.']);
     if(S.c.fight)await sayBig(S.c.fight==='side'?['You let a boy bleed out because the old man made sense.']:['You put the old man down like a dog. For the boy, or for his box?']);
-    if(S.f.live&&false)await sayBig([S.f.live==='dom'?'And in the strange hour you made me rule them. Like a lord on a rock.':'And in the strange hour you made me tell the truth. Nobody asked you to.']);
     {/* what he made of the three things he carries */const il=S.f.cut?['My own knife. You made me use it on him.']:S.c.gaff==='hook'?['You made me put a boat hook through a man to save him.']:S.c.gaff==='let'?['The boat hook reaches eight feet. You let him sink.']
         :S.f.ringsea?['You gave her ring to the sea. As if it had asked you for it.']
         :null;
       if(il)await sayBig(il);}
-    await sayBig(S.c.log==='lie'?['Then you made me write that it was not me. In my own hand.']:S.c.log==='burned'?['Then you burned my words to save your conscience.']:['At least you let me write it down true.']);
+    await sayBig(S.c.log==='lie'?['Then you made me write that it was not me. In my own hand.']:S.c.log==='burned'?['Then you burned my words to buy one more hour of light.']:['At least you let me write it down true.']);
     tweenK('grief');await wait(800);
     await sayBig(['Somebody has been in my head all night. Choosing.']);
     await talk('why','"Somebody chose for me tonight. Was it you?"',{label:'Yes. It was me.',sub:'You chose. His hands did it.'},{label:'You did what you had to',sub:'Tell him it was his own choice, and the right one.'},
       {truth:['"Then I am not mad. I am worse. I am not alone."','He looks at his hands for a long time.'],comfort:['"What I had to."','He says it twice, like a prayer. It helps a little.'],silent:['You say nothing.','"Good," he says. "Stay quiet. Stay out of my head."']});
 
   }
-  await cut('rocks',900);if(ok())setP(A.storm.gain,1,.8);snd.drone(.12);V.figs.boy.show=0;V.figs.old.show=0;V.rope.show=0;V.lampOn=S.f.wreck?0:1;V.ship=S.f.wreck?0:1;V.shipNear=S.c.end==='call'?.9:.15;hourChip('7:00');
-  await say(['He goes back to the lamp. He does not look at you again tonight.',S.f.wreck?'The sea is full of wood.':'Far out at sea, a ship\'s light that was not there yesterday. The ghost ship is waiting.']);
+  await cut('rocks',900);if(ok())setP(A.storm.gain,1,.8);snd.drone(.12);V.figs.boy.show=0;V.figs.old.show=0;V.rope.show=0;V.lampOn=S.f.wreck?0:1;V.ship=S.f.wreck||S.c.end==='call'?0:1;V.shipNear=.15;hourChip('7:00');
+  await say(['He goes back to the lamp. He does not look at you again tonight.',S.f.wreck?'The sea is full of wood.':S.c.end==='call'?'The ship is gone. Its bell lies on the rocks below, green with the sea.':'Far out at sea, a ship\'s light, keeping its distance. The ghost ship is waiting.']);
   await say(['Night two will be longer.']);
   S.finished=true;S.nd=1;S.night=1;if(S.tel){cameBack();S.tel.end=Date.now();}await saveState();band.classList.add('hide');$('hour').classList.remove('on');await wait(800);$('oilhud').classList.remove('on');busy=false;showEnd();
 }
@@ -1502,7 +1503,7 @@ async function play(){
 /* the lamp room as a short establishing shot: say where the lamp is and what the tins mean */
 async function lampIntro(lines){await cut('lamp',600);await say(lines);await cut('rocks',600);}
 /* ---------- the three tracks that decide the ending (see beat-sheet.md) ----------
-   BELIEF: is the dark inside him (−) or outside (+)? Moved by each night's BIG choice and by the talk.
+   BELIEF: is the monster in his head (−) or real (+)? Moved only by each night's BIG choice; the talks never move it.
    BRUTALITY: what the small choices made him do. SILENCE: S.refuse, every timer you let run out. */
 const TALK_KEYS=['why','n2why','n3talk','n4talk','n5cup'];
 const BELIEF={log:{truth:-1,lie:1},n2oil:{me:-1,him:1,thing:1},n3report:{sign:-1,refuse:1},n4wife:{guilt:-1,warn:1}};
@@ -1524,14 +1525,17 @@ function griefLine(n){const w=S.survivor;if(!w)return [];const rob=S.c.n2sea==='
 function previously(){const L=[],w=S.survivor,o=S.orig,f=S.f;
   if(f.both){if(f.sided)L.push('Ellis is dead. Crane, his uncle, stabbed him. You looked away.');if(f.craneKilled)L.push('Crane is dead. You killed him to stop him killing Ellis, his nephew.');}
   if(w)L.push(`${NM(w)}, the fisherman you pulled from the sea, is still here${S.trust[w]>0?', and trusts you':S.trust[w]<0?', and does not trust you':''}.${f.wrongly?' You called him a thief.':''}`);
-  else if(o&&!f.both)L.push(`${NM(o)} is gone. ${f.sentLost?'You sent him into the storm, and the rope went slack.':f.craneWalk?'He walked into the sea with his empty box.':f.given===o?'On night four you pushed him out to the monster for an hour of light.':'The sea has him.'}`);
+  if(f.sentLost)L.push('Ellis is gone. You sent him into the storm, and the rope went slack.');
+  if(f.craneWalk)L.push('Crane is gone. He walked into the sea with his empty box.');
+  if(f.given)L.push(`${NM(f.given)} is gone. On night four you pushed him out to the monster for an hour of light.`);
+  if(!w&&o&&!f.both&&!f.sentLost&&!f.craneWalk&&!f.given)L.push(`${NM(o)} is gone. The sea has him.`);
   if((S.night||1)>=3){if(f.mossDead)L.push('Moss is dead. You threw him down the stairs.');else if(f.mossGone)L.push('Moss is dead. On night four you pushed him out to the monster for an hour of light.');
     else if(f.mossBroken)L.push('Moss, the replacement keeper, is here. Since you barred the hatch on him, his hair is white and he does not speak.');
-    else L.push(`Moss, the replacement keeper sent to replace you, is here${S.trust.moss>0?'. He trusts you.':'. He does not trust you.'}`);}
+    else L.push(`Moss, the replacement keeper, is here${S.trust.moss>0?'. He trusts you.':'. He does not trust you.'}`);}
   return L.length?L.join('\n'):'You are alone on the rock.';}
 /* "This came back": a payoff of an earlier night. Shown on that night's dawn page */
 function back(t){(S.back=S.back||[]).push({n:S.night||1,t});}
-/* the talk: every night ends with it. Left = voice, right = beast, the timer running out = silence */
+/* the talk: every night ends with it. Left = the truth, right = comfort, the timer running out = silence */
 /* the slowest (or fastest) choice of tonight, quoted back at you */
 function timingLine(){const ch=(S.tel&&S.tel.ch)||{},keys=(NIGHT_KEYS[S.night||1]||[]).filter(k=>ch[k]&&ch[k].ms&&LBL[k]&&LBL[k][S.c[k]]);if(!keys.length)return null;
   const slow=keys.reduce((a,b)=>ch[a].ms>=ch[b].ms?a:b),fast=keys.reduce((a,b)=>ch[a].ms<=ch[b].ms?a:b),say=k=>{const t=LBL[k][S.c[k]].replace(/"/g,'');return t[0].toLowerCase()+t.slice(1);};
@@ -1550,7 +1554,7 @@ async function talk(key,prompt,T,C,res){const tl=timingLine();if(tl)await sayBig
 const othersWith=(key,v)=>KEEPERS.filter(k=>k.id!==UID&&k.c&&k.c[key]===v).length;
 const WPN=()=>hasI('gaff')?'gaff':hasI('knife')?'knife':null;
 async function toInside(){if(V.scene!=='inside')await cut('inside',600);}
-async function dawnOil(n){const have=S.oil;if(have>=6||S.c['n'+n+'dawn'])return;const dies=1+have;S.c['n'+n+'dawn']=1;await cut('rocks',800);hourChip(dies+':00');V.lampOn=0;snd.drone(.3);
+async function dawnOil(n,after=0){const have=S.oil;if(have>=6||S.c['n'+n+'dawn'])return;const dies=Math.max(after+1,1+have);/* never earlier than the last beat shown */S.c['n'+n+'dawn']=1;await cut('rocks',800);hourChip(dies+':00');V.lampOn=0;snd.drone(.3);
   S.f['dark'+n]=true;chain(`The oil ran out at ${dies}:00. Until dawn, something walked up and down the gallery in the dark.`);await saveState();later('The lamp went dark.',true);
   await say([`${dies}:00. The last tin burns out. The beam is gone.`,'Until dawn, something walks up and down the gallery in the dark. You hear every step.']);V.lampOn=1;}
 async function endNight(n,lines){await cut('rocks',900);if(ok())setP(A.storm.gain,1,.8);V.beast=0;V.ship=0;V.lampOn=1;V.crowd=0;hourChip('7:00');await say(lines);
@@ -1621,7 +1625,7 @@ async function play2(){
       await say(['The last tin burns out before the boats arrive.','In the dark, one finds the reef. The other turns back.']);}
   }
   if(S.c.n2why===undefined){
-    await talkOpen([S.c.n2end==='relief'?'You brought Moss here. And you put strangers on the reef to do it.':S.c.n2end==='fishing'?'You saved strangers and sent away the man who could have let me go home.':'You let the beam wander. Both of them, lost.',
+    await talkOpen([S.c.n2end==='relief'?'You brought Moss here. And you put strangers on the reef to do it.':S.c.n2end==='fishing'?'You saved strangers and sent away the man who could have let me go home.':S.c.n2end==='dark'?'You let the oil run out before the boats came. Strangers on the reef again.':'You let the beam wander. Strangers on the reef, and Moss sent home.',
       S.c.n2oil==='me'?'And now I tie my own hands at night. Because of you.':S.c.n2oil==='him'?`And you made me call ${NM(S.survivor)} a thief.`:'And you told me something came in.']);
     await talk('n2why','"What happened to my oil?"',{label:'Tell him what really happened',sub:S.f.oilTruth==='me'?'He spilled it himself, in his sleep.':`${NM(S.survivor||'crane')} took it while he slept.`},{label:'Tell him to rest',sub:'It does not matter now. He needs sleep.'},
       {truth:[S.f.oilTruth==='me'?'"My own hands." He holds them up to the light.':'"I trusted him with my light."','"Thank you. I think."'],comfort:['"Rest," he says. "Yes."','He sleeps an hour, sitting up. It is the best hour he has had in days.'],silent:['You say nothing.','He wipes his hands on his trousers until they are red.']});
@@ -1679,27 +1683,29 @@ async function play3(){
   }
   if(S.c.n3report===undefined){
     await toInside();hourChip('5:00');V.mossAway=0;V.upstairs='';const broken=!!S.f.mossBroken;
-    await say(broken?['Moss sits on the floor with his report on his knees. One line is written on it, over and over: KEEPER.','He holds out the pen to you.']:['Moss comes down with his report for the Board. He was sent to judge if the keeper is fit to keep this lighthouse.','"Sign this, and I take over the lighthouse. You can go home and rest," he says.','"Refuse, and tell me what you think is out there. Then I will judge if you are mad."','The last line reads: "The keeper is unfit. He talks to someone who is not there."']);
+    await say(broken?['Moss sits on the floor with his report on his knees. One line is written on it, over and over: KEEPER.','He holds out the pen to you.']:['Moss comes down with his report for the Board. He was sent to judge if the keeper is fit to keep this lighthouse.','"Sign this, and when the storm lifts the Board takes this lighthouse off you. You can go home and rest," he says.','"Refuse, and tell me what you think is out there. Then I will judge if you are mad."','The last line reads: "The keeper is unfit. He talks to someone who is not there."']);
     /* BIG: sign (the madness is mine) or refuse and tell him what is on the rock */
-    whisper('(Do not make me sign that.)',6000);const r=await choose({ask:'Moss asks the keeper',prompt:'"Will you sign it?"',left:{label:'Sign: "I am unfit"',sub:'The keeper gives up. The monster was only in his head. Moss takes over the lighthouse.'},right:{label:'Refuse to sign',sub:S.f.held?'The keeper says the monster is real. Moss held the door with him. He felt it too.':'The keeper says the monster is real. Moss did not see it. He may call him mad.'}});
+    whisper('(Do not make me sign that.)',6000);const r=await choose({ask:'Moss asks the keeper',prompt:'"Will you sign it?"',left:{label:'Sign: "I am unfit"',sub:'The keeper gives up. The monster was only in his head. The Board will take the lighthouse off him.'},right:{label:'Refuse to sign',sub:S.f.held?'The keeper says the monster is real. Moss held the door with him. He felt it too.':'The keeper says the monster is real. Moss did not see it. He may call him mad.'}});
     const v=r.side==='left'?'sign':'refuse';S.c.n3report=v;
     if(v==='sign'){S.f.signed=true;S.trust.moss+=1;chain('You signed Moss\'s report: "I am unfit."');await saveState();later('In your own hand: unfit.',true);
       await say(['You sign it. Your handwriting looks like someone else\'s.',broken?'Moss takes the page and folds it very small.':'"Thank you," Moss says. "That makes it simpler."']);}
-    else if(S.f.held||S.f.mossKnows){S.trust.moss+=1;S.f.mossBelieves=true;chain('You refused to sign Moss\'s report and told him what is on the rock. He had felt it too. He believed you.');await saveState();later('Moss believes you.');
-      await say(['You tell him. All of it.','He looks at the cracked glass for a long time. Then he tears the last line off the report.']);}
+    else if(broken){chain('You refused to sign Moss\'s report and told him what is on the rock. Moss, who no longer speaks, only wrote KEEPER again.');await saveState();later('He only writes KEEPER.',true);
+      await say(['You tell him. All of it.','He does not look up. He writes KEEPER again, under all the others.']);}
+    else if(S.f.held){S.trust.moss+=1;S.f.mossBelieves=true;chain('You refused to sign Moss\'s report and told him what is on the rock. He had felt it too. He believed you, and tore up his report.');await saveState();later('Moss believes you.');
+      await say(['You tell him. All of it.','He looks at the cracked glass for a long time. Then he tears the report in half and feeds it to the stove.']);}
     else{S.trust.moss-=1;chain('You refused to sign Moss\'s report and told him what is on the rock. He had not seen it. He wrote you down as mad.');await saveState();later('Moss writes you down as mad.',true);
       await say(['You tell him. All of it.','He listens politely, and writes: "Delusional. Speaks of a creature."']);}
     setTimeout(()=>showStat('n3report'),1200);
   }
-  await dawnOil(3);
+  await dawnOil(3,5);
   if(S.c.n3talk===undefined){
     await cut('rocks',700);hourChip('6:30');V.beast=1;V.lightning=1;snd.thunder();
     await say(['In the last lightning before dawn, you see it on the rocks below.','It is the monster. Too tall. Standing like a man, made of everything the sea took.']);V.beast=0;
-    await talkOpen([S.c.n3hatch==='bar'?'You made me leave Moss up there with it.':S.c.n3hatch==='hold'||S.c.n3hatch==='break'?'You made me stand at that door. I felt it lean on me.':'It climbed my tower and you did nothing.',S.c.n3report==='sign'?'And you made me sign that I am mad.':'And you would not let me sign.',...recap()]);
+    await talkOpen([S.c.n3hatch==='bar'?'You made me leave Moss up there with it.':S.c.n3hatch==='hold'||S.c.n3hatch==='break'?'You made me stand at that door. I felt it lean on me.':S.c.n3hatch==='shout'?'You left me tied to a chair, shouting up the stairs.':'It climbed my tower and you did nothing.',S.c.n3report==='sign'?'And you made me sign that I am mad.':'And you would not let me sign.',...recap()]);
     await talk('n3talk','"Moss thinks I am mad. Am I?"',{label:'Tell him what you are',sub:'The one who chooses. You were there every night.'},{label:'Tell him he is only tired',sub:'Moss is wrong about him. He just needs sleep.'},
       {truth:['"Then I am not mad. I am haunted."','"Moss would not know the difference."'],comfort:['"Tired," he says. "Only tired."','He almost smiles.'],silent:['You say nothing.','"Moss says nothing too," he says. "He writes it down instead."']});
   }
-  V.mossHolds=0;const w=who();await endNight(3,['7:00. Grey light. Moss comes down and hangs the key back on your hook.',`On the rock: the keeper${w?', '+NM(w):''} and Moss${S.f.mossBroken?', who no longer speaks':''}.`,'Tomorrow the lamp will not light at all.']);
+  V.mossHolds=0;const w=who();await endNight(3,['7:00. Grey light. '+(S.f.mossBroken?'Moss has not moved from the floor by the door. The key hangs on your hook again.':'Moss comes down and hangs the key back on your hook.'),`On the rock: the keeper${w?', '+NM(w):''} and Moss${S.f.mossBroken?', who no longer speaks':''}.`,'Tomorrow the lamp will not light at all.']);
 }
 
 /* ---------- Night 4: the thing holds the light ---------- */
@@ -1711,7 +1717,7 @@ async function play4(){
   busy=true;resetVisual();syncVisual();V.scene='rocks';snd.inside(false);snd.drone(0);V.lampOn=0;V.ship=0;
   const who=()=>S.survivor;
   if(S.c.n4h1===undefined){
-    if(!S.f.n4intro){await intro(['Night four.',previously(),...griefLine(4),'Twelve days of storm.\nThe sea is higher than the rock should allow.','No oil. Not one tin.','Whatever burns in the lamp tonight,\nyou will have to give it.']);S.f.n4intro=true;await saveState();}
+    if(!S.f.n4intro){await intro(['Night four.',previously(),...griefLine(4),'Four days of storm.\nThe sea is higher than the rock should allow.','No oil. Not one tin.','Whatever burns in the lamp tonight,\nyou will have to give it.']);S.f.n4intro=true;await saveState();}
     hourChip('1:00');await cut('lamp',600);V.lampOut=1;V.beast=1;
     await say(['1:00. The lamp goes out by itself. The tank is dry.','On the glass, outside, a hand the size of a door. It stays there.']);
     await cut('inside',600);const w=who();
@@ -1754,18 +1760,19 @@ async function play4(){
   }
   if(S.c.n4h3===undefined){
     await toInside();hourChip('5:00');V.lampOut=1;V.fuel='';const w=who();
-    if(mossHere()&&!S.f.mossBroken&&S.trust.moss<0&&!S.f.signed){
+    if(mossHere()&&!S.f.mossBroken&&S.trust.moss<0&&!S.f.signed&&!S.f.mossBelieves){
       if(!S.f.orders)back('Because you never asked Moss why he was sent, his orders took you by surprise: he blocked the stairs with a poker.');
       await say(['Moss stands between you and the stairs. He has the poker.','"By any means," he says. "You are not fit. You talk to it."']);
-      const r=await choose({prompt:'Moss will not let you up to the lamp.',timer:8000,hint:'He is raising the poker.',left:{label:'Throw Moss down the stairs',sub:'He will not see it coming. The fall will kill him.'},right:{label:'Give Moss the light',sub:'Moss keeps the lamp tonight, and tomorrow. Nobody gets hurt.'}});
+      const r=await choose({prompt:'Moss will not let you up to the lamp.',timer:8000,hint:'He is raising the poker.',left:{label:'Throw Moss down the stairs',sub:'He will not see it coming. The fall will kill him.'},right:{label:'Give Moss the light',sub:'Moss keeps the lamp tonight. Nobody gets hurt.'}});
       const v=r.side==='left'?'throw':'give';S.c.n4h3=v;
       if(v==='throw'){S.f.mossDead=true;chain('Moss tried to take the light from you. You threw him down the iron stairs.');await saveState();later('Moss is dead.',true);snd.thud();V.shake=1;
         await say(['He goes down the iron stairs the way a sack goes down a well.','He does not get up. You step over him. Then you burn his report in the lamp.']);await burnHour(3,'The Board\'s verdict on you burns for an hour.','report');}
       else{S.f.mossLamp=true;S.trust.moss+=1;chain('Moss tried to take the light from you. You let him have it.');await saveState();later('Moss keeps the light now.');
         V.mossAway=1;V.upstairs='moss';await say(['You give him the light. He takes it up the stairs and burns his own report in it without a word.']);await burnHour(3,'The Board\'s verdict burns for an hour, in Moss\'s hands.','report');}}
-    else{const victim=mossHere()?'moss':w;const hasReport=mossHere()||S.c.n3report!==undefined;
-      await say(['5:00. There is nothing left to burn but paper and people.','The monster\'s hand is on the glass of the gallery door. It wants a person.','If you give it one, the lamp will burn for an hour by itself.',...(victim?[`${NM(victim)} understands before you say it. "Please," he says. "Do not open that door. ${victim==='moss'?'I have a daughter.':'I will do anything.'}"`]:[])]);
-      const r=await choose({prompt:victim?`The third hour. Burn paper, or send ${NM(victim)} out to the monster?`:'The third hour. Burn paper, or give the monster your hand?',timer:9000,hint:'The hand is back on the glass.',left:{label:hasReport?'Burn Moss\'s report':'Burn the stairs',sub:hasReport?'The Board\'s verdict on you. One hour of light. Everyone lives.':'The way up. One hour of light. You will have to climb the wall.'},right:victim?{label:`Send ${NM(victim)} out to the monster`,sub:`${NM(victim)} dies. The lamp burns for an hour.`}:{label:'Give it your hand',sub:'Your hand on the glass, against its hand. It will cost you the hand.'}});
+    else{/* the monster is offered whoever trusts the keeper least (Moss on a tie). If Moss believed him on night 3, the report is already ash: only the stairs are left */
+      const mh=mossHere(),victim=mh&&w?(S.trust[w]<S.trust.moss?w:'moss'):mh?'moss':w,hasReport=!S.f.mossBelieves,mute=victim==='moss'&&S.f.mossBroken;
+      await say([hasReport?'5:00. There is nothing left to burn but paper and people.':'5:00. There is nothing left to burn but the stairs and people.','The monster\'s hand is on the glass of the gallery door. It wants a person.','If you give it one, the lamp will burn for an hour by itself.',...(mute?['Moss looks at the door, then at you. He does not beg. He cannot.']:victim?[`${NM(victim)} understands before you say it. "Please," he says. "Do not open that door. ${victim==='moss'?'I have a daughter.':'I will do anything.'}"`]:[])]);
+      const r=await choose({prompt:`The third hour. ${hasReport?'Burn paper':'Burn the stairs'}, or ${victim?`send ${NM(victim)} out to the monster`:'give the monster your hand'}?`,timer:9000,hint:'The hand is back on the glass.',left:{label:hasReport?'Burn Moss\'s report':'Burn the stairs',sub:hasReport?'The Board\'s verdict on you. One hour of light. Everyone lives.':'The way up to the lamp. One hour of light. Tomorrow there will be a gap in the stairs.'},right:victim?{label:`Send ${NM(victim)} out to the monster`,sub:`${NM(victim)} dies. The lamp burns for an hour.`}:{label:'Give it your hand',sub:'Your hand on the glass, against its hand. It will cost you the hand.'}});
       const v=r.side==='left'?'report':r.side==='right'?'someone':'dark';S.c.n4h3=v;
       if(v==='report'){if(!hasReport)S.f.stairsBurnt=true;chain(hasReport?'The third hour of night 4: you burned Moss\'s report.':'The third hour of night 4: you burned the stairs.');await saveState();later(hasReport?'The verdict is ash.':'No more stairs.',!hasReport);await burnHour(3,hasReport?'Your name and the word UNFIT burn for an hour.':'The stairs burn plank by plank. One hour of light.',hasReport?'report':'stairs');}
       else if(v==='someone'){if(victim==='moss')S.f.mossGone=true;else if(victim){S.f.given=victim;S.survivor=null;}else S.f.burnHand=true;
@@ -1776,12 +1783,12 @@ async function play4(){
   }
   if(S.c.n4talk===undefined){
     await cut('rocks',700);hourChip('6:30');V.beast=2;V.lampOn=V.lampOut?0:1;
-    const crowd=(S.c.hands==='none'?2:S.f.both?0:1)+(S.f.fishWreck?3:0)+(S.f.mossGone?1:0)+(S.f.given?1:0)+Math.min(3,othersWith('hands','none'));V.crowd=crowd;
-    if(crowd){back(`${crowd} drowned stood on the rocks at dawn: everyone the sea took on the keeper's watch.`);if(S.f.robbed)back('Because you robbed the drowned on night 2, he stood among them with his hand held out.');if(S.f.fishWreck)back('Because you guided Moss\'s boat in on night 2, the three fishermen stood among them.');await say(['At first light, the rocks below are full of people. Wet. Standing very still.',S.f.robbed?'One of them holds out his hand. The one you robbed.':'They are all looking up at the lamp.','The thing stands among them, up to its waist in the sea.']);}
+    const crowd=(S.c.hands==='none'?3:S.f.both?1:2)/* Crane's son always, plus whoever the rope missed */+(S.f.craneWalk?1:0)+(S.f.sentLost?1:0)+(S.f.fishWreck?3:0)+(S.f.mossGone?1:0)+(S.f.given?1:0)+Math.min(3,othersWith('hands','none'));V.crowd=crowd;
+    if(crowd){back(`${crowd} drowned stood on the rocks at dawn: everyone the sea took on the keeper's watch.`);if(S.f.robbed)back('Because you robbed the drowned on night 2, he stood among them with his hand held out.');if(S.f.fishWreck)back(S.c.n2end==='relief'?'Because you guided Moss\'s boat in on night 2, the three fishermen stood among them.':'Because the fishing boat struck the reef on night 2, the three fishermen stood among them.');await say(['At first light, the rocks below are full of people. Wet. Standing very still.',S.f.robbed?'One of them holds out his hand. The one you robbed.':'They are all looking up at the lamp.','The thing stands among them, up to its waist in the sea.']);}
     else await say(['At first light it stands at the foot of the rock, up to its waist in the sea. Alone.']);
-    await talkOpen([S.c.n4h3==='someone'||S.c.n4h3==='throw'?'You fed it. With my hands.':S.c.n4h3==='dark'||S.c.n4h1==='dark'?'You let it keep my light.':'You made me burn my life an hour at a time.',...recap()]);
+    await talkOpen([S.c.n4h3==='someone'?'You fed it. With my hands.':S.c.n4h3==='throw'?'You threw a man down my stairs. With my hands.':S.c.n4h3==='dark'||S.c.n4h1==='dark'?'You let it keep my light.':'You made me burn my life an hour at a time.',...recap()]);
     await talk('n4talk','"What did I burn tonight?"',{label:'Name all of it',sub:S.c.n4h3==='someone'||S.c.n4h3==='throw'?'Things, then a person. Say each one.':'Everything he burned, one by one.'},{label:'Tell him it was only things',sub:'Things can be replaced.'},
-      {truth:[S.c.n4h3==='someone'||S.c.n4h3==='throw'?'"A man. I burned a man\'s hour."':((t)=>t?`"${t} My life, an hour at a time."`:'"Nothing. I burned nothing, and sat in the dark."')([{chair:'My chair.',coat:'My coat.'}[S.c.n4h1],{log:'My logbook.',photo:'Her face.'}[S.c.n4h2],S.c.n4h3==='report'?(S.f.stairsBurnt?'My stairs.':'Moss\'s report.'):''].filter(Boolean).join(' ')),'He does not look away from it.'],comfort:['"Only things."','He sits on the floor where the chair used to be.'],silent:['You say nothing.','He counts the ash with one finger.']});
+      {truth:[S.c.n4h3==='someone'||S.c.n4h3==='throw'?'"A man. I burned a man\'s hour."':((t)=>t?`"${t} My life, an hour at a time."`:'"Nothing. I burned nothing, and sat in the dark."')([{chair:'My chair.',coat:'My coat.'}[S.c.n4h1],{log:'My logbook.',photo:'Her face.'}[S.c.n4h2],S.c.n4h3==='report'?(S.f.stairsBurnt?'My stairs.':'Moss\'s report.'):S.c.n4h3==='give'?'Moss\'s report, in Moss\'s hands.':''].filter(Boolean).join(' ')),'He does not look away from it.'],comfort:['"Only things."','He sits on the floor where the chair used to be.'],silent:['You say nothing.','He counts the ash with one finger.']});
   }
   await endNight(4,['7:00. The storm stops. All at once, like a held breath.','Night five is the last one.']);
 }
@@ -1876,7 +1883,7 @@ function acts(){const f=S.f,c=S.c,cruel=[],kind=[];
   if(S.survivor)kind.push(NM(S.survivor));if(mossHere()&&!f.mossBroken)kind.push('Moss');if(c.n2end==='fishing')kind.push('three fishermen who will never know his name');if(c.n2sea==='bury')kind.push('a grave above the tide');
   return {cruel,kind};}
 /* one plain sentence (or two) per night, for the final page: who held the light, what you did, what he came to believe */
-function nightLine(n){const c=S.c,f=S.f,sv=S.orig?NM(S.orig):null,MOSS='Moss, the replacement keeper the Board sent to replace him,';
+function nightLine(n){const c=S.c,f=S.f,sv=S.orig?NM(S.orig):null,MOSS='Moss, the replacement keeper the Board sent,';
   if(n===1){const rope=c.hands==='none'?'You froze at the rope, and the sea took both the boy and the old man.':f.both?(c.fight==='kill'?'You pulled both men out with the boat hook. Then Crane stabbed his nephew Ellis, and you killed Crane to stop him.':'You pulled both men out with the boat hook. Then Crane stabbed his nephew Ellis, and you looked away.'):`You threw the rope to ${c.hands==='boy'?'the boy, Ellis':'the old man, Crane'}. The ${c.hands==='boy'?'old man':'boy'} drowned.`;
     return rope+(c.log?` At dawn the keeper wrote ${c.log==='lie'?'that something from the sea had done it, not him':'that all of it was his own doing'}.`:'');}
   if(n===2){const kept=f.n2keeper?`${NM(f.n2keeper)} kept the light while the keeper slept.`:'The keeper collapsed, and nobody kept the light.';
@@ -1898,7 +1905,7 @@ function epiFor(end){const a=acts(),base=ENDINGS[end].epi;
   if(end==='fight')return base+(S.c.hands==='boy'?' It started with a boy on a rope.':S.c.hands==='old'?' It started with an old man on a rope.':' It started with a rope you never threw.');
   if(end==='stairs')return base+(S.f.n5miss?' '+S.f.n5miss+'.':'');return base;}
 function endingFor(){const lean=belief(),b=brut();if(Math.abs(lean)<=1)return 'fight';if(b>=BRUTAL)return lean>0?'butcher':'puppet';return lean>0?'sane':'devoured';}
-/* facing the truth: the four moments where he can look at it or look away. 3 of 4 makes him ready to be let go */
+/* facing the truth: the four moments where he can look at it or look away, plus every truth answer in a talk. READY (5) makes him ready to be let go */
 const FACING=[['log','truth','You let him write the truth in the logbook'],['n2oil',null,'You let him guess right about the spilled oil'],['n3ask','ask','You let him ask Moss why he was sent'],['n4wife','warn','You let him go down to his wife on the rocks']];
 function facing(r=S){const c=r.c||{},f=r.f||{};return FACING.filter(([k,v])=>v===null?(c[k]!==undefined&&c[k]===f.oilTruth):c[k]===v).length+TALK_KEYS.filter(k=>c[k]==='truth').length;}
 const FACE_MAX=FACING.length+TALK_KEYS.length,READY=5;
@@ -1929,15 +1936,15 @@ async function play5(){
   const who=()=>S.survivor;
   if(S.c.n5cup===undefined){
     if(!S.f.n5intro){const lean=belief();await intro(['Night five.',previously(),'The storm stopped at dawn.\nThe sea is flat and black, like a held breath.',`${S.oil} tins of oil. The last.`,lean>=0?'It said it would come tonight.':'Something will come tonight.\nThe keeper no longer knows if the monster is real,\nor only in his head.']);S.f.n5intro=true;await saveState();}
-    hourChip('1:00');await lampIntro([`The lamp. ${S.oil} tins in the tank. Two hours of light, if nothing goes wrong.`]);await cut('inside',600);V.cups=1;
+    hourChip('1:00');await lampIntro([`The lamp. ${S.oil} tins in the tank. Two hours of light. He will not light it until he has to.`]);await cut('inside',600);V.cups=1;
     const w=who(),ppl=[w&&NM(w),mossHere()&&'Moss'].filter(Boolean);
     await say([`1:00. The keeper sets out cups. One for himself${ppl.length?', one each for '+ppl.join(' and '):''}.`,'And one more. He pours it full, and pushes it across the table. Toward you.']);
     await talk('n5cup','"Drink with me. If you are there."',{label:'Drink',sub:'Show him you are there. You always were.'},{label:'Leave the cup',sub:'Let him think he is alone at the table.'},
       {truth:['The cup empties. Nobody lifts it.','He does not flinch. "There you are," he says.'],comfort:['The cup stays full.','He nods slowly. "Alone, then. Good."'],silent:['You do nothing. The cup steams, neither full nor empty.','"Still deciding," he says. "So am I."']});
   }
   if(S.c.n5end===undefined){
-    hourChip('2:00');await toInside();V.sleepHold=!!who();await say(['2:00. The others sleep. The keeper sits alone with the lamp\'s light coming down the stairs.']);
-    await cut('rocks',900);V.beast=2;snd.drone(.45);snd.sting();V.shake=1;await say(['3:00. The sea opens like a mouth.','It comes up out of the water. All of it, this time. In the light of the lamp.']);
+    hourChip('2:00');await toInside();V.sleepHold=!!who();await say([`2:00. ${who()||mossHere()?'The others sleep. ':''}The keeper sits alone in the dark. He is saving the last oil for when it comes.`]);
+    await cut('rocks',900);V.beast=2;snd.drone(.45);snd.sting();V.shake=1;await say(['3:00. The sea opens like a mouth. He lights the lamp.','It comes up out of the water. All of it, this time. In the light of the lamp.']);
     whisper('(Stay with me.)',5000);let fails=0,miss='';const w5=who();
     for(const st of climbSteps()){if(S.c[st.key]!==undefined){if(S.c[st.key]==='fail')fails++;continue;}
       if(st.where!==V.scene)await cut(st.where,400);if(st.key==='n5s4'){V.bead=1;V.fuel='';}hourChip(st.hour);await say(st.text);
@@ -1979,8 +1986,11 @@ async function play5(){
       else if(end==='puppet'){
         await say(['He smiles at it. He has been waiting for it. He has been waiting for you.']);V.scene='face';tweenK('puppet');await sayBig(['"You told me the monster was in my head. You were right."','"So it does what I say now. And so do you."']);
         V.scene='gallery';const r=await choose({ask:'The keeper asks you',prompt:'"Go on. Choose. Kill the monster, or spare it."',timer:9000,left:{label:'Kill it',sub:'He kills the monster. He will say it was his idea.'},right:{label:'Spare it',sub:'He keeps the monster alive, on a rope. He will say it was his idea.'}});
-        await sayBig([r.side==='timeout'?'"Silence. Good. That is what I wanted too."':'"Good. That is exactly what I decided."']);chain('He decided the monster was only in his head, and made himself its master. The monster, and you, on his leash.');
-        V.endShot='leash';snd.rope();await say(['The monster lies down at his feet on the gallery, like a dog. He holds the rope.']);V.scene='face';tweenK('puppet');await sayBig(['"Tomorrow night you will choose again."','"And I will let you think it was your idea."']);}
+        await sayBig([r.side==='timeout'?'"Silence. Good. That is what I wanted too."':'"Good. That is exactly what I decided."']);
+        if(r.side==='left'){chain('He decided the monster was only in his head, and made himself its master. He killed it because you said so, and kept you on his leash.');
+          V.endShot='strike';V.redFlash=1.2;snd.thud();await say(['He kills it slowly, so you can watch. It does not fight him. It never could.']);V.endShot='fallen';V.beast=0;await say(['When it is still, he wipes his hands on the rail. "My idea," he says.']);}
+        else{chain('He decided the monster was only in his head, and made himself its master. The monster, and you, on his leash.');
+          V.endShot='leash';snd.rope();await say(['The monster lies down at his feet on the gallery, like a dog. He holds the rope.']);}V.scene='face';tweenK('puppet');await sayBig(['"Tomorrow night you will choose again."','"And I will let you think it was your idea."']);}
       else if(end==='devoured'){
         await say(['He opens the gallery door for it.']);V.scene='face';tweenK('sorry');await sayBig(['"You told me the monster was only in my head. All of it was me."','"Then it should be let in. It is only coming home."']);V.scene='gallery';
         const r=await choose({prompt:'He has opened the gallery door. The monster is in the doorway.',timer:9000,hint:'If you say nothing, it takes him.',left:{label:'Tell him the monster is real',sub:'Take back what you told him. He may not believe you.'},right:{label:'Let it in',sub:'He steps aside. It comes in for him.'}});
@@ -2013,7 +2023,7 @@ function briefOf(ch){const res=[],pats=[/rope|froze|wave took|sea took both/i,/n
 /* ---------- his hand: the logbook on every dawn page shows how far he is slipping ----------
    slip() reads cruelty, how far belief has swung to an extreme, and wounds. 0 steady · 1 uneasy · 2 slipping · 3 breaking.
    A steady keeper writes down what he readied for the last night; a keeper who faced the truth starts writing to you. */
-function slip(r=S){const c=r.c||{};return Math.max(0,brut(r)*.35+Math.max(0,Math.abs(belief(r))-1)*.6+((r.f&&r.f.wounds)||0)*.6-TALK_KEYS.filter(k=>c[k]==='comfort').length*.4);}
+function slip(r=S){const c=r.c||{},f=r.f||{};/* a death he chose weighs on his hand from the night it happens */const blood=f.sided||f.craneKilled||f.sentLost||f.craneWalk||f.mossDead||f.mossGone||f.given?.5:0;return Math.max(0,blood+brut(r)*.35+Math.max(0,Math.abs(belief(r))-1)*.6+((r.f&&r.f.wounds)||0)*.6-TALK_KEYS.filter(k=>c[k]==='comfort').length*.4);}
 function slipLvl(r=S){const v=slip(r);return v<1.4?0:v<2.8?1:v<4.2?2:3;}
 const HAND_HELD=['','I kept the light myself.',null,'Moss kept the light. I was not allowed up the stairs.','No oil. I burned what I had, one hour at a time.','The last night.'];
 const HAND_STATE=[
@@ -2030,9 +2040,9 @@ function handHint(n){if(n>=NIGHTS)return null;
   const b=brut();if(b>=BRUTAL-3&&b<BRUTAL)return n%2?'My hands did things tonight before I had decided. I do not trust them.':'I scrubbed my hands twice. I cannot trust them any more.';
   if(n>=3){const f=facing(),left=n===3?3:1,need=READY-f;if(need>0&&need>=left-1&&need<=left)return n===3?'I keep looking away from it. I will not let myself see what it is.':'There is one thing I have never looked at straight. One night left to do it.';}
   return null;}
-function handLines(n,last){const L=[],lv=slipLvl(),w=S.orig&&!S.f.both?NM(S.orig):S.survivor?NM(S.survivor):null;
+function handLines(n,last){const L=[],lv=slipLvl();
   if(n===1)L.push(S.log||'(The page is burned.)');
-  else L.push(n===2?(w?`I slept. ${w} kept the light.`:'I slept. Nobody kept the light.'):HAND_HELD[n]);
+  else L.push(n===2?(S.f.n2keeper?`I slept. ${NM(S.f.n2keeper)} kept the light.`:'I slept. Nobody kept the light.'):HAND_HELD[n]);
   if(last){const sv=ENDING_SURVIVOR[S.ending];if(S.ending==='free')L.push('It is gone. The voice is gone. The light is mine.');else if(sv==='monster')L.push(lv>=2?'it is on the st':'It is on the stairs. I can hear it on the');else L.push(S.ending==='sane'?'It was real. It is ash now.':S.ending==='fight'?(S.f.held5?'I went over the rail and came back. My arm will not lift.':''):'It is done.');}
   else{L.push(HAND_STATE[lv][(n*7+lv)%5]);const h=handHint(n);if(h)L.push(h);else if(lv<=1&&HAND_PREP[n])L.push(HAND_PREP[n]);}
   if(lv<=2&&facing()>=Math.min(READY,n+1)&&!(last&&ENDING_SURVIVOR[S.ending]==='monster'))L.push(HAND_AWARE[n]);
@@ -2053,7 +2063,8 @@ function handHTML(lines,lv,seed){const hh=i=>{const x=Math.sin((i+1)*12.9898+see
   const blots=lv>=3?[0,1,2].map(k=>`<i class="blot" style="left:${(20+hh(k+60)*70).toFixed(0)}%;top:${(10+hh(k+70)*70).toFixed(0)}%;width:${(8+hh(k+80)*16).toFixed(0)}px"></i>`).join(''):'';
   return `<div class="hw l${lv}"><div class="hwm">${marg.map(k=>`<span class="mg ${k}">${MARGIN[k]}</span>`).join('')}</div><div class="hwt" style="transform:rotate(${[0,-.4,-1,-2.2][lv]}deg)">${body}</div>${blots}</div>`;}
 function logbookHTML(n,last){const lv=slipLvl();const cap=['His hand is steady.','His hand is uneasy.','His hand is slipping.','His hand is breaking.'][lv];
-  return `<h3>His logbook <span class="hwcap">· ${cap}</span></h3>`+handHTML(handLines(n,last),lv,n*31+(S.c.hands||'').length);}
+  /* once the logbook is burned (night 1's dawn, or night 4), he writes on loose paper */const loose=(S.burned==='log'&&n>=2)||(S.f.burnLog&&n>=4);
+  return `<h3>${loose?'His loose pages':'His logbook'} <span class="hwcap">· ${cap}</span></h3>`+handHTML(handLines(n,last),lv,n*31+(S.c.hands||'').length);}
 /* ---------- the final page (after night 5): the Board's file on the keeper ----------
    hero shot, the verdict (a lighthouse whose three windows are the ladder), the scales, the five nights as a timeline,
    his last entry, what came back as a chain, and the eight endings as a map. Everything derives from S */

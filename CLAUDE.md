@@ -125,7 +125,8 @@ Screenshots go to `tests/out/`. On Windows without Playwright's own Chromium, po
 
 ## Known loose ends
 
-- `S.f.burnt`, `S.f.douse`, `S.f.margaret` are set but never read.
+- `S.f.burnt`, `S.f.douse`, `S.f.margaret`, `sides`, `wifeWords`, `oilRight`, `dark4a`/`b`/`c`, `mossLamp` are set but never read. *Give it your hand* (night 4, hour 3) only shows if nobody is left to send, which cannot happen yet.
+- Oil is a budget for the whole night, not a tank that drains: the HUD and the lights-out hour (`1+tins`, never earlier than the last beat shown) follow that. Night 2 only goes dark if the tank hits 0, and night 5's 2 tins always light the rocks.
 - On night 5 Moss is drawn standing while the text says the others sleep; night 4's wife knocking "from inside the room" is not drawn.
 - Mobile: check that the logbook page and the choice cards don't overlap on narrow screens.
 - Nights 3–5 are a first draft: tune `BRUTAL` and oil (`startNight`) after playtests.
