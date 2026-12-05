@@ -785,7 +785,7 @@ function inside(){const fy=H*.8,u=M/100,dt=V.dt||.016,R=roomState();
   if(R.kneel)figure('crane','kneel',W*.5+u*7,fy+u*3.5,u*2.6,{rim:1,hot:'crane',tag:'CRANE',tagH:11});
   const sx0=W*.36,sy0=H*.3;const have=DESK.open?5:V.mossHolds?0:Math.max(0,Math.round(S.oil)),slots=Math.max(6,have);ctx.fillStyle=gy(30);ctx.fillRect(sx0-u,sy0,u*(slots*4.3+1),Math.max(1,u*.8));
   const tins=(all)=>{for(let i=0;i<slots;i++){const x=Math.round(sx0+i*u*4.3);if(i<have){ctx.fillStyle=lin(x,0,x+u*3,0,[[0,gy(70)],[.6,gy(215)],[1,gy(120)]]);ctx.fillRect(x,sy0-u*4,u*3,u*4);ctx.fillStyle=gy(25);ctx.fillRect(x+u,sy0-u*4.8,u,u*.8);}else if(!all){ctx.strokeStyle=ga(230,.55);ctx.lineWidth=1;ctx.setLineDash([1,2]);ctx.strokeRect(x+.5,sy0-u*4+.5,u*3,u*4);ctx.setLineDash([]);}}};tins(false);hotDraw('oil',()=>tins(true));
-  if(V.scene==='inside')tag(V.mossHolds?'OIL: MOSS KEEPS IT':S.night===4?'OIL: NONE LEFT':`OIL: ${have} OF 6 TINS`,sx0+u*12,sy0-u*6,'oil');
+  if(V.scene==='inside')tag(V.mossHolds?'OIL: MOSS KEEPS IT':S.night===4?'OIL: NONE LEFT':(have>=6?`OIL: ${have} TINS, ENOUGH`:`OIL: ${have} OF 6 TINS`),sx0+u*12,sy0-u*6,'oil');
   const RR=Math.max(W,H)*(.7+V.warm*.15)*(V.lampOut?.55:1)*(1+noise(V.t*3)*.03),lcx=lerp(lx,px,.4),lcy=ly-u*8;ctx.fillStyle=rad(lcx,lcy,u*3,RR,[[0,ga(0,0)],[.4,ga(0,.06)],[.75,ga(0,.3)],[1,ga(0,.6)]]);ctx.fillRect(0,0,W,H);
   ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=1;ctx.fillStyle=rad(lx,ly-u*3,0,u*(7+V.warm*4),[[0,ga(255,.6)],[.35,ga(255,.18)],[1,ga(255,0)]]);ctx.beginPath();ctx.arc(lx,ly-u*3,u*(7+V.warm*4),0,7);ctx.fill();
   if(st.lit){const g=u*(18+Math.sin(V.t*7)*1.2);ctx.fillStyle=rad(st.gx,st.gy,0,g,[[0,ga(255,.55)],[.5,ga(255,.15)],[1,ga(255,0)]]);ctx.beginPath();ctx.arc(st.gx,st.gy,g,0,7);ctx.fill();}ctx.restore();}
@@ -2257,15 +2257,17 @@ async function showEnd(){
       if(others.length){let names={};if(USER){try{names=await USER.profiles(others.map(k=>k.id))||{};}catch(e){}}
         h+=`<h3>Their logbooks</h3>`+others.map(k=>`<div class="log"><b>${esc(RNAME[k.who]||(names[k.id]&&names[k.id].name)||'A keeper')}</b><span class="hand">${esc(cap(k.log,220))}</span></div>`).join('');}}}
   if(!recorded&&DB)h+=`<p class="muted">Your watch could not be recorded for other keepers.</p>`;
-  h+=`<p style="margin-top:22px">${n<NIGHTS?`<button id="toNext">Begin night ${NWORD[n+1]}</button> `:''}<button id="toBoard" class="ghost">See who kept the watch</button></p>`;
+  h+=`<p style="margin-top:22px">${n<NIGHTS?`<button id="toNext">Begin night ${NWORD[n+1]}</button> `:''}${seesBoard()?'<button id="toBoard" class="ghost">See who kept the watch</button>':''}</p>`;
   if(OWNER||(!DB&&DEV))h+=`<button class="reset" id="reset">Reset my watch (prototype only)</button> <button class="reset" id="toStudio">Open the Art Desk</button>`;
   p.innerHTML=h;$('end').classList.add('on');$('title').classList.add('gone');
-  const tsb=$('toStudio');if(tsb)tsb.onclick=openDesk;$('toBoard').onclick=()=>{$('end').classList.remove('on');showBoard(()=>showEnd());};
+  const tsb=$('toStudio');if(tsb)tsb.onclick=openDesk;const tb=$('toBoard');if(tb)tb.onclick=()=>{$('end').classList.remove('on');showBoard(()=>showEnd());};
   const nb=$('toNext');if(nb)nb.onclick=()=>{audioInit();startNight(n+1);};
   const rb=$('reset');if(rb)rb.onclick=async()=>{rb.disabled=true;try{if(REF)await REF.delete();}catch(e){}try{localStorage.removeItem('keeper-run');}catch(e){}
     S=fresh();await loadKeepers();$('end').classList.remove('on');resetVisual();showTitle();};
 }
-function showTitle(){const t=$('title'),go=$('go');t.classList.remove('gone');go.disabled=false;
+/* the board shows how everyone's run ended: it opens only once you have finished your own (the owner and local play always see it) */
+const seesBoard=()=>OWNER||DEV||!OPEN||doneN()>=NIGHTS;
+function showTitle(){const t=$('title'),go=$('go');t.classList.remove('gone');go.disabled=false;$('boardBtn').hidden=!seesBoard();
   $('studioBtn').hidden=!(OWNER||(!DB&&DEV));$('boardBtn').onclick=()=>{t.classList.add('gone');showBoard(()=>showTitle());};
   const tp=t.querySelector('.plate p');tp.dataset.o=tp.dataset.o||tp.textContent;
   if(gated()){go.disabled=true;go.textContent='By invitation only';tp.textContent='Every keeper lives these nights once. This lighthouse is kept by invitation: open the link you were sent.';return;}
