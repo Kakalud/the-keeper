@@ -222,6 +222,15 @@ button:disabled{opacity:.5;cursor:wait}
 #end.on{display:block}
 #who,#board{position:fixed;inset:0;overflow-y:auto;padding:max(28px,6vh) 14px 40px;background:rgba(20,18,16,.6);display:none;z-index:4;-webkit-user-select:text;user-select:text}
 #who.on,#board.on{display:block}
+#admin{position:fixed;inset:0;overflow-y:auto;padding:max(28px,6vh) 14px 40px;background:rgba(20,18,16,.6);display:none;z-index:5;-webkit-user-select:text;user-select:text}#admin.on{display:block}
+.acount{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}.acount span{border:1.5px solid var(--ink);padding:6px 10px;font-size:17px}.acount b{font-family:Silkscreen,monospace;font-weight:400;margin-right:6px}
+.arow{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) 290px;gap:4px 12px;align-items:center;border-top:1px solid rgba(20,18,16,.3);padding:10px 0}
+.arow .nm{font:25px/1 VT323,monospace}.arow .nm small{display:block;font-size:14px;opacity:.6;font-style:italic}.arow .st{font-size:17px;line-height:1.2}.arow .st small{display:block;opacity:.65;font-style:italic;font-size:15px}
+.arow .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.arow .acts button{font-size:14px;min-height:36px;padding:4px 10px;box-shadow:none}
+.alinks{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 14px;font-size:17px;margin:8px 0 16px}.alinks dt{font-family:Silkscreen,monospace;font-size:12px;letter-spacing:.04em;padding-top:4px}.alinks dd{margin:0}.alinks a{color:inherit;overflow-wrap:anywhere}
+.anote li{margin:6px 0;font-size:17px;line-height:1.3}
+#adminPage .bh>span{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){#adminPage .bh{flex-wrap:wrap;gap:10px}.arow{grid-template-columns:minmax(0,1fr)}.arow .acts{justify-content:flex-start}.alinks{grid-template-columns:minmax(0,1fr)}.alinks dt{padding-top:8px}}
 .page.wpage{max-width:720px}.page.bpage{max-width:900px}
 #whoGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px;margin:18px 0 16px}
 .wc{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 8px 12px;background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);min-height:0}
@@ -305,6 +314,7 @@ button:disabled{opacity:.5;cursor:wait}
   <small>Sound on. Headphones help. Tap or press space to continue; drag or use ← → to choose.</small>
   <button id="boardBtn" class="studio-link">See who kept the watch</button>
   <button id="studioBtn" class="studio-link" hidden>Open the Art Desk · only you see this</button>
+  <button id="adminBtn" class="studio-link" hidden>Owner summary · only you see this</button>
 </div></div>
 <div id="studio" role="dialog" aria-label="Art Desk">
   <div class="sv"></div>
@@ -357,6 +367,7 @@ button:disabled{opacity:.5;cursor:wait}
 <div id="who" role="dialog" aria-label="Who is keeping watch"><div class="page wpage"><h2>Who is keeping watch?</h2><p class="sub">One night each. Pick yourself.</p><div id="whoGrid"></div>
   <p class="muted">The others will see what you chose and how you chose it: how long you took, whether you changed your mind, whether you read, and when you looked away.</p></div></div>
 <div id="board"><div class="page bpage" id="boardPage"></div></div>
+<div id="admin" role="dialog" aria-label="Owner summary"><div class="page bpage" id="adminPage"></div></div>
 
 <script>
 {
@@ -1040,11 +1051,61 @@ async function buildInvites(){const box=$('dInv');box.hidden=!(OPEN&&OWNERPASS);
     try{navigator.clipboard.writeText(inp.value).then(done,()=>{inp.select();b.textContent='Selected: copy it';});}catch(e){inp.select();b.textContent='Selected: copy it';}});
   $('invList').querySelectorAll('[data-clear]').forEach(b=>b.onclick=async()=>{const id=b.dataset.clear,nm=RNAME[id]||id;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=`Really? This deletes ${nm}'s run for good`;return;}
     b.disabled=true;try{await DB.doc('keepers/'+id).delete();$('invNote').textContent=`${nm}'s run is cleared. Their link starts a new watch.`;}catch(e){$('invNote').textContent='Could not clear it. Check the shared store.';}buildInvites();});
-  $('invAdd').onclick=async()=>{const nm=$('invName').value.trim().slice(0,20),note=$('invNote');if(!nm){note.textContent='Type a name first.';return;}
-    if(!DB){note.textContent='New links need the shared store. See SETUP.md, then reload.';return;}
-    const base=nm.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'').slice(0,12)||'keeper';let id=base,k=2;while(INVITES.some(i=>i.id===id)||id==='owner')id=base+k++;
-    const h=h53(id+'-'+keyFor(id));try{await DB.doc('invites/'+id).set({name:nm,h});INVITES.push({id,name:nm,main:0,h,db:1});syncRoster();$('invName').value='';note.textContent=`${nm} added. Copy the new link below.`;buildInvites();}
-    catch(e){note.textContent='Could not save the new link. Check the shared store.';}};}
+  $('invAdd').onclick=async()=>{const r=await addKeeper($('invName').value);$('invNote').textContent=r.msg;if(r.ok){$('invName').value='';buildInvites();}};}
+/* a new invited keeper: an id from the name, a link from the owner key, stored under invites/<id> (create-only) */
+async function addKeeper(raw){const nm=String(raw||'').trim().slice(0,20);if(!nm)return {msg:'Type a name first.'};
+  if(!DB)return {msg:'New links need the shared store. See SETUP.md, then reload.'};
+  const base=nm.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'').slice(0,12)||'keeper';let id=base,k=2;while(INVITES.some(i=>i.id===id)||id==='owner')id=base+k++;
+  const h=h53(id+'-'+keyFor(id));try{await DB.doc('invites/'+id).set({name:nm,h});INVITES.push({id,name:nm,main:0,h,db:1});syncRoster();return {ok:1,msg:`${nm} added. Copy the new link.`};}
+  catch(e){return {msg:'Could not save the new link. Check the shared store.'};}}
+/* ---------- the owner's summary (open mode, owner only): who played and who did not, every link, where things live ----------
+   Nothing private is stored in the page: the links are derived from the owner key in this browser */
+const SITE_URL='https://kakalud.github.io/the-keeper/',REPO_URL='https://github.com/Kakalud/the-keeper';
+const fbProject=()=>{const m=SHARED_DB.match(/^https:\/\/([a-z0-9-]+?)-default-rtdb/);return m?m[1]:null;};
+const shareMsg=(name,link)=>`Hi ${name}! Here is your own link to The Keeper, a short horror game about a lighthouse keeper: five nights, about an hour, best with sound on. It is only for you: you get one playthrough, and the link brings you back to where you stopped. Open it on a computer or phone: ${link}`;
+function copyBtn(b,text,label){const done=t=>{b.textContent=t;setTimeout(()=>b.textContent=label,1600);};const hand=()=>{try{window.prompt('Copy this:',text);}catch(e){}};try{navigator.clipboard.writeText(text).then(()=>done('Copied'),hand);}catch(e){hand();}}
+async function showAdmin(back){if(!(OPEN&&OWNERPASS))return;const p=$('adminPage');p.innerHTML='<p class="muted">Reading the watch…</p>';$('admin').classList.add('on');await loadKeepers();
+  let test=null;if(DB){try{const s=await DB.doc('keepers/owner').get();test=s.exists?s.data():null;}catch(e){}}
+  const site=OPEN&&!DEV?location.origin+location.pathname:SITE_URL,lk=id=>site+'#'+id+'-'+keyFor(id);
+  const rows=INVITES.map(i=>{const k=KEEPERS.find(x=>x.id===i.id&&x.run)||null,r=k&&k.run,t=(k&&k.tel)||{},ch=Object.values(t.ch||{}).filter(x=>x&&x.ms);
+    const st=!r||!r.who?'not':k.finished&&r.ending?'done':'on';return {i,k,r,st,act:(t.readMs||0)+ch.reduce((a,b)=>a+b.ms,0),when:k&&k.updatedAt};});
+  const c={done:0,on:0,not:0};rows.forEach(x=>c[x.st]++);const fin=KEEPERS.filter(k=>k.finished&&k.run&&k.run.ending).length;
+  const ladder=r=>{const L=ladderOf(r);return [['alive',L.alive],['sane',L.sane],['aware',L.aware]].map(([t,ok])=>(ok?'✓ ':'✗ ')+t).join(' ');};
+  const stTxt=x=>x.st==='not'?'Not started':x.st==='on'?`On watch: night ${x.r.night||1}${x.r.hour?', '+x.r.hour:''}`:`Finished: ${(ENDINGS[x.r.ending]||{}).title||x.r.ending}<small>${ladder(x.r)}</small>`;
+  const order=[...rows].sort((a,b)=>(b.i.main-a.i.main)||({on:0,not:1,done:2}[a.st]-{on:0,not:1,done:2}[b.st]));
+  let h=`<div class="bh"><h2>Owner summary</h2><span><button id="admRefresh" class="ghost">Refresh</button> <button id="admBack" class="ghost">Back</button></span></div><p class="sub">Only this browser sees this page: it holds your owner key.</p>`;
+  if(!DB)h+=`<p class="muted">The shared database is not connected here, so nobody's progress shows.</p>`;
+  h+=`<div class="acount"><span><b>${c.done}</b>finished</span><span><b>${c.on}</b>playing</span><span><b>${c.not}</b>not started</span><span><b>${Math.min(fin,TROPHY_AT)}/${TROPHY_AT}</b>${fin>=TROPHY_AT?'trophies are open':'finished before trophies open'}</span></div>`;
+  h+=`<h3>Players</h3>`+order.map(x=>`<div class="arow ${x.st}" data-id="${esc(x.i.id)}"><span class="nm">${esc(x.i.name)}<small>${x.i.main?'main':'extra'}${x.when?' · '+esc(fmtWhen(x.when)):''}${x.act?' · '+esc(fmtDur(x.act)):''}</small></span><span class="st">${stTxt(x)}</span>
+    <span class="acts"><button data-a="link">Copy link</button><button data-a="msg">Copy message</button>${DB&&x.k?'<button class="ghost" data-a="clear">Clear run</button>':''}</span></div>`).join('');
+  h+=`<div class="invadd"><input id="admName" maxlength="20" placeholder="A new keeper's name" aria-label="A new keeper's name"><button id="admAdd">Add a keeper</button></div><p id="admNote" class="sn" aria-live="polite"></p>`;
+  h+=`<h3>Your test run</h3><p>${test&&test.run&&test.run.who?`Night ${test.run.night||1}${test.finished&&test.run.ending?', finished: '+esc((ENDINGS[test.run.ending]||{}).title||''):''}. It never shows on the board.`:'None. Press Take the watch in this browser without a player link to start one.'}</p>${test?'<button class="ghost" id="admTest">Delete my test run</button>':''}`;
+  const fp=fbProject();
+  h+=`<h3>Links</h3><dl class="alinks">
+    <dt>The game</dt><dd><a href="${esc(site)}" target="_blank" rel="noopener">${esc(site)}</a><br><span class="muted">Without a player link it only shows "By invitation only".</span></dd>
+    <dt>Your owner link</dt><dd><button id="admOwner" class="ghost">Copy owner link</button> <span class="muted">The master key. Never share it.</span></dd>
+    <dt>Code</dt><dd><a href="${REPO_URL}" target="_blank" rel="noopener">${REPO_URL}</a> (branch main)</dd>
+    <dt>Setup guide</dt><dd><a href="${REPO_URL}/blob/main/SETUP.md" target="_blank" rel="noopener">SETUP.md</a></dd>
+    <dt>Site settings</dt><dd><a href="${REPO_URL}/settings/pages" target="_blank" rel="noopener">GitHub Pages</a>: serves the gh-pages branch</dd>
+    <dt>Database</dt><dd>${fp?`<a href="https://console.firebase.google.com/project/${esc(fp)}/database" target="_blank" rel="noopener">Firebase console</a> (data, rules, usage)`:'Not connected'}</dd>
+    <dt>Story map</dt><dd><a href="${REPO_URL}/blob/main/beat-sheet.md" target="_blank" rel="noopener">beat-sheet.md</a></dd></dl>`;
+  const kb=Math.round(JSON.stringify(KEEPERS).length/1024);
+  h+=`<h3>Good to know</h3><ul class="anote">
+    <li>Each player's link is their whole identity: one playthrough, and it resumes on any device. Send each link to one person only.</li>
+    <li>Do not open a player's link in this browser to try it: here it plays as them and uses up their watch. If that happens, Clear run gives it back.</li>
+    <li>Players see the board, the trophies and other keepers' endings only after their own fifth night. You always see them.</li>
+    <li>Trophies open when ${TROPHY_AT} keepers have finished. Your own run as Wojtek counts like anyone's.</li>
+    <li>If the owner link is lost, every player link has to be made again.</li>
+    <li>The database trusts whoever has the page: fine among friends. Runs take about ${kb} KB of the 1 GB free.</li>
+    <li>After a change to the game, it goes live with tools/deploy-pages.sh.</li></ul>`;
+  p.innerHTML=h;
+  $('admBack').onclick=()=>{$('admin').classList.remove('on');if(back)back();};$('admRefresh').onclick=()=>showAdmin(back);
+  $('admOwner').onclick=e=>copyBtn(e.target,site+'#owner-'+OWNERPASS,'Copy owner link');
+  p.querySelectorAll('.arow').forEach(row=>{const id=row.dataset.id,i=INVITES.find(x=>x.id===id);row.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const a=b.dataset.a;
+    if(a==='link')copyBtn(b,lk(id),'Copy link');else if(a==='msg')copyBtn(b,shareMsg(i.name,lk(id)),'Copy message');
+    else if(a==='clear'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=`Really? Deletes ${i.name}'s run`;return;}b.disabled=true;try{await DB.doc('keepers/'+id).delete();}catch(e){}showAdmin(back);}});});
+  $('admAdd').onclick=async()=>{const r=await addKeeper($('admName').value);if(r.ok)await showAdmin(back);$('admNote').textContent=r.msg;};
+  const tb=$('admTest');if(tb)tb.onclick=async()=>{if(tb.dataset.sure!=='1'){tb.dataset.sure='1';tb.textContent='Really delete it?';return;}try{await DB.doc('keepers/owner').delete();}catch(e){}if(UID==='owner'){S=fresh();try{localStorage.removeItem('keeper-run');}catch(e){}}showAdmin(back);};}
 function closeDesk(){DESK.open=false;$('studio').classList.remove('on');resetVisual();V.scene='rocks';if(S.finished)showEnd();else showTitle();}
 function chips(el,items,cur,fn){el.innerHTML='';for(const [v,label] of items){const b=document.createElement('button');b.textContent=label;b.className=v===cur?'on':'';b.onclick=()=>fn(v);el.appendChild(b);}}
 function slider(def,obj,onChange){const [key,label,lo,hi,a,b,step]=def;const row=document.createElement('div');row.className='srow';
@@ -1109,7 +1170,7 @@ const h53=(s,seed=0)=>{let a=0xdeadbeef^seed,b=0x41c6ce57^seed;for(let i=0;i<s.l
   a=Math.imul(a^(a>>>16),2246822507);a^=Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507);b^=Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36);};
 const OWNER_H='1wxkq1gpug5';
 /* the invited keepers. main = one of the five the game was made for; h = hash of their link */
-const INVITES=[{id:'misiu',name:'Misiu',main:1,h:'1l7a381ivaj'},{id:'szymon',name:'Szymon',main:1,h:'v5dtq25n0b'},{id:'jacek',name:'Jacek',main:1,h:'25mby9tgmaa'},{id:'bartek',name:'Bartek',main:1,h:'1oz0duhdimd'},{id:'madzia',name:'Madzia',main:1,h:'1t8jlmxd3ub'},
+const INVITES=[{id:'misiu',name:'Misiu',main:1,h:'1l7a381ivaj'},{id:'szymon',name:'Szymon',main:1,h:'v5dtq25n0b'},{id:'jacek',name:'Jacek',main:1,h:'25mby9tgmaa'},{id:'bartek',name:'Bartek',main:1,h:'1oz0duhdimd'},{id:'madzia',name:'Madzia',main:1,h:'1t8jlmxd3ub'},{id:'wojtek',name:'Wojtek',main:1,h:'228gymavhij'},
   {id:'dawid',name:'Dawid',main:0,h:'w2tknxzpy2'},{id:'jurek',name:'Jurek',main:0,h:'uc6a9vzvk4'},{id:'tate',name:'Tate',main:0,h:'mhp2wnwnwn'}];
 const DEV=location.protocol==='file:';
 let OPEN=false,ME=null,OWNERPASS=null,INVITE_NOTE='';
@@ -2258,9 +2319,9 @@ async function showEnd(){
         h+=`<h3>Their logbooks</h3>`+others.map(k=>`<div class="log"><b>${esc(RNAME[k.who]||(names[k.id]&&names[k.id].name)||'A keeper')}</b><span class="hand">${esc(cap(k.log,220))}</span></div>`).join('');}}}
   if(!recorded&&DB)h+=`<p class="muted">Your watch could not be recorded for other keepers.</p>`;
   h+=`<p style="margin-top:22px">${n<NIGHTS?`<button id="toNext">Begin night ${NWORD[n+1]}</button> `:''}${seesBoard()?'<button id="toBoard" class="ghost">See who kept the watch</button>':''}</p>`;
-  if(OWNER||(!DB&&DEV))h+=`<button class="reset" id="reset">Reset my watch (prototype only)</button> <button class="reset" id="toStudio">Open the Art Desk</button>`;
+  if(OWNER||(!DB&&DEV))h+=`<button class="reset" id="reset">Reset my watch (prototype only)</button> <button class="reset" id="toStudio">Open the Art Desk</button>${OPEN&&OWNERPASS?' <button class="reset" id="toAdmin">Owner summary</button>':''}`;
   p.innerHTML=h;$('end').classList.add('on');$('title').classList.add('gone');
-  const tsb=$('toStudio');if(tsb)tsb.onclick=openDesk;const tb=$('toBoard');if(tb)tb.onclick=()=>{$('end').classList.remove('on');showBoard(()=>showEnd());};
+  const tsb=$('toStudio');if(tsb)tsb.onclick=openDesk;const tad=$('toAdmin');if(tad)tad.onclick=()=>{$('end').classList.remove('on');showAdmin(()=>showEnd());};const tb=$('toBoard');if(tb)tb.onclick=()=>{$('end').classList.remove('on');showBoard(()=>showEnd());};
   const nb=$('toNext');if(nb)nb.onclick=()=>{audioInit();startNight(n+1);};
   const rb=$('reset');if(rb)rb.onclick=async()=>{rb.disabled=true;try{if(REF)await REF.delete();}catch(e){}try{localStorage.removeItem('keeper-run');}catch(e){}
     S=fresh();await loadKeepers();$('end').classList.remove('on');resetVisual();showTitle();};
@@ -2268,6 +2329,7 @@ async function showEnd(){
 /* the board shows how everyone's run ended: it opens only once you have finished your own (the owner and local play always see it) */
 const seesBoard=()=>OWNER||DEV||!OPEN||doneN()>=NIGHTS;
 function showTitle(){const t=$('title'),go=$('go');t.classList.remove('gone');go.disabled=false;$('boardBtn').hidden=!seesBoard();
+  $('adminBtn').hidden=!(OPEN&&OWNERPASS);$('adminBtn').onclick=()=>{t.classList.add('gone');showAdmin(()=>showTitle());};
   $('studioBtn').hidden=!(OWNER||(!DB&&DEV));$('boardBtn').onclick=()=>{t.classList.add('gone');showBoard(()=>showTitle());};
   const tp=t.querySelector('.plate p');tp.dataset.o=tp.dataset.o||tp.textContent;
   if(gated()){go.disabled=true;go.textContent='By invitation only';tp.textContent='Every keeper lives these nights once. This lighthouse is kept by invitation: open the link you were sent.';return;}
