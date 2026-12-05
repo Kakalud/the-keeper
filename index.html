@@ -18,6 +18,7 @@
 canvas{image-rendering:pixelated;image-rendering:crisp-edges}
 #logPage{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:min(560px,88vw);min-height:180px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:18px 24px 22px;pointer-events:none}#logPage h4{margin:0 0 12px;font-family:Silkscreen,monospace;font-weight:400;font-size:12px;letter-spacing:.06em;opacity:.65}#logPage p{margin:0;font-family:VT323,monospace;font-size:clamp(22px,2.6vw,28px);line-height:1.22;white-space:pre-wrap}#logPage.writing p::after{content:'_';animation:blink .8s steps(2) infinite}#logPage.red p{text-decoration:line-through;text-decoration-thickness:2px}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%;background:var(--ink);overflow:hidden}
 body{font:22px/1.3 VT323,"Courier New",monospace;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #stage{position:fixed;inset:0;touch-action:none;cursor:default}
@@ -258,6 +259,20 @@ button:disabled{opacity:.5;cursor:wait}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .log{margin:10px 0 0;padding:10px 0;border-top:1px dashed rgba(20,18,16,.3)}
 .log b{font-weight:400;font-style:italic;display:block;font-size:15px;opacity:.7}
+.trophies{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin:10px 0 18px}
+.tro{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:10px 12px}
+.tro svg{width:44px;height:44px;display:block}
+.tro b{font-family:Silkscreen,monospace;font-weight:400;font-size:13px;letter-spacing:.04em;display:block;line-height:1.3}
+.tro .who{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px;align-items:center}
+.tro .who span{display:inline-flex;align-items:center;gap:6px;font-size:20px;line-height:1}
+.tro .who img{width:24px;height:28px;object-fit:cover;image-rendering:pixelated;border:1.5px solid var(--ink);background:var(--ink)}
+.tro small{display:block;font:18px/1.15 VT323,monospace;opacity:.8}
+.lockd{border:2px dashed var(--ink);padding:12px 14px;margin:10px 0 18px;font-size:17px;line-height:1.3}
+.kc p.kstats{font-size:15px;opacity:.85}
+.invrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;border-top:1px solid rgba(20,18,16,.3);padding:8px 0}
+.invrow input{grid-column:1/-1;font:15px VT323,monospace;width:100%;padding:6px 8px;border:1.5px solid var(--ink);background:transparent;color:inherit;-webkit-user-select:all;user-select:all}
+.invrow .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.invrow .acts button{font-size:14px;min-height:36px;padding:4px 10px;box-shadow:none}
+.invadd{display:flex;gap:8px;margin-top:10px}.invadd input{flex:1;font:16px VT323,monospace;padding:8px;border:1.5px solid var(--ink);background:transparent;color:inherit}
 .muted{opacity:.6;font-style:italic;font-size:15px}
 .reset{margin-top:26px;background:transparent;border:1px solid var(--ink);box-shadow:none;font-size:15px;min-height:44px;padding:8px 14px}
 @media (max-width:600px){.opt{top:22%;width:44vw;padding:10px 12px}.opt small{font-size:14px}#band{padding:14px 16px 16px}}
@@ -296,6 +311,8 @@ button:disabled{opacity:.5;cursor:wait}
   <div class="sp">
     <div class="sh"><h2>Art Desk</h2><button id="sClose" class="ghost">Back</button></div>
     <p class="sn">Every scene is lit in light and shadow, then printed in exactly two colours. Changes show live behind this panel.</p>
+    <div id="dInv" hidden><h3>Invite links</h3><p class="sn">One link per player. The link is who they are: no sign-in, one watch each, and the same link brings them back to where they stopped. A browser that has started one watch cannot switch to another link.</p><div id="invList"></div>
+      <div class="invadd"><input id="invName" maxlength="20" placeholder="A new keeper's name" aria-label="A new keeper's name"><button id="invAdd">Add a keeper</button></div><p id="invNote" class="sn" aria-live="polite"></p></div>
     <h3>Two colours</h3>
     <div class="cpair"><label>Dark <input type="color" id="cDark"></label><label>Light <input type="color" id="cLight"></label></div>
     <div id="cPresets" class="chips"></div>
@@ -1013,7 +1030,21 @@ function processImg(){const s=DESK.src;if(!s)return null;const A=DESK.adj,TW=200
 function curSlot(){return DESK.char+'__'+DESK.ex;}
 function deskScene(){const c=DESK.char;resetVisual();if(c&&isPlayerChar(c)){V.scene='roster';return;}V.scene=DESK.view||'inside';if(V.scene==='rocks'){V.figs.boy.show=1;V.figs.old.show=1;V.rope.show=1;}if(V.scene==='cove'){V.barrels=2;V.sailorBody=1;V.sailorKind='sailor';}}
 const DESK_VIEWS=[['rocks','The rope'],['inside','The room'],['cove','The cove'],['face','The keeper']];
-function openDesk(){DESK.open=true;$('title').classList.add('gone');$('end').classList.remove('on');$('studio').classList.add('on');deskScene();buildDesk();}
+function openDesk(){DESK.open=true;$('title').classList.add('gone');$('end').classList.remove('on');$('studio').classList.add('on');deskScene();buildDesk();buildInvites();}
+/* the owner's invite links, outside Claude: copy a link, clear a run, add a keeper */
+async function buildInvites(){const box=$('dInv');box.hidden=!(OPEN&&OWNERPASS);if(box.hidden)return;await loadKeepers();
+  const runOf=id=>{const k=KEEPERS.find(x=>x.id===id);return k&&k.run?k:null;};
+  const st=id=>{const k=runOf(id);if(!k||!k.run.who)return 'Not started';if(k.finished&&k.run.ending)return 'Finished: '+((ENDINGS[k.run.ending]||{}).title||'the end');return `On watch, night ${k.run.night||1}`;};
+  $('invList').innerHTML=INVITES.map(i=>`<div class="invrow"><span><b>${esc(i.name)}</b> <span class="muted">${esc(st(i.id))}${i.main?'':' · extra'}</span></span><span class="acts"><button data-copy="${esc(i.id)}">Copy link</button>${DB&&runOf(i.id)?`<button class="ghost" data-clear="${esc(i.id)}">Clear run</button>`:''}</span><input readonly value="${esc(linkFor(i.id))}" aria-label="${esc(i.name)}'s link"></div>`).join('');
+  $('invList').querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const inp=b.closest('.invrow').querySelector('input');const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy link',1600);};
+    try{navigator.clipboard.writeText(inp.value).then(done,()=>{inp.select();b.textContent='Selected: copy it';});}catch(e){inp.select();b.textContent='Selected: copy it';}});
+  $('invList').querySelectorAll('[data-clear]').forEach(b=>b.onclick=async()=>{const id=b.dataset.clear,nm=RNAME[id]||id;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=`Really? This deletes ${nm}'s run for good`;return;}
+    b.disabled=true;try{await DB.doc('keepers/'+id).delete();$('invNote').textContent=`${nm}'s run is cleared. Their link starts a new watch.`;}catch(e){$('invNote').textContent='Could not clear it. Check the shared store.';}buildInvites();});
+  $('invAdd').onclick=async()=>{const nm=$('invName').value.trim().slice(0,20),note=$('invNote');if(!nm){note.textContent='Type a name first.';return;}
+    if(!DB){note.textContent='New links need the shared store. See SETUP.md, then reload.';return;}
+    const base=nm.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'').slice(0,12)||'keeper';let id=base,k=2;while(INVITES.some(i=>i.id===id)||id==='owner')id=base+k++;
+    const h=h53(id+'-'+keyFor(id));try{await DB.doc('invites/'+id).set({name:nm,h});INVITES.push({id,name:nm,main:0,h,db:1});syncRoster();$('invName').value='';note.textContent=`${nm} added. Copy the new link below.`;buildInvites();}
+    catch(e){note.textContent='Could not save the new link. Check the shared store.';}};}
 function closeDesk(){DESK.open=false;$('studio').classList.remove('on');resetVisual();V.scene='rocks';if(S.finished)showEnd();else showTitle();}
 function chips(el,items,cur,fn){el.innerHTML='';for(const [v,label] of items){const b=document.createElement('button');b.textContent=label;b.className=v===cur?'on':'';b.onclick=()=>fn(v);el.appendChild(b);}}
 function slider(def,obj,onChange){const [key,label,lo,hi,a,b,step]=def;const row=document.createElement('div');row.className='srow';
@@ -1067,6 +1098,43 @@ $('sFile').onchange=e=>{useUpload(e.target.files&&e.target.files[0]);e.target.va
 $('sInv').onchange=e=>{DESK.adj.inv=e.target.checked;reImg();};
 $('sRemoveImg').onclick=async()=>{const s=curSlot();delete IMG[s];DESK.dirtyImg[s]=null;if(DESK.srcSlot===s)DESK.src=null;await loadBaked();changed();buildDesk();};
 
+/* ---------- outside Claude: invite links, a free shared store, the owner ----------
+   Hosted as a plain page (GitHub Pages) there is no sign-in. Each player opens a link ending in #<id>-<key>.
+   The link is who they are: one run per link, kept under keepers/<id>, resumable from any device. A browser
+   that has started one watch keeps it (localStorage 'keeper-me') and cannot switch to another link.
+   Only hashes of the keys live in this file. The owner's link (#owner-<pass>) derives every key, so the Art Desk
+   can list the links and make new ones. Setup: SETUP.md */
+const SHARED_DB='';/* a Firebase Realtime Database URL (free; players never sign in). Empty: each player sees only their own run */
+const h53=(s,seed=0)=>{let a=0xdeadbeef^seed,b=0x41c6ce57^seed;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}
+  a=Math.imul(a^(a>>>16),2246822507);a^=Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507);b^=Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36);};
+const OWNER_H='1wxkq1gpug5';
+/* the invited keepers. main = one of the five the game was made for; h = hash of their link */
+const INVITES=[{id:'misiu',name:'Misiu',main:1,h:'1l7a381ivaj'},{id:'szymon',name:'Szymon',main:1,h:'v5dtq25n0b'},{id:'jacek',name:'Jacek',main:1,h:'25mby9tgmaa'},{id:'bartek',name:'Bartek',main:1,h:'1oz0duhdimd'},{id:'madzia',name:'Madzia',main:1,h:'1t8jlmxd3ub'},
+  {id:'dawid',name:'Dawid',main:0,h:'w2tknxzpy2'},{id:'jurek',name:'Jurek',main:0,h:'uc6a9vzvk4'},{id:'tate',name:'Tate',main:0,h:'mhp2wnwnwn'}];
+const DEV=location.protocol==='file:';
+let OPEN=false,ME=null,OWNERPASS=null,INVITE_NOTE='';
+const keyFor=id=>h53(OWNERPASS+':'+id).slice(0,8);
+const linkFor=id=>location.origin+location.pathname+'#'+id+'-'+keyFor(id);
+const isMain=id=>!!(INVITES.find(i=>i.id===id)||{}).main;
+const gated=()=>OPEN&&!DEV&&!ME&&!OWNER;
+/* a Firebase Realtime Database over plain fetch, shaped like the Claude db: doc(path).get/set/delete, collection(name).limit(n).get. Each document is stored as one JSON string, so nothing is lost on the way */
+function rtdb(base){base=base.replace(/\/+$/,'');const url=p=>`${base}/${p}.json`,dec=v=>{try{return v&&typeof v.j==='string'?JSON.parse(v.j):v;}catch(e){return null;}},snap=(id,d)=>({id,exists:d!=null,data:()=>d});
+  const ok=async r=>{if(!r.ok)throw new Error('db '+r.status);return r;};
+  return {doc:p=>({get:async()=>snap(p.split('/').pop(),dec(await (await ok(await fetch(url(p)))).json())),
+      set:async o=>{await ok(await fetch(url(p),{method:'PUT',body:JSON.stringify({j:JSON.stringify(o),at:Date.now()})}));},
+      delete:async()=>{await ok(await fetch(url(p),{method:'DELETE'}));}}),
+    collection:c=>({limit:()=>({get:async()=>{const all=await (await ok(await fetch(url(c)))).json()||{};return {docs:Object.entries(all).map(([id,v])=>snap(id,dec(v)))};}})})};}
+function readOwner(){let p=null;const m=location.hash.match(/^#owner-([a-z0-9]+)$/i);if(m)p=m[1];else{try{p=localStorage.getItem('keeper-owner');}catch(e){}}
+  if(!p||h53('owner:'+p)!==OWNER_H)return false;OWNERPASS=p;try{localStorage.setItem('keeper-owner',p);}catch(e){}if(m)history.replaceState(null,'',location.pathname+location.search);return true;}
+function inviteFor(t){const m=String(t||'').match(/^([a-z0-9]+)-([a-z0-9]+)$/);if(!m)return null;const i=INVITES.find(x=>x.id===m[1]);return i&&h53(String(t))===i.h?Object.assign({t:String(t)},i):null;}
+async function loadInvites(){if(DB){try{const s=await withTimeout(DB.collection('invites').limit(300).get(),8000);for(const d of s.docs){const v=d.data();if(!v||!v.name||!v.h||INVITES.some(x=>x.id===d.id))continue;INVITES.push({id:d.id,name:String(v.name).slice(0,24),main:0,h:String(v.h),db:1});}}catch(e){}}syncRoster();}
+async function initOpen(){OPEN=true;OWNER=readOwner();if(SHARED_DB&&!DEV)DB=rtdb(SHARED_DB);await loadInvites();
+  let inv=inviteFor(location.hash.slice(1)),mine=null;
+  if(!OWNER){try{mine=inviteFor(localStorage.getItem('keeper-me'));}catch(e){}
+    if(mine&&inv&&inv.id!==mine.id){INVITE_NOTE=`This browser already keeps ${mine.name}'s watch. One watch each.`;inv=mine;}
+    if(!inv)inv=mine;if(inv){try{localStorage.setItem('keeper-me',inv.t);}catch(e){}}}
+  ME=inv;UID=inv?inv.id:OWNER?'owner':null;
+  if(DB&&UID){try{REF=DB.doc('keepers/'+UID);const s=await withTimeout(REF.get(),10000);if(s.exists&&s.data().run&&s.data().run.v===2)S=Object.assign(fresh(),JSON.parse(JSON.stringify(s.data().run)));recorded=true;}catch(e){REF=null;}}}
 /* ---------- store: one life + shared stats ---------- */
 let DB=null,USER=null,UID=null,REF=null,OWNER=false,KEEPERS=[],saving=Promise.resolve(),recorded=false;
 const withTimeout=(p,ms)=>Promise.race([p,wait(ms).then(()=>{throw new Error('timeout');})]);
@@ -1077,11 +1145,12 @@ async function initStore(){
     if(USER){try{UID=await USER.id();}catch(e){}try{OWNER=!!(await USER.isOwner());}catch(e){}}
     if(DB&&UID){try{REF=DB.doc('keepers/'+UID);const s=await withTimeout(REF.get(),10000);if(s.exists&&s.data().run&&s.data().run.v===2){S=Object.assign(fresh(),JSON.parse(JSON.stringify(s.data().run)));}recorded=true;}catch(e){REF=null;}}
   }
-  if(!REF){try{const j=localStorage.getItem('keeper-run');if(j){const o=JSON.parse(j);if(o&&o.v===2)S=Object.assign(fresh(),o);}}catch(e){}}
+  else await initOpen();
+  if(!REF){try{const j=localStorage.getItem('keeper-run');if(j){const o=JSON.parse(j);if(o&&o.v===2&&(!OPEN||DEV||(UID&&(!o.who||o.who===UID))))S=Object.assign(fresh(),o);}}catch(e){}}
   await loadArt();
   await loadKeepers();
 }
-async function loadKeepers(){if(!DB)return;try{const snap=await withTimeout(DB.collection('keepers').limit(1000).get(),10000);KEEPERS=snap.docs.filter(d=>d.exists).map(d=>({id:d.id,...d.data()}));}catch(e){}}
+async function loadKeepers(){if(!DB)return;try{const snap=await withTimeout(DB.collection('keepers').limit(1000).get(),10000);KEEPERS=snap.docs.filter(d=>d.exists&&d.id!=='owner').map(d=>({id:d.id,...d.data()}));/* the owner's test run never counts */}catch(e){}}
 function snapshot(){const run=JSON.parse(JSON.stringify(S));for(const s of run.stains)s.cur=s.r;return run;}
 function saveState(){
   if(S.who)telAssign();const run=snapshot();try{localStorage.setItem('keeper-run',JSON.stringify(run));}catch(e){}
@@ -1189,11 +1258,12 @@ function itemIcon(k,o={}){const c=document.createElement('canvas'),w=46,h=46;c.w
   finally{ctx=save;}dither(g,w,h,{d:hexRgb(CFG.dark),l:hexRgb(CFG.light)});return c.toDataURL();}
 
 /* ---------- who keeps watch: friends, timings, the board ---------- */
-const ROSTER=[['szymon','Szymon'],['michal','Michał'],['bartek','Bartek'],['madzia','Madzia'],['wojtek','Wojtek']];
+const ROSTER=INVITES.map(i=>[i.id,i.name]);
 const RNAME=Object.fromEntries(ROSTER);
 for(const [id,name] of ROSTER){ART.chars['p_'+id]={name,where:'player portrait',look:{},ex:{photo:{}}};}
 EXN.photo='Portrait';
 const isPlayerChar=c=>String(c).startsWith('p_');
+function syncRoster(){for(const i of INVITES)if(!RNAME[i.id]){ROSTER.push([i.id,i.name]);RNAME[i.id]=i.name;ART.chars['p_'+i.id]={name:i.name,where:'player portrait',look:{},ex:{photo:{}}};}}
 const TINT={};
 function tintPic(o){const k=o.data.length+'|'+CFG.dark+CFG.light;if(TINT[o.data]&&TINT[o.data].k===k)return TINT[o.data].u;try{const w=o.img.naturalWidth,h=o.img.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(o.img,0,0);const im=x.getImageData(0,0,w,h),d=im.data,dk=hexRgb(CFG.dark),lt=hexRgb(CFG.light);
   for(let i=0;i<d.length;i+=4){const c2=d[i+3]<128||d[i]<128?dk:lt;d[i]=c2[0];d[i+1]=c2[1];d[i+2]=c2[2];d[i+3]=255;}x.putImageData(im,0,0);const u=c.toDataURL();TINT[o.data]={k,u};return u;}catch(e){return o.data;}}
@@ -1221,7 +1291,12 @@ function telAssign(){const t=TEL(),q=Array.isArray(t.pend)?t.pend:[];for(const k
 
 /* the roster screen */
 function claimedBy(id){return KEEPERS.find(k=>k.who===id&&k.id!==UID);}
-function pickWho(){return new Promise(res=>{const el=$('who'),g=$('whoGrid');
+/* an invited player: their link already says who they are */
+function welcome(){return new Promise(res=>{const el=$('who'),g=$('whoGrid');el.querySelector('h2').textContent=`Welcome, ${ME.name}.`;
+  el.querySelector('.sub').textContent='This watch is yours alone: one run, five nights. You can stop at any dawn. This same link brings you back to where you stopped.';
+  g.innerHTML=`<button class="wc" data-id="${esc(ME.id)}"><img alt="" src="${playerPic(ME.id)||placeholderPic(ME.id)}"><b>Take the watch</b></button>`;el.classList.add('on');
+  g.querySelector('.wc').onclick=async()=>{audioInit();snd.thud();S.who=ME.id;TEL().start=Date.now();await saveState();el.classList.remove('on');res();};});}
+function pickWho(){if(ME)return welcome();return new Promise(res=>{const el=$('who'),g=$('whoGrid');
   const card=(id,name)=>{const c=claimedBy(id),pic=playerPic(id)||placeholderPic(id),st=c?(c.finished?'Kept the watch':'On watch now'):'';
     return `<button class="wc${c?' taken':''}" data-id="${id}" ${c?'disabled':''}><img alt="" src="${pic}"><b>${esc(name)}</b>${st?`<small>${st}</small>`:''}</button>`;};
   g.innerHTML=ROSTER.map(([id,n])=>card(id,n)).join('')+`<button class="wc" data-id="guest"><img alt="" src="${placeholderPic('guest')}"><b>Someone else</b></button>`;
@@ -1237,11 +1312,36 @@ function keeperRows(names){const rows=[];const seen=new Set();
   for(const k of list){if(!k.who||!k.run)continue;const t=k.tel||k.run.tel||{};const ch=t.ch||{};const decs=Object.values(ch).filter(x=>x&&x.ms);
     const name=RNAME[k.who]||(names[k.id]&&names[k.id].name)||'A keeper';
     rows.push({id:k.id,who:k.who,name,pic:RNAME[k.who]?(playerPic(k.who)||placeholderPic(k.who)):placeholderPic('guest'),run:k.run,c:k.c||k.run.c||{},finished:!!k.finished,t,
-      dur:(t.end||Date.now())-(t.start||0),avg:decs.length?decs.reduce((a,b)=>a+b.ms,0)/decs.length:0,fastest:decs.length?Math.min(...decs.map(x=>x.ms)):0,
+      dur:(t.end5||t.end4||t.end3||t.end2||t.end||Date.now())-(t.start||0),act:(t.readMs||0)+decs.reduce((a,b)=>a+b.ms,0),keys:(t.clicks||0)+(t.keys||0),avg:decs.length?decs.reduce((a,b)=>a+b.ms,0)/decs.length:0,fastest:decs.length?Math.min(...decs.map(x=>x.ms)):0,
       flips:decs.reduce((a,b)=>a+(b.flips||0),0),timeouts:decs.filter(x=>x.timeout).length,rope:ch.hands,ropeV:ropeVerdict(ch.hands),
       readPct:t.lines?Math.round(t.read/t.lines*100):null,hour:k.run.hour||''});seen.add(k.who);}
-  for(const [id,name] of ROSTER)if(!seen.has(id))rows.push({who:id,name,pic:playerPic(id)||placeholderPic(id),none:true});
+  for(const [id,name] of ROSTER)if(!seen.has(id)&&isMain(id))rows.push({who:id,name,pic:playerPic(id)||placeholderPic(id),none:true});
   return rows;}
+/* trophies, for fun. They open once TROPHY_AT keepers have finished all five nights, and stay on the board. Ties share a trophy; if everyone ties, nobody gets it */
+const TROPHY_AT=5;
+const CUP='<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><g fill="currentColor"><rect x="3" y="1" width="6" height="4"/><rect x="4" y="5" width="4" height="1"/><rect x="5" y="6" width="2" height="2"/><rect x="3" y="8" width="6" height="2"/><rect x="1" y="1" width="2" height="1"/><rect x="1" y="1" width="1" height="3"/><rect x="1" y="3" width="2" height="1"/><rect x="9" y="1" width="2" height="1"/><rect x="10" y="1" width="1" height="3"/><rect x="9" y="3" width="2" height="1"/></g></svg>';
+const secs=ms=>(ms/1000).toFixed(1)+'s';
+const timerChose=r=>Math.max(r.timeouts||0,(r.run&&r.run.refuse)||0);
+const TROPHIES=[
+  {t:'Fastest Fingers',d:'The most clicks and key presses for every minute at the watch:',v:r=>r.act>60000?r.keys/(r.act/60000):null,hi:1,f:v=>`${Math.round(v)} a minute`},
+  {t:'The Long Stare',d:'Took the longest over each choice:',v:r=>r.avg||null,hi:1,f:v=>`${secs(v)} a choice`},
+  {t:'Quickest Thinker',d:'Chose fastest, on average:',v:r=>r.avg||null,hi:0,f:v=>`${secs(v)} a choice`},
+  {t:"Didn't Read a Word",d:'Most likely skipped the story to get to the choices:',v:r=>r.readPct,hi:0,f:v=>`read ${v}% of the lines`},
+  {t:'Brutal Tyrant',d:'Made the keeper do the cruellest things:',v:r=>brut(r.run)||null,hi:1,f:v=>`${v} cruel acts`},
+  {t:'Softest Heart',d:'Chose mercy more than anyone:',v:r=>meaning(r.run).m,hi:1,f:()=>'the kindest hands on the rock'},
+  {t:'Monster Hater',d:'Surest the monster is real, and fought it hardest:',v:r=>{const b=belief(r.run);return b>0?b*10+['n5s1','n5s2','n5s3','n5s4'].filter(k=>r.c[k]==='cost').length*2+(['butcher','sane'].includes(r.run.ending)?3:0):null;},hi:1,
+    f:(v,r)=>r.run.ending==='butcher'?'butchered it on the gallery':r.run.ending==='sane'?'burned it off the rock':'sure it was real to the end'},
+  {t:'Bravest',d:'Faced every fear, and made him look at the truth the most:',v:r=>facing(r.run)||null,hi:1,f:v=>`faced it ${v} of ${FACE_MAX} times`},
+  {t:'Least Decisive',d:'Let the timer choose most often:',v:r=>timerChose(r)||null,hi:1,f:v=>`${v} time${v===1?'':'s'}`}];
+const doneRows=rows=>rows.filter(r=>!r.none&&r.run&&r.finished);
+function trophiesHTML(rows){const R=doneRows(rows),n=R.length;
+  if(n<TROPHY_AT)return `<div class="lockd">The trophies, and each keeper's numbers, open once ${TROPHY_AT} keepers have finished all five nights. ${n} of ${TROPHY_AT} so far.</div>`;
+  const out=[];for(const T of TROPHIES){const pts=R.map(r=>({r,v:T.v(r)})).filter(p=>p.v!==null&&p.v!==undefined&&Number.isFinite(p.v));if(pts.length<2)continue;
+    const key=v=>Math.round(v*10)/10,best=(T.hi?Math.max:Math.min)(...pts.map(p=>key(p.v))),win=pts.filter(p=>key(p.v)===best);if(win.length===pts.length)continue;
+    out.push(`<div class="tro">${CUP}<div><b>${esc(T.t)}</b><div class="who">${win.map(p=>`<span><img alt="" src="${p.r.pic}">${esc(p.r.name)}</span>`).join('')}</div><small>${esc(T.d)} ${esc(T.f(win[0].v,win[0].r))}.</small></div></div>`);}
+  return out.length?`<div class="trophies">${out.join('')}</div>`:'<p class="muted">Everyone played too alike for trophies. Wait for the next keeper.</p>';}
+function kstatsHTML(r){const b=[];if(r.act)b.push(`${fmtDur(r.act)} at the watch`);if(r.avg)b.push(`${secs(r.avg)} a choice`);if(r.fastest)b.push(`fastest ${secs(r.fastest)}`);if(r.readPct!==null&&r.readPct!==undefined)b.push(`read ${r.readPct}% of the lines`);
+  const to=timerChose(r);if(to)b.push(`the timer chose ${to}×`);b.push(`${brut(r.run)} cruel acts`,`faced the truth ${facing(r.run)}×`);return `<p class="kstats">${esc(b.join(' · '))}</p>`;}
 /* the rarest things a keeper did, measured against every other keeper who reached the same choice */
 function deeds(r){const out=[];const c=r.c;if(r.run&&r.run.items&&r.run.items.length>3)out.push({t:`took ${r.run.items.length} things when he had hands for three`,p:0,n:0});
   for(const key of Object.values(NIGHT_KEYS).flat()){const v=c[key];if(!v||!PHR[key]||!PHR[key][v])continue;let n=0,same=0;for(const k of KEEPERS){if(k.id===r.id)continue;const w=k.c&&k.c[key];if(w===undefined)continue;n++;if(w===v)same++;}if(!n)continue;out.push({t:PHR[key][v],p:same/n,same,n});}
@@ -1279,13 +1379,15 @@ function choiceSplits(rows){const R=rows.filter(r=>!r.none&&r.run);if(!R.length)
 async function showBoard(back){await loadKeepers();let names={};if(USER){const ids=KEEPERS.filter(k=>k.who&&!RNAME[k.who]).map(k=>k.id);if(ids.length){try{names=await USER.profiles(ids)||{};}catch(e){}}}
   const rows=keeperRows(names),p=$('boardPage'),mine=r=>r.id===UID||r.id==='local';
   let h=`<div class="bh"><h2>The watch</h2><button id="boardBack" class="ghost">Back</button></div><p class="sub">Who kept the light, how it ended, and what they kept him.</p>`;
-  if(!DB)h+=`<p class="muted">The board can only be read inside Claude. Open the shared game there.</p>`;
+  if(!DB)h+=OPEN?`<p class="muted">The shared board is not connected yet, so only your own watch shows here.</p>`:`<p class="muted">The board can only be read inside Claude. Open the shared game there.</p>`;
+  const unlocked=doneRows(rows).length>=TROPHY_AT;
   {const ends={};for(const r of rows)if(!r.none&&r.run&&r.run.ending)ends[r.run.ending]=(ends[r.run.ending]||0)+1;const list=Object.entries(ends).sort((a,b)=>b[1]-a[1]);if(list.length)h+=`<h3>How it ended</h3><div class="ends">${list.map(([k,v],i)=>`<span class="${i===0&&v>(list[1]?list[1][1]:0)?'top':''}"><b>${v}</b> ${esc(ENDINGS[k].title)}</span>`).join('')}</div>`;}
+  h+=`<h3>Trophies</h3>${trophiesHTML(rows)}`;
   h+=`<h3>Keepers</h3><div class="kcards">`+rows.map(r=>{if(r.none)return `<div class="kc none"><img alt="" src="${r.pic}"><div><b>${esc(r.name)}</b><span class="muted">Has not kept the watch yet.</span></div></div>`;
     const d=deeds(r),L=r.run.ending?ladderOf(r.run):null;
-    return `<div class="kc"><img alt="" src="${r.pic}"><div><b>${esc(r.name)}${mine(r)?' · <i>you</i>':''}</b><span class="muted">${r.finished?'Reached the end · '+fmtWhen(r.t.end):'Still on watch'+(r.hour?' · '+esc(r.hour):'')}</span>
+    return `<div class="kc"><img alt="" src="${r.pic}"><div><b>${esc(r.name)}${mine(r)?' · <i>you</i>':''}</b><span class="muted">${r.finished?'Reached the end · '+fmtWhen(r.t.end5||r.t.end):'Still on watch'+(r.hour?' · '+esc(r.hour):'')}</span>
       ${r.run.ending&&ENDINGS[r.run.ending]?`<p class="rv">Ended with <b>${esc(ENDINGS[r.run.ending].title)}</b></p>`:''}${L?`<p class="kl">${[['Alive',L.alive],['Sane',L.sane],['Aware',L.aware]].map(([t,ok])=>`<span class="${ok?'ok':'no'}">${ok?'✓':'✗'} ${t}</span>`).join('')}</p>`:''}
-      ${d.length?`<p>The rarest thing ${mine(r)?'you':'they'} did: ${esc(d.join('; '))}.</p>`:`<p class="muted">Rarest choices appear once other keepers have played.</p>`}${r.ropeV?`<p class="muted">At the rope: ${esc(r.ropeV.t.toLowerCase())}.</p>`:''}</div></div>`;}).join('')+`</div>`;
+      ${unlocked&&r.finished?kstatsHTML(r):''}${d.length?`<p>The rarest thing ${mine(r)?'you':'they'} did: ${esc(d.join('; '))}.</p>`:`<p class="muted">Rarest choices appear once other keepers have played.</p>`}${r.ropeV?`<p class="muted">At the rope: ${esc(r.ropeV.t.toLowerCase())}.</p>`:''}</div></div>`;}).join('')+`</div>`;
   h+=`<h3>The big choices</h3>${choiceSplits(rows)}`;
   p.innerHTML=h;$('board').classList.add('on');$('boardBack').onclick=()=>{$('board').classList.remove('on');if(back)back();};}
 
@@ -2156,7 +2258,7 @@ async function showEnd(){
         h+=`<h3>Their logbooks</h3>`+others.map(k=>`<div class="log"><b>${esc(RNAME[k.who]||(names[k.id]&&names[k.id].name)||'A keeper')}</b><span class="hand">${esc(cap(k.log,220))}</span></div>`).join('');}}}
   if(!recorded&&DB)h+=`<p class="muted">Your watch could not be recorded for other keepers.</p>`;
   h+=`<p style="margin-top:22px">${n<NIGHTS?`<button id="toNext">Begin night ${NWORD[n+1]}</button> `:''}<button id="toBoard" class="ghost">See who kept the watch</button></p>`;
-  if(OWNER||!DB)h+=`<button class="reset" id="reset">Reset my watch (prototype only)</button> <button class="reset" id="toStudio">Open the Art Desk</button>`;
+  if(OWNER||(!DB&&DEV))h+=`<button class="reset" id="reset">Reset my watch (prototype only)</button> <button class="reset" id="toStudio">Open the Art Desk</button>`;
   p.innerHTML=h;$('end').classList.add('on');$('title').classList.add('gone');
   const tsb=$('toStudio');if(tsb)tsb.onclick=openDesk;$('toBoard').onclick=()=>{$('end').classList.remove('on');showBoard(()=>showEnd());};
   const nb=$('toNext');if(nb)nb.onclick=()=>{audioInit();startNight(n+1);};
@@ -2164,7 +2266,10 @@ async function showEnd(){
     S=fresh();await loadKeepers();$('end').classList.remove('on');resetVisual();showTitle();};
 }
 function showTitle(){const t=$('title'),go=$('go');t.classList.remove('gone');go.disabled=false;
-  $('studioBtn').hidden=!(OWNER||!DB);const cur=S.night||1,inLater=cur>1&&doneN()<cur;go.textContent=Object.keys(S.c).length?'Return to the watch':'Take the watch';go.onclick=async()=>{audioInit();if(A.c&&A.c.resume)A.c.resume();t.classList.add('gone');if(!S.who){await loadKeepers();await pickWho();}if(inLater)PLAY[cur]();else play();};
+  $('studioBtn').hidden=!(OWNER||(!DB&&DEV));$('boardBtn').onclick=()=>{t.classList.add('gone');showBoard(()=>showTitle());};
+  const tp=t.querySelector('.plate p');tp.dataset.o=tp.dataset.o||tp.textContent;
+  if(gated()){go.disabled=true;go.textContent='By invitation only';tp.textContent='Every keeper lives these nights once. This lighthouse is kept by invitation: open the link you were sent.';return;}
+  tp.textContent=(INVITE_NOTE?INVITE_NOTE+' ':'')+(ME?`Welcome, ${ME.name}. `:OPEN&&OWNER&&!DEV?'Owner: this is your test run. It never shows on the board. ':'')+tp.dataset.o;const cur=S.night||1,inLater=cur>1&&doneN()<cur;go.textContent=Object.keys(S.c).length?'Return to the watch':'Take the watch';go.onclick=async()=>{audioInit();if(A.c&&A.c.resume)A.c.resume();t.classList.add('gone');if(!S.who){await loadKeepers();if(OPEN&&OWNER&&!ME&&!DEV){S.who='owner';TEL().start=Date.now();await saveState();}else await pickWho();}if(inLater)PLAY[cur]();else play();};
   $('boardBtn').onclick=()=>{t.classList.add('gone');showBoard(()=>showTitle());};}
 (async()=>{V.lampOn=1;await initStore();if((S.night||1)>1&&doneN()<S.night)S.finished=false;if(S.finished){$('title').classList.add('gone');showEnd();}else showTitle();})();
 }

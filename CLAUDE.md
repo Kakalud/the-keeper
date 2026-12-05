@@ -11,6 +11,8 @@ A moral-choice horror game about a lighthouse keeper, played with left/right dra
 ## Where it runs
 
 - **Live:** a claude.ai artifact. Title "The Keeper", slug `556b2456-0170-485e-b4f6-e28e8d869a78`, https://claude.ai/artifact/BYmwpg4zQxVnZP2iNcjdDH (private to the owner until shared).
+- **Online for friends, no sign-in (the main way to play now):** GitHub Pages serves the `gh-pages` branch, which holds only `index.html` (`tools/deploy-pages.sh` refreshes it; run it after every tested change to main). Shared runs live in a free Firebase Realtime Database: `const SHARED_DB` in `index.html` (empty until the user creates it; then each player sees only their own run). Setup steps for the user: `SETUP.md`. The user does not want players to sign in to anything.
+- **Invite links (open mode):** a player opens `<site>#<id>-<key>`; the link is their identity, one run per link under `keepers/<id>`, resumable on any device. `INVITES` (main five: Misiu, Szymon, Jacek, Bartek, Madzia; extras Dawid, Jurek, Tate; more in the db under `invites/<id>`) store only `h53` hashes of the links. The owner link `#owner-<pass>` (hash `OWNER_H`) derives every key (`keyFor`), turns on the Art Desk and its **Invite links** panel (copy, clear a run, add a keeper). A browser that started one watch keeps it (`localStorage 'keeper-me'`). No link = `gated()`: "By invitation only" plus the board. The owner's own run is `keepers/owner`, a test run never shown. The owner link and player links are in `owner-links.local.md` (git-ignored, never commit or print it in shared places). `file://` (`DEV`) skips the gate and the db, so tests and local play keep the roster picker.
 - **Locally:** just open `index.html`. Without the claude.ai runtime it falls back to `localStorage`, and the board only shows your own run.
 - **Code:** GitHub `Kakalud/the-keeper`, branch `main`.
 - **Runtime APIs** (inside claude.ai only), reached through `window.claude.use(...)`:
@@ -37,9 +39,10 @@ A moral-choice horror game about a lighthouse keeper, played with left/right dra
 | `two colours` | `thresholds()` (pattern/coarse/halftone/lines/hatch/grain/none), `dither()` (levels, gamma, clarity, tone steps, outlines), `duo()` (palette + red) |
 | `text + choice UI` | `KEYW`/`keySegs`/`keyHTML` (key-word colouring), `typeOut`, `say`, `sayBig`, `choose({prompt,left,right,timer,hint,ask})`, `cut(scene)`, `hourChip`, `mark`, `later`, `whisper` |
 | `the Art Desk` | Owner-only side panel: `LOOKS`, `PRESETS`, `CFG`/`DEF_CFG` (incl. `key` colour), scene preview (`DESK_VIEWS`), player-portrait uploads (`processImg`) |
-| `store` | `initStore`, `saveState` (with telemetry), `loadKeepers`, `count()` for shared stats |
+| `outside Claude` | Open mode: `SHARED_DB`, `rtdb()` (Firebase over fetch, shaped like the Claude db; each doc stored as one JSON string `j`), `h53`, `INVITES`, `OWNER_H`, `readOwner`, `inviteFor`, `loadInvites`, `initOpen`, `gated()` |
+| `store` | `initStore` (Claude runtime, else `initOpen`), `saveState` (with telemetry), `loadKeepers` (skips `owner`), `count()` for shared stats |
 | `what he keeps close` | `ITEMS` and `KIT` (boat hook, knife, her finger: everyone carries all three), `drawItem`, `itemIcon` |
-| `who keeps watch` | Friends roster, telemetry `TEL`/`telLine`/`telChoice`/`TEL_KEYS`, the board `showBoard` (how it ended, each keeper's ladder, the big choices), `MEAN`/`spectra` (the folded "You among the other keepers" scales) |
+| `who keeps watch` | Roster (from `INVITES`, `syncRoster`), `welcome()` for an invited player, telemetry `TEL`/`telLine`/`telChoice`/`TEL_KEYS`, the board `showBoard` (how it ended, trophies, each keeper's card, the big choices), `TROPHIES`/`trophiesHTML`/`kstatsHTML` (`TROPHY_AT`=5), `MEAN`/`spectra` (the folded "You among the other keepers" scales). `buildInvites()` (the owner's panel) sits next to `openDesk` |
 | `Night 1` | `play()`: the whole first night |
 | tracks | `belief()`/`BELIEF` (in his head − / real +, BIG choices only), `stance()`/`TALK_KEYS` (truth / comfort / silent), `brut()`/`BRUTAL`, `S.refuse` (timeouts), `back()` (the "This came back" ledger), `talk()` (every night's talk) |
 | `Night 2` | `play2()`: the survivor holds the light (the body, collapse, the spilled oil, two boats) |
@@ -71,7 +74,7 @@ A moral-choice horror game about a lighthouse keeper, played with left/right dra
 - **Consequence chips:** `cqShow` diffs a snapshot (`cqSnap`) and shows only world facts (oil, the ship coming closer, someone gone). No trust, cruelty, belief or silence chips. State changes must happen right after the choice (before the first `await`) to show up.
 - **Keeper whispers:** one per night at the big choice, and one on the gallery.
 - **The dawn page:** his logbook and "This came back" lead; the night in three lines, rare choices and the full list are folded under "Tonight, in full". Night 1 also shows what he kept and other keepers' logbooks.
-- **The board** (`showBoard`): how it ended, then one card per keeper (ending, the ladder ✓/✗, the rarest thing they did, what they did at the rope), then who chose what at the big choices (`BIG_CHOICES`, `choiceSplits`). No tabs.
+- **The board** (`showBoard`): how it ended, then the **trophies**, then one card per keeper (ending, the ladder ✓/✗, their numbers, the rarest thing they did, what they did at the rope), then who chose what at the big choices (`BIG_CHOICES`, `choiceSplits`). No tabs. Only the main five show as "not yet". **Trophies** (for fun, from the user's list) open once `TROPHY_AT` (5) keepers have finished all five nights and stay there: Fastest Fingers (clicks+keys per active minute), The Long Stare / Quickest Thinker (average choice time), Didn't Read a Word (lowest share of lines read), Brutal Tyrant (`brut`), Softest Heart (`meaning().m`), Monster Hater (belief real + fights on the climb + a killing ending), Bravest (`facing`), Least Decisive (timer ran out). Ties share; if everyone ties nobody gets it. Each keeper's numbers (`kstatsHTML`: time at the watch, seconds a choice, fastest, % read, timer, cruelty, truth) also wait for the unlock. Active time = time reading lines + time choosing, so breaks between nights do not count.
 - **Plain text rule:** short sentences, say what happens, names over pronouns when unclear, no riddles.
 - **The wife** gets one trace per night: N1 her photograph, N2 the dream, N3 the Board's file (lost on the MARGARET within sight of this light), N4 on the rocks.
 - **The lamp is upstairs.** Scene `lamp` (`lampRoom`) shows the lens and the tank (one mark per tin, the dawn line at 6). `pour(n)` tips tins in; `gain`/`spend` flash a note under the HUD. In the room, the lamp is the light falling down the stairwell; the table light is just a lantern. **Burning is fire, never oil:** `burnHour(n,line,fuel)` with `FUEL` draws a fire in a pan under the lens ("BURNING: THE CHAIR"), the tank reads dry and the HUD says there is no oil.
@@ -97,7 +100,8 @@ A moral-choice horror game about a lighthouse keeper, played with left/right dra
 
 **Tone and rules**
 - Brutal and grotesque from the start, but no self-harm instrument as a usable "solution". Violence against others in the fiction is fine.
-- **One playthrough per player.** The other endings are revealed in "What could have been". Friends: Szymon, Michał, Bartek, Madzia, Wojtek, plus "Someone else". Telemetry is disclosed on the roster screen.
+- **One playthrough per player.** The other endings are revealed in "What could have been". Friends: Misiu, Szymon, Jacek, Bartek, Madzia (the main five), extras Dawid, Jurek, Tate, and more the owner adds. Wojtek is the owner. Telemetry is disclosed on the welcome screen.
+- **Free to open, no sign-in for players.** Each player gets a personal link, plays once, cannot take another player's link from the same browser, and can revisit the board.
 - The ending shows only rare and stand-out things; the full detail is folded away.
 
 **Story (5 nights)**: see `beat-sheet.md` and `tools/spine.html`.
@@ -119,6 +123,9 @@ HIDE_TITLE=1 python tests/make_dbg.py && python tests/scenes.py [room_fight,...]
 python tests/make_dbg.py && python tests/board.py                              # board with fake friends
 HIDE_TITLE=1 python tests/make_dbg.py && python tests/final.py [free,butcher,...]   # final page per ending, desktop + 390px (FAKE=1 adds friends, NOIMG=1 drops the shot)
 python tests/perf.py                                                           # fps at 1080p (expect ~60)
+OWNER_PASS=... python tests/invites.py                                         # open mode over http against tests/fakedb.py (a stand-in Firebase): gate, owner panel, one invited run, the lock, trophies
+python tests/fakedb.py 8765                                                    # serve index.html + a fake db by hand: http://localhost:8765/index.html
+bash tools/deploy-pages.sh                                                     # put index.html on the gh-pages branch (the live site)
 ```
 
 Screenshots go to `tests/out/`. On Windows without Playwright's own Chromium, point `CHROME` at Edge: `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`. `dbg.html` exposes `window.__d` (state, `setS`, `showEnd`, `slip`...) for rendering any state.
@@ -130,3 +137,4 @@ Screenshots go to `tests/out/`. On Windows without Playwright's own Chromium, po
 - On night 5 Moss is drawn standing while the text says the others sleep; night 4's wife knocking "from inside the room" is not drawn.
 - Mobile: check that the logbook page and the choice cards don't overlap on narrow screens.
 - Nights 3–5 are a first draft: tune `BRUTAL` and oil (`startNight`) after playtests.
+- The open mode's db rules trust whoever has the page (no accounts): fine among friends, not tamper-proof.
