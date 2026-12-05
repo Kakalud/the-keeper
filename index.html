@@ -1104,7 +1104,7 @@ $('sRemoveImg').onclick=async()=>{const s=curSlot();delete IMG[s];DESK.dirtyImg[
    that has started one watch keeps it (localStorage 'keeper-me') and cannot switch to another link.
    Only hashes of the keys live in this file. The owner's link (#owner-<pass>) derives every key, so the Art Desk
    can list the links and make new ones. Setup: SETUP.md */
-const SHARED_DB='';/* a Firebase Realtime Database URL (free; players never sign in). Empty: each player sees only their own run */
+const SHARED_DB='https://thekeeper-c5f6c-default-rtdb.europe-west1.firebasedatabase.app';/* a Firebase Realtime Database URL (free; players never sign in). Empty: each player sees only their own run */
 const h53=(s,seed=0)=>{let a=0xdeadbeef^seed,b=0x41c6ce57^seed;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}
   a=Math.imul(a^(a>>>16),2246822507);a^=Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507);b^=Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36);};
 const OWNER_H='1wxkq1gpug5';

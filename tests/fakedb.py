@@ -1,14 +1,14 @@
 """A stand-in for a Firebase Realtime Database (REST: GET/PUT/DELETE on <path>.json), in memory, for tests.
 Also serves a copy of index.html whose SHARED_DB points at itself, so the open (no-Claude) mode can be tested over http.
 Usage: python tests/fakedb.py [port]   ->  http://localhost:<port>/index.html  (db at http://localhost:<port>/db)"""
-import json, os, sys, threading
+import json, os, re, sys, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
 DATA = {}; LOCK = threading.Lock()
 def page():
     s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-    return s.replace("const SHARED_DB='';", f"const SHARED_DB='http://localhost:{PORT}/db';", 1).encode('utf-8')
+    return re.sub(r"const SHARED_DB='[^']*';", lambda m: f"const SHARED_DB='http://localhost:{PORT}/db';", s, count=1).encode('utf-8')
 def walk(parts, make=False):
     node = DATA
     for p in parts[:-1]:
