@@ -38,9 +38,9 @@ async def main():
             await o.goto(f'{BASE}#owner-{PW}'); await o.wait_for_timeout(1500)
             ok('#owner' not in o.url, 'owner key is wiped from the address bar')
             await o.click('#studioBtn'); await o.wait_for_timeout(1500)
-            rows = await o.locator('#invList .invrow').count(); ok(rows == 8, f'owner sees 8 invite links ({rows})')
+            rows = await o.locator('#invList .invrow').count(); ok(rows == 9, f'owner sees 9 invite links ({rows})')
             await o.fill('#invName', 'Łukasz'); await o.click('#invAdd'); await o.wait_for_timeout(1200)
-            rows = await o.locator('#invList .invrow').count(); ok(rows == 9 and db('invites/lukasz') is not None, f'added a keeper: Łukasz -> lukasz ({rows} links)')
+            rows = await o.locator('#invList .invrow').count(); ok(rows == 10 and db('invites/lukasz') is not None, f'added a keeper: Łukasz -> lukasz ({rows} links)')
             links = await o.eval_on_selector_all('#invList input', 'els=>els.map(e=>e.value)')
             link = {l.split('#')[1].split('-')[0]: l for l in links}
             await o.screenshot(path=os.path.join(OUT, 'inv_desk.png'))

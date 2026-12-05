@@ -52,7 +52,8 @@ the page's code could change the stored runs. Invites can be created but never o
   and the title screen shows **Open the Art Desk**. The Art Desk's **Invite links** list every player's link with a
   **Copy link** button and where each player is (not started, on watch, finished). **Add a keeper** makes a new link;
   **Clear run** (two clicks) deletes a player's run so their link starts over.
-- **Player links** (`…#misiu-…`): send one to each player. Misiu, Szymon, Jacek, Bartek and Madzia are the main five;
+- **Owner summary** (button on the title, only in your browser): who finished, who is playing, who has not started, last seen and time played, Copy link / Copy message for each player, Clear run, Add a keeper, your test run, and links to the site, the code, GitHub Pages and the Firebase console.
+- **Player links** (`…#misiu-…`): send one to each player. Misiu, Szymon, Jacek, Bartek, Madzia and Wojtek (you) are the main players;
   Dawid, Jurek and Tate are extras for later.
 - Without a link the page only shows **By invitation only** and the board.
 - Playing from your owner browser without a player link is a **test run**: it never shows on the board or counts for trophies.
