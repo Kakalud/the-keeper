@@ -55,7 +55,7 @@ the page's code could change the stored runs. Invites can be created but never o
 - **Owner summary** (button on the title, only in your browser): who finished, who is playing, who has not started, last seen and time played, Copy link / Copy message for each player, Clear run, Add a keeper, your test run, and links to the site, the code, GitHub Pages and the Firebase console.
 - **Player links** (`…#misiu-…`): send one to each player. Misiu, Szymon, Jacek, Bartek, Madzia and Wojtek (you) are the main players;
   Dawid, Jurek and Tate are extras for later.
-- Without a link the page only shows **By invitation only** and the board.
+- Without a link the page only shows **By invitation only**. Players see the board only after their own fifth night.
 - Playing from your owner browser without a player link is a **test run**: it never shows on the board or counts for trophies.
 
 If the owner link is lost, every player link has to be made again (Claude can do that).
